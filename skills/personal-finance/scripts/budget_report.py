@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 預算管理系統 - Gary 最終版 v3
 包含給媽媽的孝親費
@@ -7,7 +8,7 @@ import requests
 import json
 import datetime
 
-NOTION_TOKEN = "ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR"
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 TRANSACTIONS_DB_ID = "30a1fbf9-30df-81fa-91a1-d3e62216ac10"
 
 HEADERS = {

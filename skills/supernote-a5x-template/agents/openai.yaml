@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supernote A5X Template"
+  short_description: "產生 Supernote A5X 可用的日記、時間盒、練字模板並同步到 MyStyle。"
+  default_prompt: "幫我產生一份今天的 Supernote A5X 日記模板，並放到 MyStyle。"

@@ -1,63 +1,82 @@
 ---
 name: google-calendar
-description: 透過 Google Calendar API 與 Google 日曆互動——列出即將到來的活動、建立新活動、更新或刪除活動。當需要從 OpenClaw 以程式方式存取日曆時使用此技能。
+description: Manage scheduling and conflicts in connected Google Calendar data. Use when the user wants to inspect calendars, compare availability, review conflicts, find a meeting room, review event notes or attachments, add or adjust reminders, place temporary holds, or draft exact create, update, reschedule, or cancel changes with timezone-aware details.
 ---
 
-# Google 日曆技能
+# Google Calendar
 
-## 概述
-此技能提供 Google Calendar REST API 的輕量級封裝。它可以讓你：
-- **列出 (list)** 即將到來的活動（可選擇依時間範圍或查詢過濾）
-- **新增 (add)** 一個新活動，包含標題、開始/結束時間、描述、地點和與會者
-- **更新 (update)** 現有活動（透過 ID）
-- **刪除 (delete)** 活動（透過 ID）
+## Overview
 
-此技能使用 Python 實作 (`scripts/google_calendar.py`)。它預期設定以下環境變數（你可以使用 `openclaw secret set` 安全地儲存它們）：
-```
-GOOGLE_CLIENT_ID=…
-GOOGLE_CLIENT_SECRET=…
-GOOGLE_REFRESH_TOKEN=…   # OAuth 同意後取得
-GOOGLE_CALENDAR_ID=primary   # 或特定日曆的 ID
-```
-第一次執行此技能時，可能需要執行 OAuth 流程以取得 refresh token——請參閱下方的 **設定** 章節。
+Use this skill to turn raw calendar data into clear scheduling decisions, reminder plans, and safe event updates. Keep answers grounded in exact dates, times, and calendar evidence.
 
-## 指令
-```
-google-calendar list [--from <ISO> --to <ISO> --max <N>]
-google-calendar add   --title <title> [--start <ISO> --end <ISO>]
-                     [--desc <description> --location <loc> --attendees <email1,email2>]
-google-calendar update --event-id <id> [--title <title> ... 其他欄位]
-google-calendar delete --event-id <id>
-```
-所有指令都會將 JSON payload 列印到 stdout。錯誤會列印到 stderr 並導致非零的 exit code。
+## Preferred Deliverables
 
-## 設定
-1. **建立 Google Cloud 專案** 並啟用 *Google Calendar API*。
-2. **建立 OAuth 憑證** (類型選擇 *Desktop app*)。記下 `client_id` 和 `client_secret`。
-3. 執行輔助腳本以取得 refresh token：
-   ```bash
-   GOOGLE_CLIENT_ID=… GOOGLE_CLIENT_SECRET=… python3 -m google_calendar.auth
-   ```
-   它會開啟瀏覽器（或列印出你可以由其他地方開啟的 URL）並要求你授權存取。核准後，複製它列印出的 `refresh_token`。
-4. 安全地儲存憑證：
-   ```bash
-   openclaw secret set GOOGLE_CLIENT_ID <value>
-   openclaw secret set GOOGLE_CLIENT_SECRET <value>
-   openclaw secret set GOOGLE_REFRESH_TOKEN <value>
-   openclaw secret set GOOGLE_CALENDAR_ID primary   # 可選
-   ```
-5. 安裝必要的 Python 套件（一次性）：
-   ```bash
-   pip install --user google-auth google-auth-oauthlib google-api-python-client
-   ```
+- Availability summaries with exact candidate slots, timezone, and conflicts.
+- Room or resource recommendations grounded in actual calendar availability or prior meeting patterns.
+- Event change proposals that show the current event and the intended update.
+- Reminder change proposals with exact lead time, scope, and the meetings that qualify.
+- Temporary hold proposals or final hold details with the exact slot and whether the hold is transparent.
+- Final event details that are ready to create or confirm.
 
-## 運作原理 (簡述)
-腳本從環境變數載入憑證，使用 refresh token 重新整理 access token，建立 `service = build('calendar', 'v3', credentials=creds)`，然後呼叫相應的 API 方法。
+## Workflow
 
-## 參考資料
-- Google Calendar API 參考：https://developers.google.com/calendar/api/v3/reference
-- 原生應用程式的 OAuth 2.0：https://developers.google.com/identity/protocols/oauth2/native-app
+1. Read the relevant calendar state first so the request is grounded in actual events, calendars, and time windows. When the user names a calendar, fetch the calendar list and resolve the exact calendar `summary` to its calendar ID; never assume the primary calendar or infer a calendar from event titles.
+2. Normalize relative time language into explicit dates, times, and timezone-aware ranges before reasoning about availability. If the user gives month/day without a year, resolve the year from the current system date and the intended upcoming occurrence; validate the weekday against the resolved year before writing. Never silently use a prior year.
+2a. Before any calendar write, state the resolved calendar name/ID, year, date, time, and timezone. If the named calendar cannot be found, do not create the event in `primary` as a fallback; report the missing calendar and ask for a decision.
+2b. After every create/update/delete, re-read the affected calendar and bounded time window, verify the exact event title, calendar ID, date, start/end time, and timezone, and only then report success. If verification fails, report the failure rather than claiming the write succeeded.
+3. Keep reads bounded. Use explicit `time_min` and `time_max` whenever possible, avoid unbounded broad searches, and choose a small default window when the user does not state one.
+4. When a bounded search returns too much, page within that same window before widening the date range. For longer historical, precedent, or preference discovery, chunk the search into smaller windows instead of one giant pull.
+5. When the user leaves something ambiguous, inspect previous calendar data for a clear precedent before choosing a default. Follow established patterns when they are obvious, such as using the user's usual meeting duration if similar events are consistently 30 minutes.
+6. When a participant, attendee list, manager, room, or contact detail is referenced indirectly, search a bounded relevant window and read the likely source event before asking the user for details. Use `read_event` or `search_events_all_fields` when attendee emails or full event metadata matter; the standard `search_events` summary is not enough for contact details.
+7. If a found event belongs to a recurring series and the user wants a series-level change, read the master series or recurrence details before editing. Do not infer the cadence or scope from a single occurrence when `recurring_event_id` or equivalent series evidence is available.
+8. Use the connector's `update_event` action for recurring edits and set `update_scope` to `this_instance`, `entire_series`, or `this_and_following` as needed. If the series is COUNT-based and the tool requires an explicit recurrence for a future-only split, preserve and restate the recurrence rule or explain that the connector cannot safely infer the split from one occurrence.
+9. For room-finding requests, do not assume there is a reliable global room search. In this V1 flow, mine a reasonable window of past meetings, locations, and resource attendees to build a candidate room list, then compare availability on that concrete set.
+10. For bulk reminder or classification-based edit requests, inspect a reasonable upcoming window first instead of asking for extra scoping immediately. If the prompt does not bound the horizon, use a narrow default such as the next 30 days and say so.
+11. When notes, prep context, or missing details matter, inspect the event payload before proposing a change.
+12. For free-slot and temporary-hold requests, if the prompt already gives the window and duration, search within that range and move directly to proposing or placing the hold. Prefer a transparent hold for temporary placeholders unless the user clearly wants a blocking focus block.
+13. Surface conflicts, transparent holds, and missing meeting details before suggesting a write.
+14. If the request is still ambiguous after checking for precedent or scanning a reasonable bounded window, summarize the candidate slots or exact diff before writing anything.
+15. When the source is a photographed or screenshot schedule, use vision/OCR first, then verify any uncertain Chinese characters or room names before writing events.
+16. For image-based schedules, prefer a second visual/OCR pass over guessing if a title or room name is ambiguous; if uncertainty remains, ask before creating the event.
 
----
+For incremental scheduled reports, compare each event's stable ID plus `updated` timestamp and structured start/end fields against the prior successful report. Report genuine time/title/description changes even when the event already appeared previously. When a meeting's title is unchanged but its time, location, description, attendance notes, or preparation details changed, treat it as a user-visible modification and state the changed field(s) explicitly; do not suppress it as a duplicate. Separately, report unchanged events when they newly enter the configured preparation window (for example, exactly two days before start); suppress them after that reminder has already been delivered. When duplicate events exist across named calendars, preserve both IDs for conflict analysis rather than merging solely by title and time.
 
-**注意：** 此技能不需要 GUI；它完全透過 HTTP 呼叫運作，因此適用於無頭伺服器 (headless servers)。
+When a user asks for both a normal upcoming-day agenda and a two-days-ahead preparation reminder, keep those outputs separate: if the next-day agenda is unchanged, say so rather than replaying it, while still reporting a future event that newly enters the two-day preparation window. Mirrored copies across the named calendars should be retained for ID-level comparison but summarized once in prose unless their calendars, details, or timing create a meaningful conflict.
+
+1. Resolve the report timestamp and timezone first, then query explicit bounded windows for today, the next few days, and the requested future reminder date.
+2. Resolve named calendars from the calendar list and retain the exact calendar ID; never infer the ID from event titles or descriptions. When using `gog calendar events --all`, the returned rows may omit `calendarId`; for reports that must distinguish named calendars, query each resolved calendar ID separately after the all-calendar scan and retain the per-calendar provenance.
+3. Capture and parse the complete JSON payload before summarizing. Include all-day events as context and timed events as agenda items.
+4. Detect overlaps across calendars, including all-day events with timed events and identical timed events from different organizational units. Call out possible duplicate/parallel meetings rather than silently deduplicating them.
+5. For preparation reminders, inspect event descriptions and nearby Gmail context when available. Distinguish verified preparation requirements from practical suggestions.
+6. Preserve odd or malformed source titles verbatim, but flag them for human review instead of silently correcting their times (for example, a title whose embedded time conflicts with the structured start/end fields).
+
+See `references/image-schedule-ingestion.md` for a compact example workflow and OCR pitfalls.
+## Write Safety
+
+- Preserve source event details unless the user asked to change them.
+- When changing reminders, preserve title, attendees, location, meeting link, and notes unless the user asked to change them.
+- For Google Calendar reminder writes, prefer the structured `reminders` object rather than free-form reminder text. Use `use_default` plus explicit `overrides` with `method` and `minutes` when the user wants custom reminder timing.
+- Treat deletes and broad availability changes as high-impact actions.
+- For bulk reminder or hold writes, restate the qualifying event set and time window before applying them.
+- If multiple calendars or similarly named events are in play, identify the intended one explicitly before editing.
+- Treat missing title, attendees, location, meeting link, or timezone as confirmation points rather than assumptions only after checking whether the missing detail is recoverable from a bounded calendar search or the relevant source event.
+
+## Output Conventions
+
+- Present scheduling summaries with exact weekday, date, time, and timezone.
+- When sharing availability, say why a slot works or conflicts instead of listing raw times without context.
+- When suggesting a room or resource, name the likely room and why it is a fit, such as prior usage, matching location, or open busy windows.
+- When reporting reminder changes, name which meetings qualify, the exact lead time, and whether the scope is one event, future events, or a bounded meeting set.
+- When proposing or placing a temporary hold, say whether it is transparent or busy and why that choice fits the user's request.
+- When comparing options, keep the list short and explain the tradeoff for each slot.
+- When the user asks for meeting notes or prep context, mention whether the answer came from the event description, an attachment, or both.
+
+## Example Requests
+
+- "Check my availability with Priya this Thursday afternoon and suggest the best two meeting slots."
+- "Find a 1-hour slot next week where I'm free and place a temporary hold on it."
+- "Find a room for the weekly team sync next Tuesday by checking rooms we've used before and which ones are free."
+- "Move the design review to next week and keep the same attendees and Zoom link."
+- "Add 1-hour reminders to my external-facing meetings next month and leave internal meetings unchanged."
+- "Summarize my calendar for tomorrow and flag anything that overlaps or leaves no travel time."
+- "Draft the final event details for a 30 minute customer sync at 2 PM Pacific on Friday."

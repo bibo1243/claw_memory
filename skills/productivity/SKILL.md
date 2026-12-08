@@ -1,3 +1,8 @@
+---
+name: productivity
+description: Coherent productivity operating model covering goals, projects, tasks, habits, planning, reviews and overload triage in ~/productivity/.
+---
+
 # Productivity Skill
 
 Use this skill when the user wants a real productivity system, not just one-off motivation. It should cover goals, projects, tasks, habits, planning, reviews, overload triage, and situation-specific constraints in one coherent operating model.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "禪寬｜AI 溝通之道"
+  short_description: "依課程把背景、結果、角色與規劃拆成可驗收的口播或智能體流程"
+  default_prompt: "請使用 $chankuan-ai，依我的背景、目標及驗收標準，先列出可行方向，選定後給我可審閱的執行草稿。"

@@ -1,0 +1,4 @@
+display_name: 冠葦大腦
+short_description: 查詢冠葦工作日誌中的決策、待追蹤與跨日脈絡。
+default_prompt: 請用冠葦大腦查詢這件事的既有決策、來源日期與下一步。
+

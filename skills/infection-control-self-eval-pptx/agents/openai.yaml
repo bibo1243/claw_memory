@@ -1,0 +1,7 @@
+interface:
+  display_name: "感染管制自評簡報"
+  short_description: "少家/兒家感染管制自評 Word 轉 PPTX"
+  default_prompt: "Use $Infection Control Self-Eval PPTX to update the 少家 and 兒家 infection-control self-evaluation PowerPoint decks from their Word sources."
+
+policy:
+  allow_implicit_invocation: true

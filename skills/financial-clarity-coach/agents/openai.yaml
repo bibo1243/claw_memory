@@ -1,0 +1,4 @@
+interface:
+  display_name: "財務釐清教練"
+  short_description: "逐題盤點現金流、債務、預備金並建立可執行的財務自由路線"
+  default_prompt: "使用 $financial-clarity-coach 一題一題帶我盤點個人財務，先算清近期安全現金，再建立行動路線。"

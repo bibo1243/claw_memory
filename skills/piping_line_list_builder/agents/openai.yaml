@@ -1,0 +1,4 @@
+interface:
+  display_name: "Piping Line List Builder"
+  short_description: "Build PS07 piping line lists from process sources"
+  default_prompt: "Use $piping-line-list-builder to build or update a PS07 管道一览表 from PS07, PFD, 1.设计煤种, and PS8249."

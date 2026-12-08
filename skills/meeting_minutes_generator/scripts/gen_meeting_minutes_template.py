@@ -166,6 +166,7 @@ def add_outline_item(text, level, bold=None, restart=False):
     run._element.rPr.rFonts.set(qn('w:eastAsia'), '標楷體')
     run.font.size = Pt(cfg['font_size'])
     run.bold = is_bold
+    outline_paragraphs.append(p)
     
     return p
 
@@ -201,6 +202,19 @@ def reset_numbering_at_level(level):
     numbering_elm.append(num_element)
     num_id = new_num_id
     return new_num_id
+
+outline_paragraphs = []
+
+def validate_outline_paragraphs():
+    """交付前確認大綱段落真的具有 Word 自動編號 XML。"""
+    missing = []
+    for p in outline_paragraphs:
+        pPr = p._p.pPr
+        if pPr is None or pPr.numPr is None:
+            missing.append(p.text)
+    if missing:
+        details = '\n'.join(f'- {text}' for text in missing[:20])
+        raise RuntimeError(f'會議紀錄自動大綱檢查失敗：\n{details}')
 
 # =============================================
 # 文件標題區
@@ -516,5 +530,6 @@ add_plain_para('會後行程：12:00出發；18:00歲末圍爐（少年家園七
 
 # === 保存 ===
 output_path = '/Users/leegary/個人app/Inbox/2026.02.26慈光核心主管會議紀錄.docx'
+validate_outline_paragraphs()
 doc.save(output_path)
 print(f"✅ 會議紀錄已產出（使用Word自動大綱編號）：{output_path}")

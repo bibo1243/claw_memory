@@ -1,0 +1,4 @@
+interface:
+  display_name: "LINE 今日工作摘要"
+  short_description: "擷取LINE今日工作訊息並整理追蹤清單。"
+  default_prompt: "Use $line-today-work-summary to 擷取今天 LINE 工作訊息，整理今日摘要與追蹤事項。"

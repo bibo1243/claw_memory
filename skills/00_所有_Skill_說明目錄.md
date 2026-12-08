@@ -1,76 +1,847 @@
-# 🤖 Agent Skills (核心技能) 總目錄
+# Agent Skills 總目錄表
 
-這份目錄自動整理了系統中所有建立的 Skill 功能說明及最後修改時間，幫助你快速對照「英文資料夾」與「實際中文功能」。每次我想起或更新新技能時，你可以隨時來這裡查看。
+> 自動彙整去重後共 **840** 項技能（保留最新版）。權威路徑：`https://github.com/bibo1243/claw_memory` (`skills/`)。
+> 最後更新：2026-12-08
 
-> **分類說明**：`_custom/` 為 Gary 自創的 Skill；`_external/` 為外部下載的第三方 Skill。
-
----
-
-## 🛠️ 自創 Skill (`_custom/`)
-
-| 英文資料夾名稱 (Folder) | 中文名稱 / 功能簡介 | 最後更新時間 |
-| :--- | :--- | :--- |
-| **`4d_workflow_backend_architecture`** | **4D Workflow Backend Architecture & Sync**<br>負責維護 4D Workflow 的後端雙向同步機制，包含 Notion 與 Google Calendar 整合架構、資料過濾及樂觀更新 (Optimistic UI) 預想。完整 API 端點表、`/api/convert` 端點說明、後端重啟 SOP。 | 2026-03-06 |
-| **`4d_workflow_convert_feature`** | **4D Workflow GCal ↔ Notion 互轉功能**<br>記錄 GCal 與 Notion 雙向搬移互轉功能的完整實作架構、前後端協作模式、常見坑點（dnd-kit 事件攔截、孤兒代碼、後端重啟）與除錯 SOP。 | 2026-03-06 |
-| **`annual_plan_consistency`** | **Annual Plan Consistency Manager**<br>負責維護 Gary 2026 年度計畫相關系列檔案的一致性。確保當目標標題、里程碑或核心內容在其中一個檔案修改時，其他關聯檔案也能同步連動。 | 2026-03-04 |
-| **`core_leadership_styles`** | **Core Leadership Styles**<br>記錄三位核心主管的督導、溝通風格與常見思維模式，用於輔助對話、參與決策或起草訊息時參考。 | 2026-02-28 |
-| **`core_meeting_coordinator`** | **Core Meeting Coordinator**<br>協助處理「慈光核心會議」的協調、確認與通知擬稿。 | 2026-03-01 |
-| **`docx_diff_annotator`** | **DOCX Diff Annotator**<br>比對兩份 Word 文件（新舊版），在不變更原始格式的前提下，以色彩標註修改處；並可從 PDF 會議逐字稿中擷取遺漏的討論要點補充標註。 | 2026-03-08 |
-| **`gdrive_direct_sync`** | **Google Drive Direct Sync Protocol**<br>處理 Google Drive 與本地端檔案同步的核心準則，繞過桌機版自動同步延遲問題。 | 2026-03-03 |
-| **`google_calendar_manager`** | **Google Calendar Manager**<br>透過 Google Calendar MCP 讀寫使用者的 Google 行事曆。 | 2026-02-28 |
-| **`inbox_organizer`** | **Inbox Organizer**<br>處理並歸類放到 Inbox 目錄中的檔案。會根據檔案內容或檔名自動找尋或建立分類。 | 2026-03-02 |
-| **`just_do_it_annual_plan`** | **Just Do It Annual Plan Method**<br>《只管去做》（邹小强著）的「著陸式年度計畫法」核心方法論，涵蓋從願景→目標→計畫→習慣→每日執行的完整流程。 | 2026-03-04 |
-| **`keyword_manager`** | **Keyword Manager**<br>管理系統內使用的統一標籤與關鍵字清單，確保跨平台標籤一致性。 | 2026-02-26 |
-| **`leave_schedule_reader`** | **Leave Schedule Reader**<br>讀取基金會假表（Google Sheets）的結構與規則，用於查詢同仁排休、值班安排。 | 2026-03-01 |
-| **`line_local_reader`** | **LINE Local Reader**<br>讀取並摘要存放在電腦本地的 LINE 備份訊息 (HTML 格式)。 | 2026-03-02 |
-| **`meeting_minutes_generator`** | **Meeting Minutes Generator**<br>從逐字稿與議程等來源，產出符合正式公文格式的 Word 會議紀錄。 | 2026-03-01 |
-| **`multi_agent_file_collaboration`** | **Multi-Agent File Collaboration**<br>多智能體協作編輯同一份文件時的分工策略、衝突預防機制與合併流程。確保兩台以上 AI 實例同時作業時不會互相覆蓋內容。 | 2026-03-08 |
-| **`notion_workspace`** | **Notion Workspace & Core Rules**<br>Gary 的 Notion 工作區架構、行為準則、任務管理規則、記帳規則。 | 2026-02-28 |
-| **`org_operation_db`** | **Organization Operation Database Manager**<br>自動提取工作日誌中的管理經驗、底層邏輯洞察，累積至「組織運作資料庫」。 | 2026-03-03 |
-| **`organization_knowledge`** | **Organization Knowledge**<br>慈光基金會暨附設機構的組織架構、人員編制、員工手冊位置等核心知識。 | 2026-02-28 |
-| **`proposal_plan_generator`** | **Proposal Plan Generator**<br>為慈馨兒少之家產出正式的「計畫書」Word 文件（如物資需求申請、設備改善計畫等）。依照機構既定格式、公文書寫慣例與過往修訂經驗，直接輸出可送簽的 DOCX 檔案。 | 2026-03-22 |
-| **`react_history_immunity`** | **React History Immunity (Undo/Redo)**<br>處理 React 嚴格模式與重複渲染事件下的 undo/redo 歷史堆疊「深層免疫」架構原則。 | 2026-03-05 |
-| **`safe_delete_policy`** | **Safe Delete Policy**<br>核心安全準則：任何檔案刪除或覆寫前，必須先取得明確同意。 | 2026-02-26 |
-| **`shared_memory_system`** | **共享記憶系統**<br>多智能體協作的核心知識庫。管理技能註冊、經驗記錄、通訊機制，確保 Trae 與 Antigravity 等 AI 實例能共享知識與記憶。 | 2026-03-08 |
-| **`erjia-schedule-converter`** | **兒家班表轉檔**<br>專門將兒家班表 PDF 轉成可編輯的 Excel，保留日期、班別、多行儲存格、白/紅/藍底語意與排班規則，適合兒家、保育、生輔股輪值表分析與復刻。 | 2026-03-29 |
-| **`skill_directory_manager`** | **Skill Directory Manager**<br>負責維護「Agent Skills 總目錄表」。只要有新增、刪除或修改任何 Skill，必須確保同步更新目錄。 | 2026-03-03 |
-| **`skill-discovery-policy`** | **Skill Discovery Policy**<br>管理多 IDE / 多 agent 的技能檢索規則。定義 GitHub skills 為唯一權威來源、何時可快速檢索、何時必須完整掃描，以及回答技能存在與否時的固定格式。 | 2026-04-03 |
-| **`smart_goal_reviewer`** | **SMART Goal Reviewer**<br>運用 SMART 原則審核年度目標的具體性、可衡量性、可達成性、相關性與時限性。 | 2026-03-04 |
-| **`star_office_ui`** | **Star Office UI Manager**<br>管理像素辦公室看板 (Star Office UI)，同步 Agent 狀態與昨日小記。 | 2026-03-02 |
-| **`super_individual_manager`** | **Super Individual Archive Manager**<br>負責追蹤與記錄 Gary 的個人反思、成長與身心健康軌跡，存入超級個體檔案庫。 | 2026-03-03 |
-| **`things_gtd_manager`** | **Things GTD Manager**<br>透過 AppleScript 管理 Things 3 任務（觸發詞 "@@"）。 | 2026-03-01 |
-| **`underlying_logic`** | **Underlying Logic Framework**<br>運用劉潤《底層邏輯》的五大高維度思維模型，在面對複雜問題時看穿事物本質。 | 2026-03-03 |
-| **`vite_nohup_execution`** | **Vite Nohup Background Execution**<br>解決利用 nohup 在背景啟動 Vite 前端伺服器時的正確啟動策略。 | 2026-03-06 |
-| **`work_log_generator`** | **Work Log Generator**<br>從 Notion 任務資料庫彙整當日任務，產出符合機構格式的表格式 Word 工作日誌。 | 2026-03-06 |
-| **`youtube_transcriber`** | **YouTube Transcriber**<br>透過 YouTube 字幕 API 擷取影片逐字稿，並總結為精華重點筆記。 | 2026-03-09 |
-
----
-
-## 🔽 外部下載 Skill (`_external/`)
-
-| 英文資料夾名稱 (Folder) | 中文名稱 / 功能簡介 | 來源 | 最後更新時間 |
-| :--- | :--- | :--- | :--- |
-| **`gog-1.0.0`** | **Google Workspace CLI**<br>Google Workspace 相關的 CLI 操作工具。 | 第三方 Skill | 2026-03-09 |
-| **`proactive-agent-3`** | **Proactive Agent**<br>能記住使用者人設並預測接下來可能的行動，讓 AI 更主動、更聰明。 | 第三方 Skill | 2026-03-09 |
-| **`summarize-1`** | **Summarize CLI**<br>直接總結 YouTube 影片等長內容的精華，支援追問與執行建議。 | 第三方 Skill | 2026-03-09 |
-| **`tavily-search-1.0.0`** | **Tavily Search**<br>Tavily 搜尋引擎整合，可搜尋網路上的即時資訊。 | 第三方 Skill | 2026-03-09 |
-| **`ui-ux-pro-max-skill-2.2.1`** | **UI/UX Pro Max**<br>進階 UI/UX 設計框架與模式庫，提供專業級的介面設計指引。 | 第三方 Skill | 2026-03-09 |
-| **`openclaw-skills-word-docx`** | **DOCX Word 文件專家**<br>讀取與生成 Word (.docx) 檔案的專業知識庫。理解 ZIP/XML 底層結構（runs、paragraphs、sections、styles），支援模板驅動文件生成、格式清理、修訂追蹤、頁首頁尾、複雜編號系統等。 | LobeHub Marketplace v1.0.1 | 2026-03-10 |
-
----
-
-## 📁 專案與程式開發技能 (位於 `年度計畫/年度目標/.agent/skills/`)
-
-這些技能主要是在 2026 年 2 月中旬建立，用於輔助前端 Web App、行事曆應用程式的系統架構開發。
-
-| 英文資料夾名稱 (Folder) | 中文名稱 / 功能簡介 | 最後更新時間 |
-| :--- | :--- | :--- |
-| **`calendar_browser_testing`** | **calendar_browser_testing**<br>行事曆應用的瀏覽器操作與測試指南。 | 2026-02-16 |
-| **`calendar_dark_theme`** | **calendar_dark_theme**<br>行事曆暗色主題的 CSS 覆蓋架構與變數系統規則。 | 2026-02-16 |
-| **`calendar_datetime_standard`** | **calendar_datetime_standard**<br>處理日期與時間的標準規則，區分全天與特定時間事件。 | 2026-02-16 |
-| **`calendar_event_card`** | **calendar_event_card**<br>EventCard 編輯模式與時間軸背景的架構與互動邏輯。 | 2026-02-16 |
-| **`calendar_grid_view`** | **calendar_grid_view**<br>萬年曆（月曆格子視圖）的架構、資料流與 CSS 慣例。 | 2026-02-16 |
-| **`calendar_tag_system`** | **calendar_tag_system**<br>行事曆標籤（Tag）系統的架構、資料模型與開發準則。 | 2026-02-16 |
-| **`docx_calendar_parser`** | **docx_calendar_parser**<br>安全且準確地從 Word 表格中提取行事曆資料。 | 2026-02-16 |
-| **`snapshot_manager`** | **Snapshot Manager**<br>用於備份和還原關鍵檔案的技能，特別是在重大修改前。 | 2026-02-16 |
-| **`wysiwyg-markdown-editor`** | **WYSIWYG Markdown Editor**<br>基於 Tiptap 的 Markdown 編輯器引擎設定與架構。 | 2026-02-16 |
+| 資料夾 (Folder) | 技能名稱 (Name) | 功能簡介 (Description) | 最後更新 |
+| :--- | :--- | :--- | :---: |
+| `4d_workflow_backend_architecture` | 4D Workflow Backend Architecture & Sync | 負責維護 4D Workflow 的後端雙向同步機制，包含 Notion 與 Google Calendar 整合架構、資料過濾及樂觀更新 (Optimistic UI) 預想。 | 2026-04-03 |
+| `4d_workflow_convert_feature` | 4D Workflow GCal ↔ Notion 互轉功能 | 記錄 4D Workflow 中 GCal 與 Notion 雙向搬移互轉功能的完整實作架構、前後端協作模式、常見坑點與除錯 SOP。 | 2026-04-03 |
+| `academic-research-suite` | academic-research-suite | Codex-native Academic Research Skills suite for deep research, academic paper writing, manuscript review, full research-to-paper pipelines, and experiment pl... | 2026-06-02 |
+| `accessibility-and-inclusive-visualization` | accessibility-and-inclusive-visualization | Use this when: Make data visualizations accessible and inclusive. Use when the user needs chart or diagram accessibility guidance, text alternatives for comp... | 2026-12-07 |
+| `accidental-data-loss-prevention` | accidental-data-loss-prevention | **STOP AND VERIFY**: Before running any command or tool that results in irreversible data loss, you MUST obtain explicit user consent. When in doubt, ask. It... | 2026-05-30 |
+| `admin-overtime-payroll` | admin-overtime-payroll | 處理慈光基金會加班費明細 Excel、薪資月薪、年資加給、國定假日加班費、午晚值、休假日加班、請假扣除薪資與備註條列。Use when the user asks to make or revise 基金會加班費明細, 行政組加班費明細, 薪資表, 月薪, 年資備註, 國假加班費, 午晚值, 值班, 加班倍率, ... | 2026-10-01 |
+| `adobe-batch-edit-photos` | adobe-batch-edit-photos | Use this when: Apply consistent photo adjustments across a set of images so they look like they were edited together. Use this skill whenever the user says "... | 2026-12-07 |
+| `adobe-create-mockups` | adobe-create-mockups | Use this when a user wants to see their logo, design, or sketch on a product or scene mockup — mugs, t-shirts, business cards, hats, phone screens, posters, ... | 2026-12-07 |
+| `adobe-create-social-variations` | adobe-create-social-variations | Use this when: Resize, crop, or export any image or video into platform-ready social media assets using Adobe Creative Cloud tools. Use this skill when a use... | 2026-12-07 |
+| `adobe-design-from-template` | adobe-design-from-template | Use this when: Create any visual design using Adobe Express templates — flyers, posters, social media posts (Instagram, Facebook, LinkedIn), business cards, ... | 2026-12-07 |
+| `adobe-edit-quick-cut` | adobe-edit-quick-cut | Use this when: Create a punchy sizzle reel from a video using Adobe Quick Cut. Use this skill whenever a user wants to cut, trim, or shorten a video into hig... | 2026-12-07 |
+| `adobe-retouch-portraits` | adobe-retouch-portraits | Use this when: Bulk-retouch a folder of portrait photos using Adobe tools — designed for wedding photographers and event photographers who need fast, walk-aw... | 2026-12-07 |
+| `agent-browser` | agent-browser | Use this when: Browser automation CLI for AI agents. Use when the user needs to interact with websites, verify dev server output, test web apps, navigate pag... | 2026-12-07 |
+| `agent-browser-verify` | agent-browser-verify | Use this when: Automated browser verification for dev servers. Triggers when a dev server starts to run a visual gut-check with agent-browser — verifies the ... | 2026-12-07 |
+| `agent-reach` | agent-reach | MUST USE when user wants to 调研/research/搜索/search/查/找/look up anything on the internet — e.g. 全网调研 X / 帮我调研一下 X / 查一下 X / 搜搜 X / 看看大家怎么评价 X / X 上有什么讨论 / rese... | 2026-06-20 |
+| `agents-sdk` | agents-sdk | Use this when: Build AI agents on Cloudflare Workers using the Agents SDK. Load when creating stateful agents, durable workflows, real-time WebSocket apps, s... | 2026-12-07 |
+| `ai-elements` | ai-elements | Use this when: AI Elements component library guidance — pre-built React components for AI interfaces built on shadcn/ui. Use when building chat UIs, message ... | 2026-12-07 |
+| `ai-gateway` | ai-gateway | Use this when: Vercel AI Gateway expert guidance. Use when configuring model routing, provider failover, cost tracking, or managing multiple AI providers thr... | 2026-12-07 |
+| `ai-generation-persistence` | ai-generation-persistence | Use this when: AI generation persistence patterns — unique IDs, addressable URLs, database storage, and cost tracking for every LLM generation | 2026-12-07 |
+| `ai-sdk` | ai-sdk | Use this when: Vercel AI SDK expert guidance. Use when building AI-powered features — chat interfaces, text generation, structured output, tool calling, agen... | 2026-12-07 |
+| `ainote` | ainote | Use this skill first when the user wants to operate real Office Notes / Read-Write Notes data, including viewing, generating, creating, updating, moving, com... | 2026-08-16 |
+| `aiq-deploy` | aiq-deploy | Use this when asked to install, deploy, run, validate, troubleshoot, or stop NVIDIA AI-Q Blueprint infrastructure. | 2026-12-07 |
+| `aiq-research` | aiq-research | Use this when asked to run deep research or AI-Q research through a reachable NVIDIA AI-Q Blueprint backend. | 2026-12-07 |
+| `airtable-cli` | airtable-cli | Use this when: Lists bases, reads and writes records, manages tables and fields, filters and searches data in Airtable via the `airtable-mcp` CLI. Use when t... | 2026-12-07 |
+| `airtable-filters` | airtable-filters | Use this when: Use this skill when the user wants to find, filter, or narrow down Airtable records by field values, even when they don't explicitly say "filter. | 2026-12-07 |
+| `airtable-overview` | airtable-overview | Use this when: Explains what Airtable is and how data is structured — bases, tables, fields, records, views, automations, and interfaces. Use when you need c... | 2026-12-07 |
+| `alphafold-skill` | alphafold-skill | Use this when: Submit compact AlphaFold Protein Structure Database API requests for prediction, UniProt summary, sequence summary, and annotation lookups. Us... | 2026-12-07 |
+| `ams-portal-deployment` | ams-portal-deployment | 部署慈光 AMS 入口網站與其子系統（tkcy.web.app）到 Firebase Hosting 的治理流程：多站辨識、權威來源確認、快照回復點、preview 驗證、正式部署與線上回讀。任何涉及 repair-website、tkcy、AMS 選單/按鈕/子系統上線的變更都適用。 | 2026-08-22 |
+| `analyze-data-quality` | analyze-data-quality | Use this when: Assess whether structured data, query results, dashboards, or analytical evidence are trustworthy enough to use. Use when the task is to check... | 2026-12-07 |
+| `android-emulator-qa` | android-emulator-qa | Use this when validating Android feature flows in an emulator with adb-driven launch, input, UI-tree inspection, screenshots, and logcat capture. | 2026-12-07 |
+| `android-performance` | android-performance | Use this when: Gather and interpret Android performance evidence on an adb target using Simpleperf CPU profiles, Perfetto or Compose traces, gfxinfo frame da... | 2026-12-07 |
+| `animation-vocabulary` | animation-vocabulary | Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop... | 2026-07-23 |
+| `annual_plan_consistency` | Annual Plan Consistency Manager | 負責維護 Gary 2026 年度計畫相關系列檔案的一致性。確保當目標標題、里程碑或核心內容在其中一個檔案修改時，其他關聯檔案也能同步連動。 | 2026-04-03 |
+| `antigravity-cli` | antigravity-cli | Operate the Antigravity CLI (agy): plugins, auth, sandbox. | 2026-12-04 |
+| `app-ux-audit` | app-ux-audit | 檢核現有 App、網站或原型的使用者體驗，結合諾曼設計心理學、易用性原則與平台無障礙指引，依實際任務和證據判定通過、需改善、未達標或證據不足，提出優先改善項與可重測的驗收條件。適用「這個 App 好不好用」「UX 檢核」「依設計心理學審查」；單純美化或建立新 App 不以此技能取代設計工作。 | 2026-10-27 |
+| `appkit-interop` | appkit-interop | Use this when: Bridge macOS SwiftUI into AppKit narrowly. Use when implementing representables, reaching NSWindow or panels, handling menus, or using the res... | 2026-12-07 |
+| `apple-design` | apple-design | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations,... | 2026-07-23 |
+| `apple-notes` | apple-notes | Manage Apple Notes via memo CLI: create, search, edit. | 2026-06-09 |
+| `apple-reminders` | apple-reminders | Apple Reminders via remindctl: add, list, complete. | 2026-06-09 |
+| `archify` | archify | Create validated architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as explorable standalone HT... | 2026-10-30 |
+| `aspnet-core` | aspnet-core | Use this when: Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working... | 2026-12-07 |
+| `assess-patch-risk` | assess-patch-risk | Use this when: Assess an immutable patch artifact's program impact, regression risk, and auto-merge eligibility. Use for generated patch files, provider pull... | 2026-12-07 |
+| `attack-path-analysis` | attack-path-analysis | Use this when Codex is already in the attack-path-analysis phase of a security scan or the user explicitly asks to trace a security finding from source to si... | 2026-12-07 |
+| `audio-transcript-proofreading` | audio-transcript-proofreading | Proofread course or meeting transcripts against chapter audio using timestamped segments, editable text, and explicit persistence checks. | 2026-09-11 |
+| `audit` | audit | Use this when: Audit or critique a product flow, journey, workflow, funnel, onboarding path, checkout path, settings path, screen, or multi-step product expe... | 2026-12-07 |
+| `aurora-hr-attendance-ops` | aurora-hr-attendance-ops | Use this when / 當：處理 Aurora／震旦 HR 的考勤補登、原始 LINE／APP 卡註銷、待簽單撤回重送、綠色通道、請假補單、跨日／多段班回填及月出勤重整。使用者要求實際修改差勤或診斷補登未生效時套用；一般排班匯入不使用本 Skill。 | 2026-12-07 |
+| `aurora-hr-attendance-recalc` | aurora-hr-attendance-recalc | Use this when / 當：震旦 Aurora HR 員工反映「補登完成仍顯示曠職」、要做出勤重整／重算月出勤、或每日出勤彙總與打卡不一致時。 | 2026-12-07 |
+| `aurora-hr-experience-0405` | aurora-hr-experience-0405 | 2026/04/05 震旦HR排班取消操作的经验总结 - 针对儿家-保育股2/12-3/11排班取消的实际操作经验 | 2026-04-05 |
+| `aurora-hr-month-close` | aurora-hr-month-close | Use this when 震旦/Aurora HR 要關帳、解除關帳（開帳）、查目前關帳年月，或排班／補登被「目前關帳年月[YYYYMMDD]無法異動」擋下時。 | 2026-12-07 |
+| `aurora-hr-online-ops-2026` | aurora-hr-online-ops-2026 | Use this when / 當使用者提到「線上課程」「人事權限」「薪資保險課程筆記」或舊名 aurora-hr-online-ops-2026 時：此為相容入口，請改讀 aurora-hr-ops 及其 references/online_ops_2026。 | 2026-12-07 |
+| `aurora-hr-ops` | aurora-hr-ops | Use this when / 當：用於這個環境中的所有 Aurora/震旦 HR 作業。包含教學卡、LINE/App 行動帳號、人事/權限/出勤/薪資/保險線上課程知識、HRHB007S00 排班、HRHB010 班別設定停用、各機構班別代號、基金會/兒家/少家/諮商所班表轉換、Aurora 匯入 payloa... | 2026-12-07 |
+| `aurora-hr-schedule-canceler` | aurora-hr-schedule-canceler | 用於 Aurora/震旦 HR 中「在 HRHB007S00.aspx 內取消一位或多位員工於指定日期區間的排班」這類任務，尤其是「把某段期間的所有排班取消」這種批次作業。 | 2026-04-05 |
+| `aurora-hr-schedule-operator` | aurora-hr-schedule-operator | Use this when / 當使用者提到「單日班別變更」「schedule-operator」或舊名 aurora-hr-schedule-operator 時：此為相容入口，請改讀 aurora-hr-ops 與 references/single-day-shift-assignment.md。 | 2026-12-07 |
+| `aurora-monthly-payroll-close` | aurora-monthly-payroll-close | Run or verify Aurora monthly attendance close and payroll processing when the user asks to close a month, calculate payroll, or export/import payroll files. | 2026-09-27 |
+| `auth` | auth | Use this when: Authentication integration guidance — Clerk (native Vercel Marketplace), Descope, and Auth0 setup for Next.js applications. Covers middleware ... | 2026-12-07 |
+| `bgee-skill` | bgee-skill | Use this when: Submit compact Bgee SPARQL requests for healthy wild-type expression metadata and ontology-aware lookup patterns. Use when a user wants concis... | 2026-12-07 |
+| `bigquery-data-transfer-service` | bigquery-data-transfer-service | Discovers and inspects BigQuery Data Transfer Service (DTS) configurations. | 2026-05-30 |
+| `bindingdb-skill` | bindingdb-skill | Use this when: Submit compact BindingDB REST API requests for ligand-target binding lookups by PDB, UniProt, or similarity search. Use when a user wants conc... | 2026-12-07 |
+| `biobankjapan-phewas-skill` | biobankjapan-phewas-skill | Use this when: Fetch compact BioBank Japan PheWAS summaries for single variants by accepting rsID, GRCh38, or GRCh37 input and resolving to the required GRCh... | 2026-12-07 |
+| `biorxiv-skill` | biorxiv-skill | Use this when: Submit compact bioRxiv and medRxiv API requests for details, publication-linkage, and DOI lookups. Use when a user wants concise preprint meta... | 2026-12-07 |
+| `biostudies-arrayexpress-skill` | biostudies-arrayexpress-skill | Use this when: Submit compact BioStudies and ArrayExpress API requests for free-text search and accession-based study retrieval. Use when a user wants concis... | 2026-12-07 |
+| `blender-addon-development` | blender-addon-development | Write Blender 5.3 add-ons as extensions - blender_manifest.toml, operators/panels/menus/property groups/preferences, bpy.props rules after 5.0, undo/redo, mo... | 2026-11-19 |
+| `blender-animation` | blender-animation | Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops with pop/hitch checks, NLA clips, pose lib... | 2026-11-19 |
+| `blender-asset-qa` | blender-asset-qa | Mandatory review gate for any mesh or asset created or edited in Blender. Detects z-fighting, floating/detached parts, inverted or inconsistent normals, non-... | 2026-11-19 |
+| `blender-character-rigging` | blender-character-rigging | Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK/FK, robust skinning (heat + proxy fa... | 2026-11-19 |
+| `blender-clothing` | blender-clothing | Game clothing in Blender 5.3 - garments from body regions (ease offset, thickness), skin-weight transfer, hiding covered body faces, cloth-sim draping for fo... | 2026-11-19 |
+| `blender-core` | blender-core | Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, locale-safe node lookup, enum discovery... | 2026-11-19 |
+| `blender-environment-kits` | blender-environment-kits | Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps fo... | 2026-11-19 |
+| `blender-export-pipelines` | blender-export-pipelines | Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid), Unreal (FBX skeletal, Nanite, UCX), ... | 2026-11-19 |
+| `blender-facial-shapekeys` | blender-facial-shapekeys | Facial rigs and shape keys in Blender 5.3 - ARKit 52 blendshapes, visemes for lip-sync, sculpting expressions, splitting symmetric shapes into Left/Right, mi... | 2026-11-19 |
+| `blender-game-optimization` | blender-game-optimization | Optimize Blender assets for real-time engines - triangle/material/texture/bone budgets per platform (mobile, Roblox, web, VR, console, PC), LOD chains, decim... | 2026-11-19 |
+| `blender-geometry-nodes` | blender-geometry-nodes | Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zones (simulation/repeat/for-each), closures/bundles, lists, SDF grids, node tools, ... | 2026-11-19 |
+| `blender-hair-grooming` | blender-hair-grooming | Hair and fur in Blender 5.3 - hair curves on a surface, guides + interpolated children with the bundled hair node assets (clump, curl, noise, droop), density... | 2026-11-19 |
+| `blender-hardsurface-modeling` | blender-hardsurface-modeling | Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-destructive modifier stacks (Mirror, Boolean Exact/Manifold, Bevel, Weighted Nor... | 2026-11-19 |
+| `blender-lighting-lookdev` | blender-lighting-lookdev | Lighting, cameras and look-dev in Blender 5.3 - studio 3-point and product lighting, HDRI environments, sun/sky exteriors, interiors, light linking, physical... | 2026-11-19 |
+| `blender-pbr-materials` | blender-pbr-materials | Physically based materials in Blender 5.3 - metal/roughness rules, Principled BSDF inputs, color spaces (sRGB vs Non-Color), measured albedo/F0 values, textu... | 2026-11-19 |
+| `blender-pipeline-automation` | blender-pipeline-automation | Automate Blender 5.3 at scale - headless CLI flags, batch convert/inventory/run-any-skill-script over folders of .blend/.fbx/.glb/.obj/.usd, sharding, bpy pi... | 2026-11-19 |
+| `blender-rendering` | blender-rendering | Render with Blender 5.3 Cycles/EEVEE/Workbench - quality presets, GPU setup, adaptive sampling, denoising, light paths, color management (AgX, Khronos PBR Ne... | 2026-11-19 |
+| `blender-retopology-uv` | blender-retopology-uv | Retopology and UVs in Blender 5.3 - auto retopo (Quadriflow, Decimate, planar), deformation edge flow, seams, unwrap (Angle Based, Minimum Stretch, Smart), p... | 2026-11-19 |
+| `blender-scene-setup` | blender-scene-setup | Set up and audit Blender scenes the way studios do - units and real-world scale, collection layout, naming conventions (SM_/SK_/T_/M_), origins, linking vs a... | 2026-11-19 |
+| `blender-sculpting` | blender-sculpting | Sculpting in Blender 5.3 - base-to-detail workflow, voxel remesh, dyntopo, multires, 5.x brush types, masks/face sets, symmetry, plus headless-safe procedura... | 2026-11-19 |
+| `blender-simulation` | blender-simulation | Physics in Blender 5.3 - rigid bodies (density mass, shapes, bake to keys), classic cloth presets and pinning, new node-based Cloth/Hair Dynamics (XPBD, Coll... | 2026-11-19 |
+| `blender-stylized-npr` | blender-stylized-npr | Stylized / NPR looks in Blender 5.3 - toon and cel shading (bands, shadow tint, rim, hard specular), anime faces with custom normals, inverted-hull outlines ... | 2026-11-19 |
+| `blender-texture-baking` | blender-texture-baking | Bake texture maps in Blender 5.3 Cycles - high-to-low normal maps with cage/extrusion, AO, curvature, ID, thickness, base color/roughness/metallic from proce... | 2026-11-19 |
+| `blender-texturing` | blender-texturing | Texture authoring in Blender 5.3 - smart-material layers (edge wear, cavity grime, dust, rust, roughness breakup) from curvature/AO masks, z-fight-safe decal... | 2026-11-19 |
+| `blender-time-of-day` | blender-time-of-day | Time of day and atmosphere in Blender 5.3 - measured sky + sun for dawn, morning, noon, golden hour, sunset, blue hour, overcast, night/moonlight with stars ... | 2026-11-19 |
+| `blender-video-editing` | blender-video-editing | Video in Blender 5.3 - Video Sequencer edits from Python (clips, image sequences, crossfades, titles, music fades, proxies, color management, H.264/AAC outpu... | 2026-11-19 |
+| `blender-weather-fx` | blender-weather-fx | Weather effects in Blender 5.3 - looping Geometry Nodes rain, snow, dust, ash and embers with ground hits and splashes, wet surfaces, puddles with animated r... | 2026-11-19 |
+| `blender-workflow-recipes` | blender-workflow-recipes | End-to-end Blender 5.3 playbooks chaining the blender-* skills with QA gates - game props (mid-poly, high-to-low), game characters (sculpt/AI mesh to rigged,... | 2026-11-19 |
+| `boltz-check-status` | boltz-check-status | Use this when: Boltz job status and result recovery. Use when listing jobs, checking progress, resuming downloads, recovering results, or downloading an exis... | 2026-12-07 |
+| `boltz-cli-setup` | boltz-cli-setup | Use this when: Boltz CLI setup and auth. Use when installing, updating, verifying, or authenticating `boltz-api`, or fixing missing CLI, PATH, sandbox, brows... | 2026-12-07 |
+| `boltz-protein-design` | boltz-protein-design | Use this when: Design new protein binders with Boltz. Use when generating protein, peptide, antibody, nanobody, or custom binder candidates for a target. Not... | 2026-12-07 |
+| `boltz-protein-screen` | boltz-protein-screen | Use this when: Screen existing protein binders with Boltz. Use when ranking a supplied protein, peptide, antibody, nanobody, or binder library against a targ... | 2026-12-07 |
+| `boltz-small-molecule-adme` | boltz-small-molecule-adme | Use this when: Predict Tier-1 ADME/ADMET for small molecules with Boltz from bare SMILES — no target, no docking. Use when the user wants solubility, permeab... | 2026-12-07 |
+| `boltz-small-molecule-design` | boltz-small-molecule-design | Use this when: Design new small-molecule binders with Boltz. Use when generating novel ligands or hits for a target without a fixed compound library. Not for... | 2026-12-07 |
+| `boltz-small-molecule-screen` | boltz-small-molecule-screen | Use this when: Screen existing small-molecule libraries with Boltz. Use when docking, scoring, or ranking a supplied SMILES or compound library against a tar... | 2026-12-07 |
+| `boltz-structure-and-binding` | boltz-structure-and-binding | Use this when: Predict structures and binding for one defined complex with Boltz. Use when folding a protein, RNA, DNA, or ligand complex, docking one ligand... | 2026-12-07 |
+| `bootstrap` | bootstrap | Use this when: Project bootstrapping orchestrator for repos that depend on Vercel-linked resources (databases, auth, and managed integrations). Use when sett... | 2026-12-07 |
+| `brainstorming` | brainstorming | Use this when: You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores use... | 2026-12-07 |
+| `build-chatgpt-app` | build-chatgpt-app | Use this when: Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to de... | 2026-12-07 |
+| `build-dashboard` | build-dashboard | Use this when: Build source-backed dashboards for monitoring performance, exploring drivers, or acting on product and business metrics. Use when the task nee... | 2026-12-07 |
+| `build-report` | build-report | Use this when: Build polished analytical reports for executive, product, business, or technical audiences. Use when the task needs a durable answer-first nar... | 2026-12-07 |
+| `build-run-debug` | build-run-debug | Use this when: Build, run, and debug macOS apps with shell-first Xcode and Swift workflows. Use when launching apps or diagnosing build, startup, or runtime ... | 2026-12-07 |
+| `build-zoom-bot` | build-zoom-bot | Use this when building bots. | 2026-12-07 |
+| `build-zoom-contact-center-app` | build-zoom-contact-center-app | Use this when using Contact Center. | 2026-12-07 |
+| `build-zoom-meeting-app` | build-zoom-meeting-app | Use this when embedding meetings. | 2026-12-07 |
+| `build-zoom-meeting-sdk-app` | build-zoom-meeting-sdk-app | Use this when using Meeting SDK. | 2026-12-07 |
+| `build-zoom-phone-integration` | build-zoom-phone-integration | Use this when building Phone. | 2026-12-07 |
+| `build-zoom-rest-api-app` | build-zoom-rest-api-app | Use this when calling REST APIs. | 2026-12-07 |
+| `build-zoom-team-chat-app` | build-zoom-team-chat-app | Use this when building Team Chat. | 2026-12-07 |
+| `build-zoom-video-sdk-app` | build-zoom-video-sdk-app | Use this when using Video SDK. | 2026-12-07 |
+| `build-zoom-virtual-agent` | build-zoom-virtual-agent | Use this when using Virtual Agent. | 2026-12-07 |
+| `building-ai-agent-on-cloudflare` | building-ai-agent-on-cloudflare | Use this when: Builds AI agents on Cloudflare using the Agents SDK with state management, real-time WebSockets, scheduled tasks, tool integration, and chat c... | 2026-12-07 |
+| `building-data-apps` | building-data-apps | Build modern data apps, dashboards, and interactive reports using either React + Vite or Streamlit. Includes optional Gemini Data Analytics chat integration ... | 2026-05-30 |
+| `building-mcp-server-on-cloudflare` | building-mcp-server-on-cloudflare | Use this when: Builds remote MCP (Model Context Protocol) servers on Cloudflare Workers with tools, OAuth authentication, and production deployment. Generate... | 2026-12-07 |
+| `building-native-ui` | building-native-ui | Use this when: Complete guide for building beautiful apps with Expo Router. Covers fundamentals, styling, components, navigation, animations, patterns, and n... | 2026-12-07 |
+| `business-card-intake` | business-card-intake | Use when the user sends a business card photo on Telegram, or asks to create/read/update/delete/search/group 名片 in Firebase. Supports OCR intake, same-compan... | 2026-11-23 |
+| `calendar-management` | calendar-management | 行事曆管理原則與自動化規則。當需要新增、查詢、管理行事曆時使用此技能，並整合 Google Calendar 與本地 Word 行事曆來源。 | 2026-09-30 |
+| `canva-brand-check` | canva-brand-check | Use this when: Check a Canva design against a brand kit and report where it diverges — off-palette colors, non-brand fonts, logo misuse, and off-tone copy. R... | 2026-12-07 |
+| `canva-branded-presentation` | canva-branded-presentation | Use this when: Create on-brand Canva presentations from an outline or brief. Use when the user asks to create a branded presentation, make an on-brand deck, ... | 2026-12-07 |
+| `canva-bulk-create` | canva-bulk-create | Use this when: Bulk-create Canva designs from tabular data using a brand template with autofill fields, producing one design per row. Use when users say "bul... | 2026-12-07 |
+| `canva-design-feedback` | canva-design-feedback | Use this when: Read a Canva design and return structured, actionable design feedback — visual hierarchy, copy/messaging, layout & spacing, consistency, reada... | 2026-12-07 |
+| `canva-edit-design` | canva-edit-design | Use this when: Make edits to an existing Canva design — change or fix text, replace/insert/delete images and videos, reformat text (size, weight, style, colo... | 2026-12-07 |
+| `canva-implement-feedback` | canva-implement-feedback | Use this when: Implement reviewer feedback on a Canva design. Reads all comment threads, synthesises what reviewers want, makes the clear-cut changes directl... | 2026-12-07 |
+| `canva-resize-for-all-social-media` | canva-resize-for-all-social-media | Resize a Canva design into standard social media formats and prepare export-ready results. Use when the user wants one Canva design adapted across multiple s... | 2026-06-09 |
+| `canva-resize-for-social-media` | canva-resize-for-social-media | Use this when: Resize a Canva design into multiple social media formats (Facebook post, Facebook story, Instagram post, Instagram story, LinkedIn post). Use ... | 2026-12-07 |
+| `canva-translate-design` | canva-translate-design | Use this when: Translate all text in a Canva design to another language, creating a translated copy. Faster than manually copying and editing each text box i... | 2026-12-07 |
+| `canvas2d-data-visualization` | canvas2d-data-visualization | Use this when: Render data visualizations with Canvas2D. Use when the visualization needs high mark counts, fast redraws, immediate-mode rendering, custom hi... | 2026-12-07 |
+| `cashflow-gatekeeper` | cashflow-gatekeeper | 個人記帳與現金流安全控管：記錄收入、現金支出、信用卡消費、貸款、專款、年度支出與緊急備用金，計算真正可花金額與到期前必留現金。當使用者提到記帳、卡費、欠卡費、預算、閒錢、現金流、備用金、貸款、財富自由，或要在 Hermes／OpenClaw 更新個人財務時使用。 | 2026-08-29 |
+| `catalyst-calendar` | catalyst-calendar | Use this when building public-equity-investing catalyst calendars. Do not use for full event underwriting; use event-driven-analyzer. | 2026-12-07 |
+| `cbioportal-skill` | cbioportal-skill | Use this when: Submit compact cBioPortal API requests for studies, molecular profiles, mutations, clinical data, and samples. Use when a user wants concise c... | 2026-12-07 |
+| `cdn-caching` | cdn-caching | Use this when: Debug Vercel CDN caching — cache hit rate, stale content, revalidation behavior, ISR + PPR, per-request cache reasons (cacheReason), and costs. | 2026-12-07 |
+| `cellxgene-skill` | cellxgene-skill | Use this when: Submit compact CELLxGENE Discover API requests for public collection and dataset metadata. Use when a user wants concise single-cell collectio... | 2026-12-07 |
+| `ceo-advisor` | ceo-advisor | Executive leadership guidance for strategic decision-making, organizational development, and stakeholder management. Use when planning strategy, preparing bo... | 2026-04-02 |
+| `ceo_patrol_control` | CEO Patrol & Control | 慈光基金會總幹事日/週/月定期巡視與控制清單，以及 TickTick 任務治理規範（包含 4D 分類、@場合、心力標籤與 12 大業務資料夾分類）。 | 2026-05-31 |
+| `chankuan-ai` | chankuan-ai | 依禪寬《AI 溝通之道》把工作目標拆成背景、結果標準、角色、規劃與執行。適用於個人品牌定位、直播與短影音腳本、草稿迭代和智能體工作流程。 | 2026-11-04 |
+| `chankuan-live` | chankuan-live | 依禪寬人性溝通頻道的《零粉絲極速起號》四講及時間碼，協助準備直播口播、受眾與內容安排、同場回放複盤。適用於運用這套課程的方法；課中推流機制及成效說法不當成已核平台規則。 | 2026-11-04 |
+| `chankuan-sword` | chankuan-sword | 依《人性銷售獨孤九劍》九講辨認銷售或售後卡點，設計需求訪談、產品比較、風險說明、成交邀請、交付、轉介紹與朋友圈內容。適用於直播、門店、商業練習、銷售複盤及回查課程原意。 | 2026-11-03 |
+| `chankuan-yin` | chankuan-yin | 依禪寬《人性銷售九陰真經》完整九講，設計銷售學習、直播、交付與標杆練習，附課文時間碼及可檢核應用。使用者指定這門課或要求按其道法術器分析情境時使用；不代替完整獨孤九劍課。 | 2026-11-03 |
+| `chat-sdk` | chat-sdk | Use this when: Vercel Chat SDK expert guidance. Use when building multi-platform chat bots — Slack, Telegram, Microsoft Teams, Discord, Google Chat, GitHub, ... | 2026-12-07 |
+| `chatgpt-app-submission` | chatgpt-app-submission | Use this when: Inspect a ChatGPT Apps MCP server codebase and generate chatgpt-app-submission.json with app info suggestions, tool hint justifications, test ... | 2026-12-07 |
+| `chatgpt-apps` | chatgpt-apps | Use this when: Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to de... | 2026-12-07 |
+| `chebi-skill` | chebi-skill | Use this when: Submit compact ChEBI 2.0 API requests for chemical search, compound lookup, ontology traversal, and structure metadata. Use when a user wants ... | 2026-12-07 |
+| `chembl-skill` | chembl-skill | Use this when: Submit compact ChEMBL API requests for activity, molecule, target, mechanism, and text-search endpoints. Use when a user wants concise ChEMBL ... | 2026-12-07 |
+| `china-cloud-hosting` | china-cloud-hosting | 為「大陸可用」需求選擇雲伺服器（輕量應用伺服器/VPS）：性價比比較、官網即時價格抓取技巧、實名認證、ICP 備案與續費陷阱。當使用者要在大陸雲服務上架伺服器、比較騰訊雲／阿里雲／華為雲方案價格、或詢問備案規定時使用。 | 2026-10-03 |
+| `china-cloud-server-ops` | china-cloud-server-ops | 大陸可用雲伺服器（騰訊/阿里輕量等）選購比較、兩岸連線區域決策、ICP 備案判斷，與把靜態個人 app 部署到自有 VPS 的作業流程。 | 2026-10-02 |
+| `choose-zoom-approach` | choose-zoom-approach | Use this when choosing architecture. | 2026-12-07 |
+| `chronicle` | chronicle | Allows you to view the user's screen as well as several hours of history. Use when the user makes a reference to their recent work, for which it'd be helpful... | 2026-06-19 |
+| `chunk` | chunk | Use this when: Use CircleCI Chunk for AI-assisted CI/CD work through either the Chunk web UI or the chunk-cli. Trigger this skill when users ask to set up Ch... | 2026-12-07 |
+| `cia-check` | cia-check | 寫程式、改程式、審查或部署之前必用；遇到會經手帳號、個資、兒少個案或金流的服務要上線時，或被要求做 CIA／資安檢核、威脅建模時，都用這份清單。 | 2026-12-07 |
+| `circleci-builds` | circleci-builds | Use this when: Diagnose and fix failing CircleCI builds quickly and safely. Use when users ask to investigate failed CircleCI jobs, triage flaky pipelines, i... | 2026-12-07 |
+| `circleci-cli` | circleci-cli | Use this when: Operate and troubleshoot CircleCI using the CircleCI CLI. Use when users ask to authenticate CLI access, inspect pipeline/workflow/job status,... | 2026-12-07 |
+| `circleci-config` | circleci-config | Use this when: Optimize CircleCI configuration for speed, reliability, and maintainability. Use when users ask to improve `.circleci/config.yml`, reduce CI r... | 2026-12-07 |
+| `civic-skill` | civic-skill | Use this when: Submit compact CIViC GraphQL requests for cancer variant interpretation schema inspection and targeted evidence retrieval. Use when a user wan... | 2026-12-07 |
+| `clean-up-dropbox-content` | clean-up-dropbox-content | Use this when: Clean up Dropbox content by identifying obsolete, duplicate, temporary, or unwanted files and deleting only after explicit review. Use when th... | 2026-12-07 |
+| `cli-creator` | cli-creator | Use this when: Build a composable CLI for Codex from API docs, an OpenAPI spec, existing curl examples, an SDK, a web app, an admin tool, or a local script. ... | 2026-12-07 |
+| `clinicaltrials-skill` | clinicaltrials-skill | Use this when: Submit compact ClinicalTrials.gov API v2 requests for study search, metadata, enums, search areas, and field statistics. Use when a user wants... | 2026-12-07 |
+| `clinvar-variation-skill` | clinvar-variation-skill | Use this when: Submit compact ClinVar Clinical Tables and NCBI Variation requests for search, VCV, RCV, SCV, and RefSNP lookups. Use when a user wants varian... | 2026-12-07 |
+| `cloud-server-procurement` | cloud-server-procurement | 協助 Gary 研究、比價與購買大陸可用／兩岸速度好的雲伺服器（騰訊雲輕量 Lighthouse、阿里雲 SWAS）：即時抓官網價格、兩岸區域選擇邏輯、台灣人實名認證、ICP 備案判斷、續費陷阱、購買當下給手動點選清單。 | 2026-10-02 |
+| `cloudflare` | cloudflare | Use this when: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents SDK), networking (Tun... | 2026-12-07 |
+| `cloudflare-deploy` | cloudflare-deploy | Use this when: Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, ho... | 2026-12-07 |
+| `cms` | cms | Use this when: Headless CMS integration guidance — Sanity (native Vercel Marketplace), Contentful, DatoCMS, Storyblok, and Builder.io. Covers studio setup, c... | 2026-12-07 |
+| `code-review` | code-review | Use this when: Reviews code changes using CodeRabbit AI. Use when user asks for code review, PR feedback, code quality checks, security issues, or requests f... | 2026-12-07 |
+| `codex` | codex | Delegate coding to OpenAI Codex CLI (features, PRs). | 2026-06-09 |
+| `codex-expo-run-actions` | codex-expo-run-actions | Use this when: Wire Expo projects into the Codex app with project-local run scripts and .codex/environments/environment.toml actions. Use when the user wants... | 2026-12-07 |
+| `codex-long-task-manager` | codex-long-task-manager | 管理 Codex 的大型、長時間、多階段程式開發任務，避免反覆壓縮上下文、重複讀檔、無限制掃描、測試輸出爆量與任務範圍失控。當使用者提到長任務、上下文壓縮、compaction、context compression、反覆讀檔、專案太大、跨多檔案修改、大型重構、分階段實作、交接摘要、TASK_PLAN.md 或 ... | 2026-07-25 |
+| `collect-files-with-request` | collect-files-with-request | Use this when: Create, inspect, and manage Dropbox file requests for collecting uploads from other people. Use when the user asks to collect files, request u... | 2026-12-07 |
+| `company-tearsheet` | company-tearsheet | Use this when creating source-backed public issuer tearsheets. Do not use for private diligence, fund diligence, vendors, or market maps. | 2026-12-07 |
+| `comps-valuation` | comps-valuation | Use this when: Produce Public Equity Investing comparable-company valuation in report or workbook mode. Use for peer selection, multiple analysis, valuation ... | 2026-12-07 |
+| `computer-use` | computer-use | Drive the user's desktop in the background — clicking, typing, scrolling, dragging — without stealing the cursor, keyboard focus, or switching virtual deskto... | 2026-06-29 |
+| `connect-chatcut-desktop` | connect-chatcut-desktop | Use this when: Install, open, connect, or repair ChatCut Desktop when the chatcut_desktop MCP tools are missing or unavailable. Do not use from a managed age... | 2026-12-07 |
+| `connect-recommend` | connect-recommend | Use this when: Use this skill when the user asks about Stripe Connect configuration, charge patterns, Dashboard access, or how to get started with Connect, i... | 2026-12-07 |
+| `control-chrome` | control-chrome | Control the user's Chrome browser for tasks that depend on existing Chrome state: tabs, logged-in sessions, cookies, or extensions. Prefer purpose-built conn... | 2026-06-06 |
+| `control-in-app-browser` | control-in-app-browser | Control the in-app Browser. Use to open, navigate, inspect, test, click, type, screenshot, or verify local targets such as localhost, 127.0.0.1, ::1, file://... | 2026-06-06 |
+| `conversation-intelligence` | conversation-intelligence | Use this when: Twilio Conversation Intelligence development guide. Use when building real-time or post-call conversation analysis, language operator pipeline... | 2026-12-07 |
+| `conversation-interpreter` | conversation-interpreter | 解讀轉傳的對話、群組訊息、或任何複雜溝通內容。將雜亂的對話整理成清楚的重點摘要，用白話解釋，並可協助草擬回覆。適用於：工作群組訊息、Email 往來、會議記錄、官方通知、合約條款等需要快速理解的內容。 | 2026-04-02 |
+| `core_leadership_styles` | Core Leadership Styles | 記錄廖慧雯（廖主任、廖老師）、詹前柏（詹主任、詹常董吳省常（吳董事長）三位核心主管的督導、溝通風格與常見思維模式，用於輔助對話、參與決策或起草訊息時參考。 | 2026-04-03 |
+| `core_meeting_agenda_generator` | Core Meeting Agenda Generator | 當 Gary 說「準備後天慈光核心主管會議」、「準備下次慈光核心主管會議」、「核心主管會議議程」等語句時，負責回顧上次慈光核心主管會議、追蹤待辦、掃描兩次會議間 Inbox 重大事項，並產出給董事長與常董層級確認的下次議程。 | 2026-05-24 |
+| `core_meeting_coordinator` | Core Meeting Coordinator | 協助處理「慈光核心會議」的協調、確認與通知擬稿。 | 2026-04-03 |
+| `create-data-context` | create-data-context | Use this when: Create, update, inspect, or repair Data Analytics semantic layers. Use when the user asks to save data context or create a semantic layer that... | 2026-12-07 |
+| `cron-jobs` | cron-jobs | Use this when: Vercel Cron Jobs configuration and best practices. Use when adding, editing, or debugging scheduled tasks in vercel.json. | 2026-12-07 |
+| `cuopt-user-rules` | cuopt-user-rules | Use this when: Base rules for end users calling NVIDIA cuOpt (routing/LP/MILP/QP/install/server). Not for cuOpt internals — use cuopt-developer for those. | 2026-12-07 |
+| `d3-data-visualization` | d3-data-visualization | Use this when: Build custom data visualizations with D3. Use when the user needs SVG or DOM-based charts, rich annotation, domain-native contextual backgroun... | 2026-12-07 |
+| `daily-improvement-image` | daily-improvement-image | 讀取 Notion 中的「日精進」內容，使用 wkhtmltoimage (或其他工具) 生成精美圖片，並回傳給使用者。支援自動更新 Notion 頁面的 Cover 或內容圖片。 | 2026-04-02 |
+| `daily-work-log` | 每日工作日誌 | Use this when turning end-of-day team reports into a full work log, classifying importance/urgency, proposing a priority schedule, and preparing items for di... | 2026-12-07 |
+| `dashboard-expert` | dashboard-expert | Use this when: Full CRUD and analysis for Mixpanel dashboards. Use when the user asks to build, create, analyze, read, understand, explain, modify, update, e... | 2026-12-07 |
+| `dashboards-and-real-time-visualization` | dashboards-and-real-time-visualization | Use this when: Design dashboards and live visualization systems. Use when the user needs monitoring views, streaming charts, coordinated interactions, downsa... | 2026-12-07 |
+| `data-autocleaning` | data-autocleaning | Automated data quality and transformation capabilities for Dataform/dbt/BigQuery | 2026-05-30 |
+| `data-visualization` | data-visualization | Use this when: Route web data visualization work. Use when the user needs chart choice, visual critique, dashboards, maps or geospatial views, Gantt timeline... | 2026-12-07 |
+| `dataform-bigquery` | dataform-bigquery | Expertise in generating clean, correct, and efficient Dataform pipeline | 2026-05-30 |
+| `dbt-bigquery` | dbt-bigquery | Expert guidance for creating, modifying, and optimizing dbt pipelines | 2026-05-30 |
+| `dcf-model-builder` | dcf-model-builder | Use this when building public-equity DCF valuation workbooks. Default to the banker formula workbook path for new model builds; use deterministic exports onl... | 2026-12-07 |
+| `debug-zoom` | debug-zoom | Use this when debugging issues. | 2026-12-07 |
+| `debug-zoom-integration` | debug-zoom-integration | Use this when isolating failures. | 2026-12-07 |
+| `debugging-instruments` | debugging-instruments | Debug iOS apps and profile performance using LLDB, the interactive Memory Graph Debugger, and Instruments. Use for crashes, retain-cycle inspection, hangs, b... | 2026-07-20 |
+| `deck-report-qc` | deck-report-qc | Use this when running first-pass QC on Public Equity Investing decks or reports. Do not use as external-circulation certification. | 2026-12-07 |
+| `deep-security-scan` | deep-security-scan | Use this when the user asks for a deep, exhaustive, multi-pass, or variance-reducing repository-wide or scoped-path Codex Security scan. Run repeated complet... | 2026-12-07 |
+| `define-goal` | define-goal | Use this when: Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an ob... | 2026-12-07 |
+| `define-security-policy` | define-security-policy | Use this when: Define, review, or update SECURITY.md guidance for a repository or component. Use when the user wants to clarify what Codex Security should re... | 2026-12-07 |
+| `deploy-personal-tasks-firebase` | deploy-personal-tasks-firebase | 安全預覽、部署、驗證或回切 repair-website/public/personal-tasks 的 Firebase Hosting 網站。當使用者要求部署、發布、更新網站、驗證正式站、建立預覽頻道，或還原 tkcy-personal-tasks 時使用；強制鎖定權威來源與獨立 Hosting 設定，建立回... | 2026-08-03 |
+| `deployments-cicd` | deployments-cicd | Use this when: Vercel deployment and CI/CD expert guidance. Use when deploying, promoting, rolling back, inspecting deployments, building with --prebuilt, or... | 2026-12-07 |
+| `design-kpis` | design-kpis | Use this when: Design KPI frameworks, metric definitions, targets, guardrails, and measurement plans for product or business decisions. Use when success metr... | 2026-12-07 |
+| `design-qa` | design-qa | Use this when: Internal prototype QA helper. Use only after a Product Design prototype, URL-to-code build, or image-to-code build has a source visual target ... | 2026-12-07 |
+| `developing-with-bigquery` | developing-with-bigquery | A repository of BigQuery-specific logic, knowledge, and specialized standards. Use this skill whenever you are doing anything with BigQuery, including: 1. Bi... | 2026-05-30 |
+| `discovering-gcp-data-assets` | discovering-gcp-data-assets | Finds and inspects data assets within Google Cloud. Relevant when any of the following conditions are true: 1. The user request involves finding, exploring, ... | 2026-05-30 |
+| `discovery.md (GAA 規格書)` | discovery.md (GAA 規格書) | 建立一個專屬於 Gary 的高效行政中控台，整合行事曆、工作日誌與檔案管理，透過單一入口網站即可掌握所有行政事務。 | 2026-04-02 |
+| `dispatching-parallel-agents` | dispatching-parallel-agents | Use this when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies | 2026-12-07 |
+| `doc-to-audiobook` | doc-to-audiobook | 把文檔（docx/PDF/txt/md）朗讀成自然語音檔（MP3）。優先用 edge-tts 微軟神經網路聲音；內建 TTS 無 key、ffmpeg 損壞時的完整替代流程。使用者要求「唸給我聽」「生成音檔」「朗誦」文檔時使用。 | 2026-08-26 |
+| `documents` | documents | Create, edit, redline, and comment on `.docx`, Word, and Google Docs-targeted document artifacts inside the container, with a strict render-and-verify workfl... | 2026-06-02 |
+| `docx_diff_annotator` | DOCX Diff Annotator | 比對兩份 Word 文件（新舊版），在不變更原始格式的前提下，以紅色標註修改處；並可從 PDF 會議逐字稿中擷取遺漏的討論要點，以綠色補充標註。產出一份帶有完整修訂標記的 DOCX 檔案。 | 2026-05-08 |
+| `durable-objects` | durable-objects | Use this when: Create and review Cloudflare Durable Objects. Use when building stateful coordination (chat rooms, multiplayer games, booking systems), implem... | 2026-12-07 |
+| `dynamo-interconnect-check` | dynamo-interconnect-check | Use this when: Validate that a Dynamo deployment's NIXL/UCX/NCCL interconnect is ready for disaggregated serving over RDMA/NVLink. Use after recipe-runner br... | 2026-12-07 |
+| `dynamo-router-starter` | dynamo-router-starter | Use this when: Start or patch Dynamo router modes and run router endpoint smoke checks. Use for round-robin, KV-aware, least-loaded, or device-aware routing ... | 2026-12-07 |
+| `earnings-deep-dive` | earnings-deep-dive | Use this when analyzing public-company earnings after results, guidance, transcript, or call commentary. Do not use for pre-print previews. | 2026-12-07 |
+| `earnings-preview` | earnings-preview | Use this when preparing full pre-earnings preview reports with executive summary, expectation bar, guidance credibility, KPI dashboard, scenarios, and call q... | 2026-12-07 |
+| `economic-impact-report` | economic-impact-report | Use this when translating a specific event, policy change, macro shock, or industry development into public-equity issuer, sector, earnings, valuation, posit... | 2026-12-07 |
+| `efo-ontology-skill` | efo-ontology-skill | Use this when: Submit compact EFO OLS4 requests for search, term lookup, children, and descendants. Use when a user wants concise EFO resolution or ontology-... | 2026-12-07 |
+| `ego-browser` | ego-browser | When you need a browser, read this Skill by default. Use it to open and operate websites, fill forms, click buttons, take screenshots, extract page data, sig... | 2026-12-05 |
+| `eli5` | eli5 | Explain a topic like I'm a 5 year old. Use when the user types /eli5 <topic> or asks for a dead-simple picture explainer of how something works. | 2026-08-23 |
+| `email` | email | Use this when: Email sending integration guidance — Resend (native Vercel Marketplace) with React Email templates. Covers API setup, transactional emails, do... | 2026-12-07 |
+| `emil-design-eng` | emil-design-eng | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. | 2026-07-23 |
+| `employee_handbook_regulation_formatter` | 員工手冊各項辦法規章格式化 | 格式化慈光基金會員工手冊、辦法、規章、制度文件與附件。適用 Word .docx 的章條自動大綱、標楷體、字級、修訂日期、條文續行縮排、附件表格、內部連結與交付驗證。 | 2026-05-14 |
+| `encode-skill` | encode-skill | Use this when: Submit compact ENCODE REST API requests for object lookups, portal-style search, and metadata retrieval. Use when a user wants concise ENCODE ... | 2026-12-07 |
+| `ensembl-skill` | ensembl-skill | Use this when: Submit compact Ensembl REST API requests for lookup, overlap, cross-reference, and variation endpoints. Use when a user wants concise Ensembl ... | 2026-12-07 |
+| `env-vars` | env-vars | Use this when: Vercel environment variable expert guidance. Use when working with .env files, vercel env commands, OIDC tokens, or managing environment-speci... | 2026-12-07 |
+| `environment-discovery-for-productivity-tooling` | environment-discovery-for-productivity-tooling | A class-level, reusable playbook for read-only discovery of local machine configuration, credentials, scripts, and repository layout when troubleshooting or ... | 2026-08-12 |
+| `epigraphdb-skill` | epigraphdb-skill | Use this when: Submit compact EpiGraphDB API requests for ontology, literature, MR, gene-drug, and support-path evidence. Use when a user wants concise EpiGr... | 2026-12-07 |
+| `eqtl-catalogue-skill` | eqtl-catalogue-skill | Use this when: Submit compact eQTL Catalogue API requests for association retrieval and documented metadata endpoints. Use when a user wants concise public e... | 2026-12-07 |
+| `equity-model-update` | equity-model-update | Use this when: Safely update public-company Excel model copies from source-to-model maps; emits XLSX as the hero artifact and CSV/log/manifest as support. Do... | 2026-12-07 |
+| `erjia-schedule-converter` | Erjia Schedule Converter | 專門處理兒家班表 PDF 轉 Excel，並對齊人資系統班別設定；保留日期欄、班別文字、多行儲存格、顏色語意與排班規則，適用於兒家、保育、生輔股輪值表分析與導入。 | 2026-05-04 |
+| `eva-skill` | eva-skill | Use this when: Submit compact EVA REST requests for species metadata and archived variant lookups. Use when a user wants concise European Variation Archive s... | 2026-12-07 |
+| `evaluate-plugin` | evaluate-plugin | Use this when: Evaluate a local Codex plugin in engineer-friendly language. Use when the user says "evaluate this plugin", "audit this plugin", "why did this... | 2026-12-07 |
+| `evaluate-skill` | evaluate-skill | Use this when: Evaluate a local Codex skill in engineer-friendly terms. Use when the user says "evaluate this skill", "give me an analysis of the game dev sk... | 2026-12-07 |
+| `eve` | eve | Use this when: Build durable AI agents and agent-powered applications with the eve framework. Use when creating, editing, or debugging an eve project, or whe... | 2026-12-07 |
+| `event-driven-analyzer` | event-driven-analyzer | Use this when analyzing dated public-equity event paths, probabilities, payoffs, and expected returns. Do not use for generic catalyst lists, risk sizing, he... | 2026-12-07 |
+| `evolution-island-daily-reading` | evolution-island-daily-reading | 進化島日課陪讀 Skill。用於陪使用者閱讀劉潤日課，從使用者提供的日課原文中提煉有依據、可遷移、和使用者場景有關的啟發，透過短互動生成「小師妹陪讀卡」。適用場景：使用者貼上劉潤日課、公眾號文章或書籍片段，希望讀懂、陪讀、提煉啟發、帶回工作/管理/創業/個人成長場景、生成進化島社群分享。不適用：替劉潤老師發表判斷... | 2026-06-26 |
+| `executing-plans` | executing-plans | Use this when you have a written implementation plan to execute in a separate session with review checkpoints | 2026-12-07 |
+| `expo-api-routes` | expo-api-routes | Use this when: Guidelines for creating API routes in Expo Router with EAS Hosting | 2026-12-07 |
+| `expo-cicd-workflows` | expo-cicd-workflows | Use this when: Helps understand and write EAS workflow YAML files for Expo projects. Use this skill when the user asks about CI/CD or workflows in an Expo or... | 2026-12-07 |
+| `expo-deployment` | expo-deployment | Use this when: Deploying Expo apps to iOS App Store, Android Play Store, web hosting, and API routes | 2026-12-07 |
+| `expo-dev-client` | expo-dev-client | Use this when: Build and distribute Expo development clients locally or via TestFlight | 2026-12-07 |
+| `expo-module` | expo-module | Use this when: Guide for writing Expo native modules and views using the Expo Modules API (Swift, Kotlin, TypeScript). Covers module definition DSL, native v... | 2026-12-07 |
+| `expo-tailwind-setup` | expo-tailwind-setup | Use this when: Set up Tailwind CSS v4 in Expo with react-native-css and NativeWind v5 for universal styling | 2026-12-07 |
+| `expo-ui-jetpack-compose` | expo-ui-jetpack-compose | Use this when: `@expo/ui/jetpack-compose` package lets you use Jetpack Compose Views and modifiers in your app. | 2026-12-07 |
+| `expo-ui-swift-ui` | expo-ui-swift-ui | Use this when: `@expo/ui/swift-ui` package lets you use SwiftUI Views and modifiers in your app. | 2026-12-07 |
+| `faceless-channel` | faceless-channel | Use this when: Use only when the user asks to produce a finished multi-scene narrator-led video and explicitly requests a faceless channel, YouTube automatio... | 2026-12-07 |
+| `figma` | figma | Use this when: Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production ... | 2026-12-07 |
+| `figma-code-connect` | figma-code-connect | Use this when: Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, F... | 2026-12-07 |
+| `figma-code-connect-components` | figma-code-connect-components | Use this when: Connects Figma design components to code components using Code Connect mapping tools. Use when user says "code connect", "connect this compone... | 2026-12-07 |
+| `figma-create-design-system-rules` | figma-create-design-system-rules | Use this when: Generates custom design system rules for the user's codebase. Use when user says "create design system rules", "generate rules for my project"... | 2026-12-07 |
+| `figma-create-new-file` | figma-create-new-file | Use this when: **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `create_new_file` tool call. NEVER call `create_new_file` directly withou... | 2026-12-07 |
+| `figma-design-to-code` | figma-design-to-code | Use this when: **MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill wh... | 2026-12-07 |
+| `figma-generate-design` | figma-generate-design | Use this when: Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers:... | 2026-12-07 |
+| `figma-generate-diagram` | figma-generate-diagram | Use this when: MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading thi... | 2026-12-07 |
+| `figma-generate-library` | figma-generate-library | Use this when: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build compone... | 2026-12-07 |
+| `figma-implement-design` | figma-implement-design | Use this when: Translates Figma designs into production-ready application code with 1:1 visual fidelity. Use when implementing UI code from Figma files, when... | 2026-12-07 |
+| `figma-implement-motion` | figma-implement-motion | Use this when: Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — us... | 2026-12-07 |
+| `figma-swiftui` | figma-swiftui | Use this when: SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma d... | 2026-12-07 |
+| `figma-use` | figma-use | Use this when: **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading th... | 2026-12-07 |
+| `figma-use-figjam` | figma-use-figjam | Use this when: This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context f... | 2026-12-07 |
+| `figma-use-motion` | figma-use-motion | Use this when: Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline d... | 2026-12-07 |
+| `figma-use-slides` | figma-use-slides | Use this when: This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context f... | 2026-12-07 |
+| `file-reference` | file-reference | 自動分類並存放參考資料到 Google Drive。當 Gary 說「放到參考資料」時，自動檢視檔案內容、比對現有分類資料夾，若無相符則建立新資料夾。僅用一層分類。 | 2026-09-06 |
+| `financial-clarity-coach` | financial-clarity-coach | 以逐題問答幫助個人釐清現金、收入、支出、信用卡、貸款、年度費用、緊急預備金、資產、負債與財務自由路線。當使用者說「帶我盤點財務」、「錢都去哪裡」、「我可以花多少」、「有沒有現金流缺口」、「怎麼還債」、「如何存預備金」、「要怎麼開始投資」、「如何達成財務自由」，或提供帳單、薪資、債務與帳戶數字要求整理時使用。 | 2026-08-20 |
+| `financials-normalizer` | financials-normalizer | Use this when normalizing public-company financials from source materials. Do not use for private data rooms or non-financial cleanup. | 2026-12-07 |
+| `find-animation-opportunities` | find-animation-opportunities | Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it d... | 2026-07-23 |
+| `find-dropbox-content` | find-dropbox-content | Use this when: Find Dropbox files and folders relevant to a user request. Use when the user asks to search Dropbox, find a document, locate recent files, bro... | 2026-12-07 |
+| `finding-discovery` | finding-discovery | Use this when Codex is already in the finding-discovery phase of a security scan or the user explicitly asks to discover candidate security findings in a rep... | 2026-12-07 |
+| `finishing-a-development-branch` | finishing-a-development-branch | Use this when implementation is complete, all tests pass, and you need to decide how to integrate the work | 2026-12-07 |
+| `finngen-phewas-skill` | finngen-phewas-skill | Use this when: Fetch compact FinnGen PheWAS summaries for single variants by accepting rsID, GRCh37, or GRCh38 input and resolving to the required GRCh38 que... | 2026-12-07 |
+| `firebase-hosting-deploy` | firebase-hosting-deploy | Deploy, verify, and roll back the TKCY AMS Firebase Hosting sites (repair-website-20251213-v2 project). Covers multi-site topology, overlay-deployment detect... | 2026-09-23 |
+| `first-principles` | First Principles Thinking | This skill should be used when the user asks to "analyze from first principles", "第一性原理", "从根本分析", "从零开始思考", "think from scratch", "question this design", "这... | 2026-06-27 |
+| `fix-finding` | fix-finding | Use this when the user explicitly asks to fix and verify a validated or plausible security finding. Do not use as the primary trigger for full PR, commit, br... | 2026-12-07 |
+| `formal-meeting-agenda` | formal-meeting-agenda | 將前次會議紀錄、逐字稿、追蹤表、附件、行事曆與指定歷史主題，轉成下一次正式 Word 議程，保留核定版型、真正 Word 自動大綱、追蹤對照與來源證據，並完成結構及視覺驗證。當使用者要求製作或更新明天、下次、特定日期的會議議程，把上次決議放入新議程，建立追蹤事項，掃描兩次會議間重大事項，或找出過往談過的主題納入議... | 2026-07-25 |
+| `formal_word_outline_rules` | Formal Word Outline Rules | 產出或修訂任何正式 Word 文件時必用。適用工作日誌、會議紀錄、辦法／規章／制度文件、計畫書、報告、手冊等，要求所有章節與條列都使用 Word 內建自動大綱，不得手打編號。 | 2026-05-24 |
+| `foundation-schedule-leave-import` | foundation-schedule-leave-import | 已整合進 aurora-hr-ops。此 skill 僅作相容入口；基金會假表、行政組班表、班別代號矩陣與 Aurora/震旦 payload 規則已移到 aurora-hr-ops/references/foundation_schedule。 | 2026-05-01 |
+| `frontend-app-builder` | frontend-app-builder | Use this when: Use for new frontend applications, dashboards, games, creative websites, hero sections, and visually driven UI from scratch, or when the user ... | 2026-12-07 |
+| `frontend-design` | frontend-design | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making... | 2026-06-19 |
+| `frontend-testing-debugging` | frontend-testing-debugging | Use this when testing, debugging, or making targeted improvements to rendered frontend apps through the Build Web Apps or web dev plugin: local dev servers, ... | 2026-12-07 |
+| `full-keyboard-table` | full-keyboard-table | 將網站表單或資料表改造成全鍵盤操作表格。適用於使用者要求「全鍵盤操作」、「表格按兩下修改」、「方向鍵選格」、「Enter 編輯」、「Tab 下一欄仍編輯」、「Del 刪除列」等互動。 | 2026-05-09 |
+| `gaa-discovery-spec` | gaa-discovery-spec | GAA 專屬行政入口網站（Gary 行政中控台）專案規格書：願景、權限、模組與檔案管理設計。 | 2026-08-29 |
+| `game-playtest` | game-playtest | Use this when: Run browser-game playtests and frontend QA. Use when the user asks for smoke tests, screenshot-based verification, browser automation, HUD or ... | 2026-12-07 |
+| `game-studio` | game-studio | Use this when: Route early browser-game work. Use when the user needs stack selection and workflow planning across design, implementation, assets, and playte... | 2026-12-07 |
+| `game-ui-frontend` | game-ui-frontend | Use this when: Design UI surfaces for browser games. Use when the user asks for HUDs, menus, overlays, responsive layouts, or visual direction that must prot... | 2026-12-07 |
+| `gantt-chart-visualization` | gantt-chart-visualization | Use this when: Design, critique, route, and implement Gantt charts and schedule visualizations. Use when the user mentions Gantt charts, project schedules, r... | 2026-12-07 |
+| `gather-business-context` | gather-business-context | Use this when: Gather business context from connected or provided sources so downstream analysis starts with the right framing. Use when an analytical questi... | 2026-12-07 |
+| `gcloud-auth-verification` | gcloud-auth-verification | Guidelines for identifying and resolving missing Google Cloud authentication | 2026-05-30 |
+| `gcp-composer-troubleshooting` | gcp-composer-troubleshooting | Provides expert guidance for troubleshooting Cloud Composer (Apache | 2026-05-30 |
+| `gcp-data-pipelines` | gcp-data-pipelines | Primary entry point for building, managing, and orchestrating data pipelines | 2026-05-30 |
+| `gcp-dataflow` | gcp-dataflow | Provides guidance for writing, packaging and executing Apache Beam pipelines | 2026-05-30 |
+| `gcp-pipeline-orchestration` | gcp-pipeline-orchestration | This skill helps the agent generate or update orchestration pipeline | 2026-05-30 |
+| `gcp-pipeline-resource-provisioning` | gcp-pipeline-resource-provisioning | Automates declarative resource creation and provisioning for data pipelines, supporting BigQuery, Dataform, Dataproc, BigQuery Data Transfer Service (DTS), a... | 2026-05-30 |
+| `gcp-spark` | gcp-spark | Develops and executes Spark code on Dataproc Clusters and Serverless. Reads and writes data using BigLake Iceberg catalogs, BigQuery and Spanner. Debugs exec... | 2026-05-30 |
+| `gdrive_direct_sync` | Google Drive Direct Sync Protocol | 處理 Google Drive 與本地端檔案同步的核心準則，繞過桌機版自動同步延遲問題，採「雲端直傳、取得連結、本地備份」三步流程。 | 2026-05-07 |
+| `geist` | geist | Use this when: Expert guidance for Geist, Vercel's default typography system and font family for precise Next.js interfaces. Use when configuring Geist Sans,... | 2026-12-07 |
+| `geistdocs` | geistdocs | Use this when: Expert guidance for Geistdocs, Vercel's documentation template built with Next.js and Fumadocs — MDX authoring, configuration, AI chat, i18n, ... | 2026-12-07 |
+| `gemini-cli` | gemini-cli | Delegate tasks to Google Gemini CLI (headless gemini -p). | 2026-12-04 |
+| `gemini-image-simple` | gemini-image-simple | 使用純 Python 標準庫透過 Gemini API 生成和編輯圖片。零依賴——適用於無法使用 pip/uv 的受限環境。 | 2026-04-02 |
+| `genebass-gene-burden-skill` | genebass-gene-burden-skill | Use this when: Submit compact Genebass gene burden requests for one Ensembl gene ID and one burden set. Use when a user wants concise Genebass PheWAS summaries | 2026-12-07 |
+| `geospatial-and-cartographic-visualization` | geospatial-and-cartographic-visualization | Use this when: Design geospatial and cartographic visualizations. Use when the user needs help deciding whether to use a map, choosing projections or basemap... | 2026-12-07 |
+| `get-context` | get-context | Use this when: Mandatory design-brief gate for clarifying the product and outcome. Use before ideation, image-to-code builds, redesigns, or product UI work t... | 2026-12-07 |
+| `gh-address-comments` | gh-address-comments | Use this when: Help address review/issue comments on the open GitHub PR for the current branch using gh CLI; verify gh auth first and prompt the user to auth... | 2026-12-07 |
+| `gh-fix-ci` | gh-fix-ci | Use this when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context... | 2026-12-07 |
+| `github` | github | Triage and orient GitHub repository, pull request, and issue work through the connected GitHub app. Use when the user asks for general GitHub help, wants PR ... | 2026-06-09 |
+| `gitnexus-cli` | gitnexus-cli | Use when the user needs to run GitNexus CLI commands like analyze/index a repo, check status, clean the index, generate a wiki, or list indexed repos. Exampl... | 2026-06-20 |
+| `gitnexus-debugging` | gitnexus-debugging | Use when the user is debugging a bug, tracing an error, or asking why something fails. Examples: \"Why is X failing?\", \"Where does this error come from?\",... | 2026-06-20 |
+| `gitnexus-exploring` | gitnexus-exploring | Use when the user asks how code works, wants to understand architecture, trace execution flows, or explore unfamiliar parts of the codebase. Examples: \"How ... | 2026-06-20 |
+| `gitnexus-guide` | gitnexus-guide | Use when the user asks about GitNexus itself — available tools, how to query the knowledge graph, MCP resources, graph schema, or workflow reference. Example... | 2026-06-20 |
+| `gitnexus-impact-analysis` | gitnexus-impact-analysis | Use when the user wants to know what will break if they change something, or needs safety analysis before editing code. Examples: \"Is it safe to change X?\"... | 2026-06-20 |
+| `gitnexus-pr-review` | gitnexus-pr-review | Use when the user wants to review a pull request, understand what a PR changes, assess risk of merging, or check for missing test coverage. Examples: \"Revie... | 2026-06-20 |
+| `gitnexus-refactoring` | gitnexus-refactoring | Use when the user wants to rename, extract, split, move, or restructure code safely. Examples: \"Rename this function\", \"Extract this into a module\", \"Re... | 2026-06-20 |
+| `gmail` | gmail | Manage Gmail inbox triage, mailbox search, thread summaries, action extraction, reply drafting, and email forwarding through connected Gmail data. Use when t... | 2026-12-06 |
+| `gmail-inbox-triage` | gmail-inbox-triage | Triage a Gmail inbox into actionable buckets such as urgent, needs reply soon, waiting, and FYI using connected Gmail data. Use when the user asks to triage ... | 2026-06-09 |
+| `gnomad-graphql-skill` | gnomad-graphql-skill | Use this when: Submit compact gnomAD GraphQL requests for frequency, gene constraint, and variant context queries. Use when a user wants concise gnomAD summa... | 2026-12-07 |
+| `goal-taste-toolkit` | goal-taste-toolkit | Turn fuzzy or under-specified AI/agent tasks into six-element long-running goal prompts, and distill a user's AI-output rejection history into a reusable Tas... | 2026-05-27 |
+| `godmode` | godmode | Jailbreak LLMs: Parseltongue, GODMODE, ULTRAPLINIAN. | 2026-06-09 |
+| `gog` | gog | Use the already-authorized local gog CLI for Gmail, Calendar, Chat, Classroom, Drive, Contacts, People, Tasks, Sheets, Docs, Slides, Forms, and Apps Script. | 2026-08-03 |
+| `google-calendar` | google-calendar | Manage scheduling and conflicts in connected Google Calendar data. Use when the user wants to inspect calendars, compare availability, review conflicts, find... | 2026-11-09 |
+| `google-calendar-daily-brief` | google-calendar-daily-brief | Build polished one-day Google Calendar briefs. Use when the user asks for today, tomorrow, or a specific date summary with an agenda, conflict flags, free wi... | 2026-08-13 |
+| `google-calendar-free-up-time` | google-calendar-free-up-time | Find ways to open up meaningful free time in a connected Google Calendar. Use when the user wants to clear up their day, make room for focus time, create a l... | 2026-06-09 |
+| `google-calendar-group-scheduler` | google-calendar-group-scheduler | Find and rank good meeting times for multiple people using connected Google Calendar data. Use when the user wants to schedule a group meeting, compare candi... | 2026-06-09 |
+| `google-calendar-meeting-prep` | google-calendar-meeting-prep | Build a practical meeting prep brief from a connected Google Calendar event and its nearby context. Use when the user wants to prepare for an upcoming meetin... | 2026-06-09 |
+| `google-docs` | google-docs | Use this when: Prompt- and template-complete Google Docs creation and editing with explicit-instruction-authoritative structural preservation, including sema... | 2026-12-07 |
+| `google-drive` | google-drive | Use this when: Use connected Google Drive as the single entrypoint for Drive, Docs, Sheets, and Slides work. Use when the user wants to find, fetch, organize... | 2026-12-07 |
+| `google-drive-comments` | google-drive-comments | Use this when: Write, reply to, and resolve Google Drive comments on Docs, Sheets, Slides, and Drive files with evidence-backed location context. Use when th... | 2026-12-07 |
+| `google-sheets` | google-sheets | Use this when: Analyze and edit connected Google Sheets with range precision. Use when the user wants to create Google Sheets, find a spreadsheet, inspect ta... | 2026-12-07 |
+| `google-slides` | google-slides | Use this when: Route Google Slides authoring requests and derive a design system from a native template or reference deck. Use this skill when the user provi... | 2026-12-07 |
+| `google-workspace` | google-workspace | Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python. | 2026-06-09 |
+| `google_calendar_manager` | Google Calendar Manager | 透過 Google Calendar MCP 讀寫使用者的 Google 行事曆。涵蓋帳號資訊、主要行事曆 ID、可用工具與調用慣例。 | 2026-08-08 |
+| `grammar-of-graphics-and-declarative-visualization` | grammar-of-graphics-and-declarative-visualization | Use this when: Build data visualizations with declarative grammars. Use when the user needs Vega-Lite, Vega, Observable Plot, or grammar-of-graphics reasonin... | 2026-12-07 |
+| `grill-me` | grill-me | A relentless interview to sharpen a plan or design. | 2026-07-08 |
+| `grok` | grok | Delegate coding to xAI Grok Build CLI (features, PRs). | 2026-12-04 |
+| `gsap` | gsap | Use this when: GSAP animation reference for HyperFrames. Covers gsap.to(), from(), fromTo(), easing, stagger, defaults, timelines (gsap.timeline(), position ... | 2026-12-07 |
+| `gtd-capture` | gtd-capture | GTD 收集/捕捉 (Capture) 能力。當使用者需要進行大腦掃除、收集未完成事物、或觸發式清點時使用此技能。 | 2026-04-02 |
+| `gtd實踐` | gtd實踐 | GTD 任務處理準則。當 Gary 提出任何任務或待辦事項時，依照此流程判斷與分類。 | 2026-05-02 |
+| `gtex-eqtl-skill` | gtex-eqtl-skill | Use this when: Fetch GTEx single-tissue eQTL associations from one variant input by accepting rsID, GRCh37, or GRCh38 input and resolving to the required GRC... | 2026-12-07 |
+| `guanwei-brain` | guanwei-brain | 查詢、更新與引用 Gary/李冠葦工作日誌中的重要決策、待追蹤事項、跨日脈絡與主題索引。Use when the user says "冠葦大腦", asks what was decided before, asks for prior work-log context, wants to update the... | 2026-05-01 |
+| `gwas-catalog-skill` | gwas-catalog-skill | Use this when: Submit compact GWAS Catalog REST API v2 requests for studies, associations, SNPs, EFO traits, genes, publications, loci, and metadata. Use whe... | 2026-12-07 |
+| `hatch-pet` | hatch-pet | Use this when: Create, repair, validate, visually QA, and package Codex-compatible animated pets and pet spritesheets from character art, generated images, c... | 2026-12-07 |
+| `hermes-agent` | hermes-agent | Configure, extend, or contribute to Hermes Agent. | 2026-08-24 |
+| `hermes-agent-skill-authoring` | hermes-agent-skill-authoring | Author in-repo SKILL.md: frontmatter, validator, structure, and writing-quality principles. | 2026-06-22 |
+| `hermes-model-onboarding` | hermes-model-onboarding | Mount a new or free model onto Hermes Agent — identify the exact model from vague or blog-sourced names, verify IDs/pricing via the keyless OpenRouter models... | 2026-08-27 |
+| `hermes-ollama-toolcall-diagnostic` | hermes-ollama-toolcall-diagnostic | Use when Hermes uses Ollama through the local proxy and a model stops after text, returns empty content, or fails to continue after tool execution. Covers th... | 2026-07-10 |
+| `hmdb-skill` | hmdb-skill | Use this when: Submit compact HMDB search requests for metabolites, proteins, diseases, and pathways. Use when a user wants concise HMDB summaries | 2026-12-07 |
+| `human-protein-atlas-skill` | human-protein-atlas-skill | Use this when: Submit compact Human Protein Atlas requests for gene JSON, search downloads, and page-level tissue or cell-line lookups. Use when a user wants... | 2026-12-07 |
+| `humanizer-zh` | humanizer-zh | 去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。 基于维基百科的"AI 写作特征"综合指南。检测并修复以下模式：夸大的象征意义、 宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、 AI 词汇、否定式排比、过多的连接性短语。 | 2026-06-20 |
+| `hyperframes` | hyperframes | Use this when: Create video compositions, animations, title cards, overlays, captions, voiceovers, audio-reactive visuals, and scene transitions in HyperFram... | 2026-12-07 |
+| `hyperframes-cli` | hyperframes-cli | Use this when: HyperFrames CLI tool — hyperframes init, lint, inspect, preview, render, transcribe, tts, doctor, browser, info, upgrade, compositions, docs, ... | 2026-12-07 |
+| `hyperframes-registry` | hyperframes-registry | Use this when: Install and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add, installing a block or compone... | 2026-12-07 |
+| `idea-generation` | idea-generation | Use this when triaging public-equity idea candidates. Do not use for final trade recommendations, pitches, memos, or models. | 2026-12-07 |
+| `ideate` | ideate | Use this when: Generate image-based alternatives, remixes, or new design directions from a Product Design brief. Use when the user asks for design variants, ... | 2026-12-07 |
+| `image-gen` | image-gen | 生成 AI 圖片並自動上傳到圖床，可直接分享到 LINE 等通訊軟體。支援中英文提示詞。使用時機：當使用者要求生成圖片、畫圖、製作插圖時。 | 2026-04-02 |
+| `image-to-code` | image-to-code | Use this when: Implement a selected image, screenshot, mockup, or Image Gen reference as a faithful, responsive frontend. | 2026-12-07 |
+| `imagegen` | imagegen | Use this when: Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups... | 2026-12-07 |
+| `improve-animations` | improve-animations | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other ... | 2026-07-23 |
+| `improve-skill` | improve-skill | Use this when: Turn plugin-eval findings into a concrete rewrite brief for a Codex skill. Use when the user already evaluated a skill and now wants Codex to ... | 2026-12-07 |
+| `inbox-file-filing` | inbox-file-filing | 將使用者交付的檔案依日期與事項建檔到 `/Users/leegary/Library/CloudStorage/OneDrive-TKCY/個人app/Inbox`。當使用者說「建檔」、「幫我建檔」、「把檔案丟進 Inbox」、「收進日期資料夾」或提供外部檔案要求歸入 Inbox 時使用；此技能只做 Inbox ... | 2026-08-04 |
+| `inbox_event_index` | Inbox Event Index | 快速查找 `/Users/leegary/Library/CloudStorage/OneDrive-TKCY/個人app/Inbox` 底下事件、信件、會議與附件資料的索引。當使用者詢問 Inbox 內某個事件、日期、會議、主題、人名、附件或「之前放在 Inbox 的資料在哪裡」時使用。 | 2026-04-29 |
+| `inbox_organizer` | Inbox Organizer | 整理已經位於 Inbox 內的檔案，並分類到個人資料夾或長期歸檔位置。只在使用者明確要求「整理 Inbox」、「歸類 Inbox」或長期歸檔時使用；若使用者說「建檔」或要求把外部檔案放進 Inbox，改用 `inbox-file-filing`，不要執行本技能的外移流程。一切搬動都要遵守 Safe Delete ... | 2026-08-04 |
+| `index` | index | Use this when: Route Data Analytics plugin-level requests and broad analytics work to the right focused workflow. Use when Data Analytics is at-mentioned, or... | 2026-12-07 |
+| `infection-control-self-eval-pptx` | Infection Control Self-Eval PPTX | 製作或修訂慈光基金會少家、兒家「感染管制自評」PowerPoint 簡報時使用。涵蓋 Word 自評表抽取、勾選與 NA 判讀、表格式 PPTX 版面、少家/兒家各自資料分流、照片佐證頁、色彩字級規則、常見錯誤修正與程式化驗證。 | 2026-05-27 |
+| `initiating-coverage` | initiating-coverage | Use this when building public-equity-investing initiating coverage reports. Do not use for trade pitches, memos, earnings notes, models, or tearsheets. | 2026-12-07 |
+| `inspect-dropbox-file` | inspect-dropbox-file | Use this when: Inspect a Dropbox file or folder by checking metadata, shared links, and file content when needed. Use when the user asks what a file is, whet... | 2026-12-07 |
+| `intake` | intake | Use this when Creative Production is explicitly invoked or mentioned without a concrete request, when the user asks what Creative Production can do, or when ... | 2026-12-07 |
+| `interactive-explainer` | interactive-explainer | 把文件中的作業流程、角色分工或待確認疑問製成情境動畫與逐步互動網站，處理自然旁白、專有名詞讀音、動畫層次、總結看板及發布驗證。適用於需要看懂動作再進下一步的說明；單純文字摘要不需使用。 | 2026-10-09 |
+| `investigation-mode` | investigation-mode | Use this when: Orchestrated debugging coordinator. Triggers on frustration signals (stuck, hung, broken, waiting) and systematically triages: runtime logs → ... | 2026-12-07 |
+| `ios-app-intents` | ios-app-intents | Use this when: Design App Intents, app entities, and App Shortcuts for iOS system surfaces. Use when exposing app actions or content to Shortcuts, Siri, Spot... | 2026-12-07 |
+| `ios-debugger-agent` | ios-debugger-agent | Use this when: Build, run, and debug iOS apps on Simulator with XcodeBuildMCP. Use when launching an app, inspecting simulator UI or logs, or diagnosing runt... | 2026-12-07 |
+| `ios-ettrace-performance` | ios-ettrace-performance | Use this when: Capture and interpret iOS Simulator ETTrace profiles. Use when profiling launch or runtime latency, comparing traces, or finding CPU-heavy sta... | 2026-12-07 |
+| `ios-memgraph-leaks` | ios-memgraph-leaks | Use this when: Capture and inspect iOS leaks and memgraphs. Use when debugging leaked objects, retain cycles, memory growth, or before/after leak evidence. | 2026-12-07 |
+| `ios-simulator` | ios-simulator | Manages iOS Simulator devices and app tests with xcrun simctl: lifecycle, install/launch, push and location simulation, privacy permissions, deep links, stat... | 2026-07-20 |
+| `ios-simulator-browser` | ios-simulator-browser | Use this when: Mirror an iOS Simulator into the Codex in-app browser and render SwiftUI previews from importable Swift packages in that simulator with hot re... | 2026-12-07 |
+| `ios_incognito_login_persistence` | iOS Incognito Login Persistence | 解決行動裝置 (iOS Chrome/Safari) 在無痕/私密瀏覽模式下，因為 LocalStorage/sessionStorage 被禁用且第一方 Cookie 被清除，導致 OAuth 登入重定向無限循環的解決方案。 | 2026-06-19 |
+| `ipd-skill` | ipd-skill | Use this when: Submit compact IPD REST requests for HLA allele and cell-level metadata using the public IPD query API. Use when a user wants concise IPD summ... | 2026-12-07 |
+| `json-render` | json-render | Use this when: AI chat response rendering guidance — handling UIMessage parts, tool call displays, streaming states, and structured data presentation. Use wh... | 2026-12-07 |
+| `jupyter-notebook` | jupyter-notebook | Use this when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templat... | 2026-12-07 |
+| `jupyter-notebooks` | jupyter-notebooks | Use this when: Create, edit, or validate reproducible SQL or Python notebooks. Use for notebooks, SQL/Python scratchpads, reproducible exploration, audit tra... | 2026-12-07 |
+| `just_do_it_annual_plan` | Just Do It Annual Plan Method | 《只管去做》（邹小强著）的「著陸式年度計畫法」核心方法論，涵蓋從願景→目標→計畫→習慣→每日執行的完整流程。適用於協助使用者制定、檢視、推進年度計畫。 | 2026-04-03 |
+| `kanban-orchestrator` | kanban-orchestrator | Decomposition playbook + anti-temptation rules for an orchestrator profile routing work through Kanban. The "don't do the work yourself" rule and the basic l... | 2026-06-09 |
+| `kanban-worker` | kanban-worker | Pitfalls, examples, and edge cases for Hermes Kanban workers. The lifecycle itself is auto-injected into every worker's system prompt as KANBAN_GUIDANCE (fro... | 2026-06-09 |
+| `keyword_manager` | Keyword Manager | 管理系統內使用的統一標籤與關鍵字清單，確保跨平台（Things 3, Notion, Google Drive）的標籤一致性。 | 2026-04-03 |
+| `knowledge-update` | knowledge-update | Use this when: Corrects outdated LLM knowledge about the Vercel platform and introduces new products. Injected at session start. | 2026-12-07 |
+| `kpi-reporting` | kpi-reporting | Use this when: Prepare KPI readouts, scorecards, WBR/MBR/QBR updates, and executive summaries from quantitative business or product metrics; use when the tas... | 2026-12-07 |
+| `leave_schedule_reader` | Leave Schedule Reader | 讀取基金會假表（Google Sheets）的結構與規則，用於查詢同仁排休、值班安排。 | 2026-04-03 |
+| `lee-thesis-format` | Lee Thesis Format | 修訂、續寫、重整或檢查李冠葦碩士論文 Word 檔時必用。重點包含 Word 分節、頁碼、頁首、真正自動目錄、Word 大綱階層、章節自動編號、表目錄、圖目錄與論文格式一致性。 | 2026-06-10 |
+| `legacy-site-scraping` | legacy-site-scraping | 爬取舊式靜態網站全站內容（FrontPage 年代、Big5/UTF-8 混雜編碼、表格排版），含索引頁枚舉、編碼自動偵測、段落抽取與完整性驗證。當使用者要求「把整本書／整站完整內容爬下來」時使用，特別是中文古典文獻、佛儒典籍網站。 | 2026-09-11 |
+| `line-86` | LINE 附件下載（.86 只讀） | 要從 .86 的 LINE 聊天室／群組下載某則訊息的附件（docx、pdf、xlsx 等）來讀全文時使用；只讀只存、不發訊息。 | 2026-12-07 |
+| `line-attachment-delivery` | line-attachment-delivery | 將使用者核准的文字訊息或指定附件，透過 macOS LINE 或 Hermes Telegram 傳給指定收件人；處理擬稿確認、平台送出、草稿保護、逾時與防重送，也支援 TurboScribe 原始錄音逐檔交付。適用於「傳 LINE」「傳 Telegram」「傳出」或傳錄音檔，不適用於唯讀走訪或大量群發。 | 2026-09-12 |
+| `line-chat-batch-exporter` | line-chat-batch-exporter | Export one or many LINE for Mac conversations to fail-closed, verified text archives with the local LINE 對話下載器 app or the recorded single-chat fast path. Use... | 2026-08-11 |
+| `line-hourly-confirmed-review` | line-hourly-confirmed-review | 依固定時點自動走訪 LINE，回顧上一個走訪時點至本次的完整進展. | 2026-09-16 |
+| `line-keyboard-walk-capture` | line-keyboard-walk-capture | 確認後快速走訪 LINE，依聊天室增量合併歷史、整理近一小時話題、不限時數補足脈絡與待回覆建議。 | 2026-09-14 |
+| `line-today-work-summary` | line-today-work-summary | 安全讀取與整理 LINE 今日、昨天或指定日期工作訊息；涵蓋即時擷取的 prepareTop→單筆→逐筆驗證、本機代理交接、證據對帳、既有匯出分析、跨對話工作摘要與每日網站品質閘門。使用者要求 LINE 彙整、重撈、走訪 N 筆、檢查誤送、更新每日資料或追蹤工作事項時使用。 | 2026-09-12 |
+| `line_local_reader` | LINE Local Reader | 讀取並摘要存放在電腦本地的 LINE 備份訊息 (HTML 格式)。 | 2026-07-13 |
+| `linear` | linear | Use this when: Manage issues, projects & team workflows in Linear. Use when the user wants to read, create or updates tickets in Linear. | 2026-12-07 |
+| `liquid-glass` | liquid-glass | Use this when: Implement and review macOS SwiftUI Liquid Glass UI. Use when adopting system glass, removing conflicting custom chrome, or building glass surf... | 2026-12-07 |
+| `littleboat-email-copy` | littleboat-email-copy | 小船（Littleboattan）2022–2026 年寄給 Gary 的 250 封 Email（去掉系統信）提煉出的文案手法庫，內容包括主旨、開頭鉤子、信件骨架、故事與人設、發售序列節奏、倒數與稀缺、價格與異議、CTA／PS／簽名、學員案例與售後通知、徵才信與雙週報。每條手法都附公式、次數與逐字範例，也標出不... | 2026-10-13 |
+| `littleboat-hub` | littleboat-hub | 小船全套總導航。把 Gary 學過的四套內容（小船《STAR 創課系統》、小船《YouTube 金牌運營秘笈 3.0》、小船 250 封 Email 文案手法、薛藝《零粉絲急速起號法》）和他自己的「習慣真偉大」頻道作業、本機製作工具（3D 動畫、提詞錄音、剪輯、變聲、部署、問卷），串成一條可以一步一步做的路線，任... | 2026-12-05 |
+| `littleboat-youtube-coach` | littleboat-youtube-coach | 依小船《YouTube金牌運營秘笈｜3.0》已核讀教材，逐步協助頻道定位與命名、選題、標題縮圖、腳本、搜尋與描述、社群引流與互動、片長與內容銜接、剪輯輸出驗收、合作規劃、發布準備及數據復盤；也用於接續本課程聽讀與來源補齊。 | 2026-10-17 |
+| `local-skill-install-fallback` | local-skill-install-fallback | Use when Gary asks to install a named skill/repo locally, compare skill roots, or continue after a registry/installer failure. Covers Codex/Hermes/workspace-... | 2026-06-30 |
+| `locus-to-gene-mapper-skill` | locus-to-gene-mapper-skill | Use this when: Map GWAS loci to ranked candidate genes using a deterministic multi-skill chain (EFO -> GWAS -> coordinates -> Open Targets L2G/coloc -> eQTL ... | 2026-12-07 |
+| `long-short-pitch` | long-short-pitch | Use this when building PM-facing Public Equity Investing trade pitches, including sparse-context or partial-section requests. Do not use for formal memos; us... | 2026-12-07 |
+| `mac86-tunnel-sites` | mac86-tunnel-sites | 部署或更新放在 .86 Mac（garylee）上、經獨立 Cloudflare Tunnel 對外的網站。適用 social.tkcy.org、社資組工作台，以及任何 ~/apps 變更必須避開 tkcy-86、tkcy-tasks、preview、蓮心通道的時候。 | 2026-12-08 |
+| `macOS TTS` | macos-tts | Text-to-speech on macOS for Telegram delivery — preferred `edge-tts` neural voices for natural narration, fallback native `say`, plus audio conversion pitfal... | 2026-08-26 |
+| `macos-computer-use` | macos-computer-use | Drive the macOS desktop in the background — screenshots, mouse, keyboard, scroll, drag — without stealing the user's cursor, keyboard focus, or Space. Works ... | 2026-09-23 |
+| `magicpath` | magicpath | Use this when the user mentions MagicPath, designs, UI components, themes, canvas selections, or repo-to-canvas UI work; run magicpath-ai to search, inspect,... | 2026-12-07 |
+| `manage-taskboard` | manage-taskboard | Manage Codex Taskboard / e-taskboard work with taskctl. Use for taskboard issue IDs, status sync, comments, or taskctl cloud setup—not for unrelated product ... | 2026-09-08 |
+| `management_control_rules` | Management Control Rules | Gary 工作任務處置、任務規劃、布達訊息、LINE 任務整理、跨單位協調、owner/期限/完成標準判斷時必用。依據 LINE_全歷史對話_管理者人格與調整建議.md，優先把模糊承諾轉成 owner、期限、卡點、風險、下一步與三張管理表。 | 2026-05-02 |
+| `managing-python-dependencies` | managing-python-dependencies | Ensures proper Python dependency management, avoiding global `pip install` and adhering to project-specific tooling. | 2026-05-30 |
+| `market-sizing` | market-sizing | Use this when: Estimate market, segment, or opportunity size with transparent assumptions and uncertainty. Use for TAM/SAM/SOM, sizing scenarios, or comparin... | 2026-12-07 |
+| `marketplace` | marketplace | Use this when: Vercel Marketplace expert guidance — discovering, installing, and managing third-party integrations via the `vercel integration` CLI. Use when... | 2026-12-07 |
+| `meeting-prep` | meeting-prep | Use this when creating Public Equity Investing meeting prep briefs. Do not use for private diligence, IB, FP&A, legal, or scheduling-only tasks. | 2026-12-07 |
+| `meeting_minutes_generator` | Meeting Minutes Generator | 從逐字稿（PDF）與議程（DOCX）等來源，產出符合正式公文格式的 Word 會議紀錄。使用 Word 內建自動大綱多層次清單編號（壹→一→（一）→1.→(1)），並搭配標楷體、緊湊行距等中文公文慣例。 | 2026-09-12 |
+| `meeting_minutes_reviewer` | Meeting Minutes Reviewer | 審查正式 Word 會議紀錄草稿，先核對會議資訊、人數與附件指涉，再檢查內容正確性、用語與 Word 結構，輸出具體修正清單而非籠統評語。 | 2026-05-31 |
+| `memo-builder` | memo-builder | Use this when drafting or reviewing formal public-equity investment memos. Do not use for live trade construction or credit-first memos; use long-short-pitch... | 2026-12-07 |
+| `metabolights-skill` | metabolights-skill | Use this when: Submit compact MetaboLights requests for study discovery and study-level metabolomics metadata. Use when a user wants concise MetaboLights sum... | 2026-12-07 |
+| `metric-diagnostics` | metric-diagnostics | Use this when: Diagnose why a metric changed or differs from expectation. Use when the task is to identify likely drivers of a metric movement, anomaly, gap,... | 2026-12-07 |
+| `metric-pack-designer` | metric-pack-designer | Use this when: Design custom metric packs for plugin-eval so teams can add local evaluation rubrics that emit schema-compatible checks and metrics. Use when ... | 2026-12-07 |
+| `mgnify-skill` | mgnify-skill | Use this when: Submit compact MGnify API requests for microbiome studies, samples, and biome metadata. Use when a user wants concise MGnify summaries | 2026-12-07 |
+| `micro` | micro | Use this when: Expert guidance for micro — asynchronous HTTP microservices framework by Vercel. Use when building lightweight HTTP servers, API endpoints, or... | 2026-12-07 |
+| `microfrontends` | microfrontends | Use this when: Guide for building, configuring, and deploying microfrontends on Vercel. Use this skill when the user mentions microfrontends, multi-zones, sp... | 2026-12-07 |
+| `migrate-to-codex` | migrate-to-codex | Use this when: Migrate supported instruction files, skills, agents, and MCP config into Codex project and global files. | 2026-12-07 |
+| `mixpanel-auth` | mixpanel-auth | Use this when: Manage Mixpanel Headless authentication: check session state, list/add/use accounts, run OAuth login, switch projects/workspaces, manage targe... | 2026-12-07 |
+| `mixpanel-headless-setup` | mixpanel-headless-setup | Use this when: This skill installs mixpanel_headless, pandas, numpy, matplotlib, seaborn, networkx, anytree, scipy (and pyarrow on Python 3.11+), then verifi... | 2026-12-07 |
+| `mixpanelyst` | mixpanelyst | Use this when: This skill should be used when the user asks about Mixpanel product analytics, event data, funnel analysis, retention curves, cohort analysis,... | 2026-12-07 |
+| `ml-best-practices` | ml-best-practices | CRITICAL RULE: You MUST use this skill whenever the task involves any machine learning tasks or data analysis. Use this skill if the user's prompt or require... | 2026-05-30 |
+| `model-audit-tieout` | model-audit-tieout | Use this when auditing existing Public Equity Investing models or spreadsheets. Do not use to build a new model from scratch. | 2026-12-07 |
+| `monthly-docx-calendar-import` | monthly-docx-calendar-import | 把 Word 月行事曆（慈光基金會格式）整月匯入 Google 行事曆：解析 docx 表格、單位代碼後綴、衝突比對、批次寫入與回讀驗證。 | 2026-08-29 |
+| `multi_agent_file_collaboration` | Multi-Agent File Collaboration | 多智能體協作編輯同一份文件時的分工策略、衝突預防機制與合併流程。確保兩台以上 AI 實例同時作業時不會互相覆蓋內容。 | 2026-04-03 |
+| `narrator` | narrator | Use this when: Activate when the user explicitly names the narrator skill or requests production-ready narration in either case: (1) numbered takes fitted to... | 2026-12-07 |
+| `native-data-fetching` | native-data-fetching | Use this when implementing or debugging ANY network request, API call, or data fetching. Covers fetch API, React Query, SWR, error handling, caching, offline... | 2026-12-07 |
+| `ncbi-blast-skill` | ncbi-blast-skill | Use this when: Submit, poll, and summarize NCBI BLAST Common URL API jobs (Blast.cgi) for nucleotide or protein sequences. Use when a user wants RID status, ... | 2026-12-07 |
+| `ncbi-clinicaltables-skill` | ncbi-clinicaltables-skill | Use this when: Submit compact Clinical Tables NCBI Gene requests for human gene lookup, pagination, and field selection. Use when a user wants concise autoco... | 2026-12-07 |
+| `ncbi-datasets-skill` | ncbi-datasets-skill | Use this when: Submit compact NCBI Datasets v2 requests for assembly, genome, taxonomy, and related metadata endpoints. Use when a user wants concise NCBI Da... | 2026-12-07 |
+| `ncbi-entrez-skill` | ncbi-entrez-skill | Use this when: Submit compact NCBI Entrez E-Utilities requests for PubMed, Gene, Protein, Nucleotide, PMC metadata, and GEO metadata workflows. Use when a us... | 2026-12-07 |
+| `ncbi-pmc-skill` | ncbi-pmc-skill | Use this when: Submit compact NCBI PMC Open Access requests for article/file availability metadata. Use when a user wants concise PMC Open Access summaries; ... | 2026-12-07 |
+| `ncc` | ncc | Use this when: Expert guidance for @vercel/ncc — a simple CLI for compiling Node.js modules into a single file with all dependencies included. Use when bundl... | 2026-12-07 |
+| `nemoclaw-user-get-started` | nemoclaw-user-get-started | Use this when: Installs NemoClaw, launches a sandbox, and runs the first agent prompt. Use when onboarding, installing, or launching a NemoClaw sandbox for t... | 2026-12-07 |
+| `netlify-deploy` | netlify-deploy | Use this when: Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on ... | 2026-12-07 |
+| `next-cache-components` | next-cache-components | Use this when: Next.js 16 Cache Components guidance — PPR, use cache directive, cacheLife, cacheTag, updateTag, and migration from unstable_cache. Use when i... | 2026-12-07 |
+| `next-forge` | next-forge | Use this when: next-forge expert guidance — production-grade Turborepo monorepo SaaS starter by Vercel. Use when working in a next-forge project, scaffolding... | 2026-12-07 |
+| `next-upgrade` | next-upgrade | Use this when: Upgrade Next.js to the latest version following official migration guides and codemods. Use when upgrading Next.js versions, running codemods,... | 2026-12-07 |
+| `nextjs` | nextjs | Use this when: Next.js App Router expert guidance. Use when building, debugging, or architecting Next.js applications — routing, Server Components, Server Ac... | 2026-12-07 |
+| `ngs-amplicon-microbiome` | ngs-amplicon-microbiome | Use this when: Kick off public 16S, 18S, ITS, COI, or other marker-gene amplicon microbiome workflows using nf-core/ampliseq, QIIME2, DADA2, and Cutadapt. | 2026-12-07 |
+| `ngs-analysis-router` | ngs-analysis-router | Use this when: Route BCL, FASTQ, BAM/CRAM, count-matrix, or VCF sequencing requests to the right public NGS analysis skill and ask only the missing assay-spe... | 2026-12-07 |
+| `ngs-atacseq-peaks-qc` | ngs-atacseq-peaks-qc | Use this when: Run or plan ATAC-seq QC, alignment, TSS enrichment, fragment-size, blacklist, peak-calling, consensus peak, and differential accessibility wor... | 2026-12-07 |
+| `ngs-bcl-to-fastq` | ngs-bcl-to-fastq | Use this when: Validate Illumina BCL run folders and sample sheets, plan demultiplexing, review index/UMI/lane choices, run BCL-to-FASTQ conversion, and inte... | 2026-12-07 |
+| `ngs-bulk-rnaseq` | ngs-bulk-rnaseq | Use this when: Dispatch bulk RNA-seq requests to FASTQ-to-count QC or count-matrix differential-expression skills using nf-core/rnaseq, STAR, Salmon, feature... | 2026-12-07 |
+| `ngs-bulk-rnaseq-counts-qc` | ngs-bulk-rnaseq-counts-qc | Use this when: Run or plan bulk RNA-seq FASTQ-to-count processing with sample-sheet, strandedness, genome annotation, alignment or pseudoalignment, MultiQC, ... | 2026-12-07 |
+| `ngs-bulk-rnaseq-differential-expression` | ngs-bulk-rnaseq-differential-expression | Use this when: Run or plan bulk RNA-seq differential-expression analysis from count matrices with replicate, design formula, contrast, batch, normalization, ... | 2026-12-07 |
+| `ngs-chip-cutrun-peaks-qc` | ngs-chip-cutrun-peaks-qc | Use this when: Run or plan ChIP-seq, CUT&RUN, or CUT&Tag QC, control handling, spike-in, peak calling, broad-vs-narrow target selection, replicate, bigWig, a... | 2026-12-07 |
+| `ngs-dna-germline-variants` | ngs-dna-germline-variants | Use this when: Run or plan deep germline WGS, WES, targeted-panel, cohort, or trio variant-calling workflows with reference-build, known-sites, QC, joint-cal... | 2026-12-07 |
+| `ngs-dna-somatic-variants` | ngs-dna-somatic-variants | Use this when: Run or plan tumor-normal, tumor-only, WGS, WES, or cancer-panel somatic variant workflows with pairing, contamination, panel-of-normals, purit... | 2026-12-07 |
+| `ngs-dna-umi-panel-variants` | ngs-dna-umi-panel-variants | Use this when: Run or plan targeted DNA panel variant workflows that use UMIs, duplex consensus reads, molecular barcodes, low-frequency calling, target cove... | 2026-12-07 |
+| `ngs-dna-variant-calling` | ngs-dna-variant-calling | Use this when: Dispatch WGS, WES, or targeted DNA variant requests to germline, somatic, or UMI-panel skills, then plan public nf-core/sarek, GATK4, DeepVari... | 2026-12-07 |
+| `ngs-epigenomics-peaks` | ngs-epigenomics-peaks | Use this when: Dispatch ATAC-seq, ChIP-seq, CUT&RUN, or CUT&Tag requests to assay-specific QC, alignment, signal-track, peak-calling, consensus, and differen... | 2026-12-07 |
+| `ngs-fastq-qc` | ngs-fastq-qc | Use this when: Validate FASTQ inputs, run local FastQC/MultiQC QC, interpret QC signals, and optionally execute fastp or Cutadapt trimming branches without o... | 2026-12-07 |
+| `ngs-runtime-env` | ngs-runtime-env | Use this when: Check whether public NGS tools and packages already exist before downloading, installing, or running a sequencing pipeline. | 2026-12-07 |
+| `ngs-scrna-seq` | ngs-scrna-seq | Use this when: Route single-cell or single-nucleus RNA-seq FASTQs to public count-generation workflows and defer post-count matrix QC, annotation, clustering... | 2026-12-07 |
+| `ngs-shotgun-metagenomics` | ngs-shotgun-metagenomics | Use this when: Kick off public shotgun metagenomics QC, host-depletion, taxonomic profiling, and functional profiling workflows using nf-core/taxprofiler, Kr... | 2026-12-07 |
+| `node-link-and-diagram-layout` | node-link-and-diagram-layout | Use this when: Choose and apply automatic layout strategies for node-link diagrams and connected-node visuals. Use when the user asks how to auto-arrange nod... | 2026-12-07 |
+| `note` | note | Use this module when the user needs to operate real notes or folders in Ainote / Read-Write Notes, including searching, reading content, creating, moving, re... | 2026-08-16 |
+| `notebook-guidance` | notebook-guidance | This skill guides the use of Jupyter notebooks for data analysis, exploration, and visualization, particularly with BigQuery. It outlines best practices for ... | 2026-05-30 |
+| `notes-system` | notes-system | 備忘錄與參考資料管理系統。用於新增、查詢、搜尋備忘錄。當使用者說「記下來」「備忘」「筆記」「記錄這個」「查詢備忘錄」「找之前記的」時使用此技能。支援分類檢索：產品、食譜、工作、健康、財務、聯絡人、其他。 | 2026-10-27 |
+| `notion-integration` | notion-integration | 整合 Notion 功能，支援新增任務、記帳、知識庫。當使用者想要「新增任務」「記帳」「筆記」或提到 Notion 時使用。 | 2026-07-25 |
+| `notion-knowledge-capture` | notion-knowledge-capture | Use this when: Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs ... | 2026-12-07 |
+| `notion-meeting-intelligence` | notion-meeting-intelligence | Use this when: Prepare meeting materials with Notion context and supplemental research; use when gathering context, drafting agendas/pre-reads, and tailoring... | 2026-12-07 |
+| `notion-research-documentation` | notion-research-documentation | Use this when: Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, c... | 2026-12-07 |
+| `notion-spec-to-implementation` | notion-spec-to-implementation | Use this when: Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans ... | 2026-12-07 |
+| `notion_workspace` | Notion Workspace & Core Rules | Gary 的 Notion 工作區架構、核心 DB ID、行為準則、任務管理規則、記帳規則。整合自線上Gaa 與 Macbook Air 兩份 MEMORY.md，去除重複後供 Antigravity 使用。 | 2026-04-03 |
+| `nvidia-skill-finder` | nvidia-skill-finder | Use this when: Use for NVIDIA-related requests where an NVIDIA skill might help, even if the user did not ask for a skill. Trigger on NVIDIA products, hardwa... | 2026-12-07 |
+| `obliteratus` | obliteratus | OBLITERATUS: abliterate LLM refusals (diff-in-means). | 2026-06-09 |
+| `observability` | observability | Use this when: Vercel Observability expert guidance — Drains (logs, traces, speed insights, web analytics), Web Analytics, Speed Insights, runtime logs, cust... | 2026-12-07 |
+| `officecli` | officecli | Create, analyze, proofread, and modify Office documents (.docx, .xlsx, .pptx) using the officecli CLI tool. Use when the user wants to create, inspect, check... | 2026-08-21 |
+| `ollama-tunnel-troubleshooting` | ollama-tunnel-troubleshooting | 當本地 AI/Ollama 無反應、超時、或報 CORS 錯誤時，用於排除 Cloudflare Tunnel、CORS Proxy 與 Ollama 模型名稱不符等常見地端故障。 | 2026-12-08 |
+| `omniverse-cad-to-simready` | omniverse-cad-to-simready | Use this when: Coordinate the end-to-end CAD/source-asset to SimReady workflow. Use for broad requests such as CAD to SimReady, source asset to simulation-re... | 2026-12-07 |
+| `omniverse-realtime-viewer` | omniverse-realtime-viewer | Use this when: Use as the top-level router for Omniverse Realtime Viewer USD app requests and focused viewer reference documents. | 2026-12-07 |
+| `omniverse-usd-performance-tuning` | omniverse-usd-performance-tuning | Use this when: Top-level workflow skill for USD performance diagnosis and optimization. Use for slow loading, high memory, low FPS, or 'optimize my scene' re... | 2026-12-07 |
+| `openai-ads-conversions-setup` | openai-ads-conversions-setup | Use this when: Guide Codex through instrumenting or extending repositories with OpenAI Ads Measurement Pixel and optional Conversions API (CAPI). Use when ad... | 2026-12-07 |
+| `openai-api-troubleshooting` | openai-api-troubleshooting | Use this when an OpenAI API request fails and Codex needs to classify the likely cause, explain the next step, and route to the right follow-up. Covers commo... | 2026-12-07 |
+| `openai-docs` | openai-docs | Use this when the user asks how to build with OpenAI products or APIs, asks about Codex itself or choosing Codex surfaces, needs up-to-date official document... | 2026-12-07 |
+| `openai-platform-api-key` | openai-platform-api-key | Use this when Codex is asked to build, run, test, debug, or configure an OpenAI-backed or provider-unspecified AI app, UI, script, CLI, generator, or tool, e... | 2026-12-07 |
+| `opentargets-skill` | opentargets-skill | Use this when: Submit compact Open Targets Platform GraphQL requests for target, disease, drug, variant, study, and search data, including associated-disease... | 2026-12-07 |
+| `org-hierarchy` | org-hierarchy | 慈光基金會組織架構與層級關係。用於判斷人員上下階層、平行關係、職責範圍。當需要理解組織結構或人事關係時使用此技能。 | 2026-04-02 |
+| `org_operation_db` | Organization Operation Database Manager | 負責在每次產出或整理「每日工作日誌 (Work Log)」時，自動將日誌中的業務決策、管理經驗、底層邏輯洞察提取出來，並累積至「組織運作資料庫」中，形成可複用的機構知識資產。 | 2026-04-03 |
+| `organization-development-meeting-agenda` | organization-development-meeting-agenda | 製作組織發展會議的追蹤議程、待決策事項、附件編號版本與寄送前郵件草稿；適用於已有上次紀錄及近期工作筆記的會議準備。 | 2026-08-25 |
+| `organization_knowledge` | Organization Knowledge | 慈光基金會暨附設機構的組織架構、人員編制、員工手冊位置等管理層級所需的核心知識。 | 2026-04-03 |
+| `organize-dropbox-folder` | organize-dropbox-folder | Use this when: Organize Dropbox files and folders by creating folders, copying content, or moving content into a cleaner structure. Use when the user asks to... | 2026-12-07 |
+| `packaging-notarization` | packaging-notarization | Use this when: Prepare macOS packaging and notarization workflows. Use when archiving apps, validating bundles, or explaining distribution-only failures. | 2026-12-07 |
+| `payments` | payments | Use this when: Stripe payments integration guidance — native Vercel Marketplace setup, checkout sessions, webhook handling, subscription billing, and the Str... | 2026-12-07 |
+| `pdf` | pdf | Use this when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) an... | 2026-12-07 |
+| `persona-switch` | persona-switch | 切换 agent 的人设（soul.md）。本 skill 文件夹内预置三套人设，用户可以在预设人设和原有人设之间自由切换。 | 2026-04-16 |
+| `personal-finance` | personal-finance | 個人財務管理系統 - 記帳、預算追蹤、貸款計算、投資分析 | 2026-04-03 |
+| `personal-page-app-builder` | personal-page-app-builder | Build standalone page apps (小工具/個人app) inside the TKCY 個人app repair-website repo: repo layout & file conventions, shared Firebase auth/config, AI Broker chat... | 2026-10-25 |
+| `personal-tasks-mcp` | personal-tasks-mcp | 連接與維護個人任務管理網站 (tkcy.web.app/personal-tasks) 的 MCP 伺服器：OAuth 授權、權杖刷新代理、Hermes 註冊與疑難排解。 | 2026-08-28 |
+| `personal-tasks-ops` | personal-tasks-ops | 操作個人任務管理網站的作業指引：透過 personal-tasks MCP 工具查詢、新增、修改、排程、刪除任務的意圖對應、回應格式與安全規則。 | 2026-11-06 |
+| `personal_app_archive_classifier` | Personal App Archive Classifier | 當使用者要整理、歸類、搬離 `/Users/leegary/Library/CloudStorage/OneDrive-TKCY/個人app` 或其 `Inbox` 的散檔，且明確希望不要再放在個人app或Inbox底下時使用。此技能會把低風險文件歸檔到 OneDrive 同層既有資料夾，並保留程式專案、設定檔與... | 2026-05-18 |
+| `personalapp-critical-change-governance` | PersonalApp Critical Change Governance | 當任務涉及 `/Users/leegary/Library/CloudStorage/OneDrive-TKCY/個人app`、OneDrive 同步資料、`repair-website`、Firebase Hosting/Database、磁碟清理、資料救援、版本回切、登入綁定、權限修補時必用。要求先鎖定權威來... | 2026-10-25 |
+| `pharmgkb-skill` | pharmgkb-skill | Use this when: Submit compact PharmGKB API requests for genes, variants, clinical annotations, dosing guidelines, and search. Use when a user wants concise P... | 2026-12-07 |
+| `phaser-2d-game` | phaser-2d-game | Use this when: Implement 2D browser games with Phaser. Use when the user wants a Phaser, TypeScript, and Vite stack for scenes, gameplay systems, cameras, sp... | 2026-12-07 |
+| `physical-ai-infrastructure-setup-and-resilient-scaling` | physical-ai-infrastructure-setup-and-resilient-scaling | Use this when the user wants to set up, scale, validate, or harden NVIDIA physical AI infrastructure for synthetic data generation workflows across local Mic... | 2026-12-07 |
+| `physical-ai-neural-reconstruction` | physical-ai-neural-reconstruction | Use this when: Router for NVIDIA NuRec/NRE: USDZ rendering, NCore conversion, 3DGS, gRPC sensor sim, PhysicalAI HF datasets. Do NOT use for SimReady or infra... | 2026-12-07 |
+| `pick-ui-library` | pick-ui-library | Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop... | 2026-07-23 |
+| `piping_line_list_builder` | Piping Line List Builder | 根據物料平衡表、PFD、PS07 詳圖、管材條件表與 GB/T 20801.1-2020，整理 PS07 管線號並產出符合既有 Excel 母版格式的管道一覽表；適用於從 DWG/PFD/物流平衡重建或更新 `公制管径` 頁、判定 `GC2/GC3/-`、以及把成品安全寫回空白表格。 | 2026-04-24 |
+| `plan` | plan | Plan mode: write an actionable markdown plan to .hermes/plans/, no execution. Bite-sized tasks, exact paths, complete code. | 2026-06-09 |
+| `plan-zoom-integration` | plan-zoom-integration | Use this when planning Zoom integrations. | 2026-12-07 |
+| `plan-zoom-product` | plan-zoom-product | Use this when choosing products. | 2026-12-07 |
+| `playwright` | playwright | Use this when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debug... | 2026-12-07 |
+| `playwright-interactive` | playwright-interactive | Use this when: Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging. | 2026-12-07 |
+| `plugin-creator` | plugin-creator | Use this when: Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, and baseline plac... | 2026-12-07 |
+| `plugin-eval` | plugin-eval | Use this when: Help engineers evaluate a local skill or plugin, explain why it scored that way, show what to fix first, measure real token usage, benchmark s... | 2026-12-07 |
+| `portfolio-risk-management` | portfolio-risk-management | Use this when sizing Public Equity Investing positions, finding equity hedges, or building an integrated position-and-hedge risk plan from a listed-equity th... | 2026-12-07 |
+| `posthog` | posthog | Use this when: Analyze product data and manage product tooling in PostHog. Use when the user wants product analytics or insights, HogQL/SQL queries, feature ... | 2026-12-07 |
+| `presentations` | Presentations | Build PowerPoint PPTX decks with artifact-tool presentation JSX | 2026-06-02 |
+| `pride-skill` | pride-skill | Use this when: Submit compact PRIDE Archive API requests for proteomics project discovery and project-level metadata. Use when a user wants concise PRIDE sum... | 2026-12-07 |
+| `proactive-agent-3` | proactive-agent | Transform AI agents from task-followers into proactive partners that anticipate needs and continuously improve. Now with WAL Protocol, Working Buffer, Autono... | 2026-04-03 |
+| `probe-sdk` | probe-sdk | Use this when using Probe SDK. | 2026-12-07 |
+| `produce` | produce | Use this when the user wants to create, explore, adapt, refine, polish, or review visual creative such as campaigns, ads, social posts, product imagery, scen... | 2026-12-07 |
+| `product-business-analysis` | product-business-analysis | Use this when: Analyze product or business data to support a decision or recommendation. Use when a decision depends on metric-backed evidence, such as choos... | 2026-12-07 |
+| `product-price-inquiry` | product-price-inquiry | Use when the user asks 詢價、查市價、多少錢、比價、建議售價，或要求替進銷存商品補價格。找不到同款時改查相似品或一般同類商品，整理可點選的價格方案。 | 2026-08-24 |
+| `productivity` | productivity | Coherent productivity operating model covering goals, projects, tasks, habits, planning, reviews and overload triage in ~/productivity/. | 2026-08-29 |
+| `proposal_plan_generator` | Proposal Plan Generator | 為慈馨兒少之家產出正式的「計畫書」Word 文件（如物資需求申請、設備改善計畫等）。依照機構既定格式、公文書寫慣例與過往修訂經驗，直接輸出可送簽的 DOCX 檔案。 | 2026-05-08 |
+| `propose-security-hardening` | propose-security-hardening | Use this when: Develop evidence-backed structural and architectural security hardening proposals from vulnerability disclosures, supplied findings, incident ... | 2026-12-07 |
+| `proteomexchange-skill` | proteomexchange-skill | Use this when: Submit compact ProteomeXchange PROXI requests for datasets, libraries, peptidoforms, proteins, PSMs, spectra, and USI examples. Use when a use... | 2026-12-07 |
+| `pubchem-pug-skill` | pubchem-pug-skill | Use this when: Submit compact PubChem PUG REST requests for compound properties, descriptions, assay summaries, and substance metadata. Use when a user wants... | 2026-12-07 |
+| `public-equity-investing` | public-equity-investing | Use this when: Route Public Equity Investing workflows for listed-company and public-security research, earnings analysis, valuation, model updates, long/sho... | 2026-12-07 |
+| `publish-artifact-to-sites` | publish-artifact-to-sites | Use this when: Publish a validated Data Analytics report or dashboard artifact through Sites. Use automatically for durable artifacts in any positively ident... | 2026-12-07 |
+| `quickgo-skill` | quickgo-skill | Use this when: Submit compact QuickGO requests for GO terms, annotations, and ontology traversal. Use when a user wants concise QuickGO summaries | 2026-12-07 |
+| `rcsb-pdb-skill` | rcsb-pdb-skill | Use this when: Submit compact RCSB PDB requests for core metadata, Search API queries, and FASTA downloads. Use when a user wants concise RCSB summaries; sav... | 2026-12-07 |
+| `react-and-nextjs-data-visualization` | react-and-nextjs-data-visualization | Use this when: Integrate data visualizations into React and Next.js applications. Use when the user needs chart components, UML-like or architecture diagram ... | 2026-12-07 |
+| `react-best-practices` | react-best-practices | Use this when: React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactori... | 2026-12-07 |
+| `react-three-fiber-game` | react-three-fiber-game | Use this when: Build React-hosted 3D browser games with React Three Fiber. Use when the user wants pmndrs-based scene composition, shared React state, and 3D... | 2026-12-07 |
+| `react_history_immunity` | React History Immunity (Undo/Redo) | 處理 React 嚴格模式與重複渲染事件下的 undo/redo 歷史堆疊「深層免疫」架構原則。 | 2026-04-03 |
+| `reactome-skill` | reactome-skill | Use this when: Submit compact Reactome ContentService requests for pathway, event, participant, search, and diagram-related data. Use when a user wants conci... | 2026-12-07 |
+| `reading-group-study-pack` | reading-group-study-pack | Use when the user wants a reading-group or book-club package built from local source material, especially chapter notes, markdown summaries, chapter-to-frame... | 2026-05-27 |
+| `receiving-code-review` | receiving-code-review | Use this when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires te... | 2026-12-07 |
+| `remotion-best-practices` | remotion-best-practices | Use this when: Router for all Remotion skills | 2026-12-07 |
+| `remotion-captions` | remotion-captions | Use this when: Transcribing, displaying and animating captions | 2026-12-07 |
+| `remotion-create` | remotion-create | Use this when: Create a new Remotion video | 2026-12-07 |
+| `remotion-docs` | remotion-docs | Use this when: Search Remotion documentation | 2026-12-07 |
+| `remotion-interactivity` | remotion-interactivity | Use this when: Structure Remotion markup for interactivity | 2026-12-07 |
+| `remotion-maps` | remotion-maps | Use this when: Remotion Map animation knowledge | 2026-12-07 |
+| `remotion-markup` | remotion-markup | Use this when: Content, animation and effects best practices | 2026-12-07 |
+| `remotion-multimedia` | remotion-multimedia | Use this when: Interacting with Mediabunny | 2026-12-07 |
+| `remotion-render` | remotion-render | Use this when: Export a Remotion video | 2026-12-07 |
+| `remotion-saas` | remotion-saas | Use this when: Build an app with Remotion | 2026-12-07 |
+| `remotion-studio` | remotion-studio | Use this when: Preview a Remotion video | 2026-12-07 |
+| `remotion-upgrade` | remotion-upgrade | Use this when: Upgrade Remotion, and related packages | 2026-12-07 |
+| `render-deploy` | render-deploy | Use this when: Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user ... | 2026-12-07 |
+| `report-to-google-doc` | report-to-google-doc | Use this when: Narrow conversion skill. Invoke only when the user explicitly asks to convert an existing local or blob-hosted HTML analytics report into a Go... | 2026-12-07 |
+| `report-to-google-slides` | report-to-google-slides | Use this when: Narrow conversion skill. Invoke only when the user explicitly asks to convert an existing HTML analytics report into a native Google Slides deck. | 2026-12-07 |
+| `report-to-pdf` | report-to-pdf | Use this when: Narrow conversion skill. Invoke only when the user explicitly asks to convert an existing Data Analytics report, dashboard, or inline chart ex... | 2026-12-07 |
+| `reports-pdfs-and-slide-automation` | reports-pdfs-and-slide-automation | Use this when: Lay out and export data-rich reports and documents. Use when the user needs report structure, figure packaging, PDFs, PowerPoint or Google Sli... | 2026-12-07 |
+| `requesting-code-review` | requesting-code-review | Use this when completing tasks, implementing major features, or before merging to verify work meets requirements | 2026-12-07 |
+| `research` | research | Use this when: Run fast, source-grounded UX research on the highest-signal problems users are experiencing with a user-specified digital product. Use when th... | 2026-12-07 |
+| `research-router-skill` | research-router-skill | Use this when: Route broad or ambiguous life-sciences research requests to the right skills, normalize core entities, optionally parallelize independent evid... | 2026-12-07 |
+| `reverse-engineer-anything` | reverse-engineer-anything | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence t... | 2026-10-15 |
+| `review-animations` | review-animations | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. | 2026-07-23 |
+| `review-writing` | review-writing | 依寫作課程的對象感與邏輯力，審查中文公開寫作的草稿、大綱或作品集；適用於情感／故事／觀點文及乾貨／經驗／技能文。當使用者要求審查、批改、診斷文章、檢查作品集方向，或取得有文本證據的修訂優先順序時使用。 | 2026-08-10 |
+| `rhea-skill` | rhea-skill | Use this when: Submit compact Rhea reaction search requests for biochemical reactions and reaction IDs. Use when a user wants concise Rhea summaries | 2026-12-07 |
+| `rivet-sdk` | rivet-sdk | Use this when using Rivet SDK. | 2026-12-07 |
+| `rnacentral-skill` | rnacentral-skill | Use this when: Submit compact RNAcentral API requests for RNA entry browsing, single-entry lookup, and cross-reference retrieval. Use when a user wants conci... | 2026-12-07 |
+| `role-play-zou` | role-play-zou | GaaClaw 的角色扮演設定：鄒小強老師。專注於時間管理、小強升職記、GTD、番茄鐘等領域。 | 2026-04-02 |
+| `routing-middleware` | routing-middleware | Use this when: Vercel Routing Middleware guidance — request interception before cache, rewrites, redirects, personalization. Works with any framework. Suppor... | 2026-12-07 |
+| `runtime-cache` | runtime-cache | Use this when: Vercel Runtime Cache API guidance — ephemeral per-region key-value cache with tag-based invalidation. Shared across Functions, Routing Middlew... | 2026-12-07 |
+| `safe_delete_policy` | Safe Delete Policy | 核心安全準則：任何檔案刪除或覆寫（包含移動檔案，因為移動等同於刪除原始檔案）前，都必須先取得使用者的明確同意。這是一條絕對不能跨越的紅線。 | 2026-04-03 |
+| `sandbox-sdk` | sandbox-sdk | Use this when: Build sandboxed applications for secure code execution. Load when building AI code execution, code interpreters, CI/CD systems, interactive de... | 2026-12-07 |
+| `satori` | satori | Use this when: Expert guidance for Satori — Vercel's library that converts HTML and CSS to SVG, commonly used to generate dynamic OG images for Next.js and o... | 2026-12-07 |
+| `scenario-sensitivity-generator` | scenario-sensitivity-generator | Use this when turning a public-equity base case, model, thesis, event, or catalyst into scenario skew, sensitivity, breakpoint, and PM action-threshold analy... | 2026-12-07 |
+| `schedule` | schedule | Use this module when the user needs to operate real schedules, reminders, todos, tasks, or focus stars in Ainote / Read-Write Notes, including viewing, creat... | 2026-08-16 |
+| `scheduled-report-operations` | scheduled-report-operations | Create, repair, verify, and maintain Hermes scheduled reports that must execute on a cadence and deliver only the intended final report. | 2026-12-08 |
+| `screenshot` | screenshot | Use this when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific cap... | 2026-12-07 |
+| `screenshot-forensics` | screenshot-forensics | Diagnose UI screenshots WITHOUT a vision model — local Swift Vision OCR + PIL pixel forensics. Use when vision_analyze fails (429/subscription), or when the ... | 2026-10-02 |
+| `scribe` | scribe | Use this when using Scribe. | 2026-12-07 |
+| `scrna-seq-qc` | scrna-seq-qc | Use this when: Process, quality-control, annotate, and visualize single-cell or single-nucleus RNA-seq datasets across tissues and species. Use when Codex ne... | 2026-12-07 |
+| `scrollytelling-and-parallax-data-visualization` | scrollytelling-and-parallax-data-visualization | Use this when: Design and implement parallax scrolling and scrollytelling data visualizations. Use when the user asks for parallax scrolling, scrollytelling,... | 2026-12-07 |
+| `sds-stock-trading` | sds-stock-trading | 依掃地僧股票商學院的方法，協助判斷市場與個股四階段、趨勢模板及RS、VCP／杯柄／三角／頭肩底買點、止損止盈、倉位與加減倉、ETF及訂單工具，並提供計畫審查、交易復盤與課程陪練。使用者提到掃地僧系統、股票商學院、按本課選股或分析交易時使用。 | 2026-10-18 |
+| `security-best-practices` | security-best-practices | Use this when: Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly request... | 2026-12-07 |
+| `security-diff-scan` | security-diff-scan | Use this when: Review a pull request, commit, branch diff, or working-tree patch for security vulnerabilities. | 2026-12-07 |
+| `security-ownership-map` | security-ownership-map | Use this when: Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export ... | 2026-12-07 |
+| `security-scan` | security-scan | Use this when: Use for a standard, single-pass security audit of an entire repository or a scoped path, package, folder, or submodule with no diff to review.... | 2026-12-07 |
+| `security-threat-model` | security-threat-model | Use this when: Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes ... | 2026-12-07 |
+| `self-improving-agent` | self-improvement | Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Clau... | 2026-04-02 |
+| `sentry` | sentry | Use this when the user asks to inspect Sentry issues or events, summarize recent production errors, or pull basic Sentry health data via the Sentry API; perf... | 2026-12-07 |
+| `setup-zoom-oauth` | setup-zoom-oauth | Use this when setting up OAuth. | 2026-12-07 |
+| `setup-zoom-webhooks` | setup-zoom-webhooks | Use this when building Zoom webhooks. | 2026-12-07 |
+| `setup-zoom-websockets` | setup-zoom-websockets | Use this when building Zoom WebSockets. | 2026-12-07 |
+| `shadcn` | shadcn | Use this when: Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI. Provides project context, component ... | 2026-12-07 |
+| `share` | share | Use this when: Share a runnable prototype using the user's preferred deployment tool. | 2026-12-07 |
+| `share-dropbox-content` | share-dropbox-content | Use this when: Share Dropbox files or folders by creating shared links, inspecting existing shared links, or explaining current shared-link state. Use only w... | 2026-12-07 |
+| `shared-memory` | shared-memory | 用於兩個 Bot (GaaClaw, gaa1243) 讀寫共同記憶 (gaa_all/對話.md)。每次對話前讀取，回應後寫入。 | 2026-04-02 |
+| `shared-rules` | shared-rules | 雙機協同的對話禮儀與規則。定義何時該回應、何時該閉嘴，以及如何處理 @ 提及。 | 2026-04-02 |
+| `shared-skills` | shared-skills | 多 IDE / 多電腦協同核心：以 GitHub repo 的 skills/ 作為唯一來源，同步到各 agent 的本地技能目錄，避免 VS Code、Codex、Trae、OpenClaw 各自漂移。 | 2026-12-08 |
+| `shared_memory_system` | 共享記憶系統 | 多智能體協作的核心知識庫。管理技能註冊、經驗記錄、通訊機制，確保 Trae 與 Antigravity 等 AI 實例能共享知識與記憶。 | 2026-04-03 |
+| `sharepoint` | sharepoint | Inspect Microsoft SharePoint context, discover the right site or library, and prepare safe changes. Use when the user wants site, page, or file review, owner... | 2026-12-07 |
+| `sharepoint-powerpoint` | sharepoint-powerpoint | Create, edit, restyle, and review PowerPoint `.pptx` files fetched from SharePoint, with emphasis on style preservation, slide cloning, theme-aware updates, ... | 2026-06-09 |
+| `sharepoint-shared-doc-maintenance` | sharepoint-shared-doc-maintenance | Maintain shared SharePoint strategy, roadmap, planning, or status documents from changing source documents. Use when the user wants cross-document synthesis,... | 2026-06-09 |
+| `sharepoint-site-discovery` | sharepoint-site-discovery | Resolve the right SharePoint site, library, and folder before file work. Use when the user needs to find the right site context, browse a known site, inspect... | 2026-06-09 |
+| `sharepoint-spreadsheet-formula-builder` | sharepoint-spreadsheet-formula-builder | Design, repair, and roll out formulas in SharePoint-hosted workbooks with connector-aware retrieval, validation, and upload discipline. Use when the user wan... | 2026-06-09 |
+| `sharepoint-spreadsheets` | sharepoint-spreadsheets | Edit SharePoint-hosted spreadsheet files while preserving workbook structure, formulas, and formatting. Use when the user wants to update a real spreadsheet ... | 2026-06-09 |
+| `sharepoint-word-docs` | sharepoint-word-docs | Edit SharePoint-hosted Word `.docx` files while preserving document structure and styling. Use when the user wants to update a real Word document in SharePoi... | 2026-06-09 |
+| `shop-suite-account-access` | shop-suite-account-access | 管理與診斷『慈馨內部商店』帳號權限、電子郵件驗證、密碼重設與停用流程；區分商店權限與 Firebase Authentication 帳號，避免以管理權限繞過身分驗證或直接處理使用者密碼。 | 2026-12-03 |
+| `shop-suite-inventory-intake` | shop-suite-inventory-intake | 使用者在 Telegram 傳送商品／物資照片、數量或補貨資訊時，快速辨識並新增／更新慈馨進銷存工作台；支援同組多圖、裸數字數量、連續批次、圖片壓縮上傳、精確去重、Firebase 回讀驗證，以及線上商店／慈馨福利社的分派與自動上架。 | 2026-12-08 |
+| `shopify-admin` | shopify-admin | Use this when: Write or explain **Admin GraphQL** queries and mutations for apps and integrations that extend the Shopify admin. Use when the user wants to *... | 2026-12-07 |
+| `shopify-app-store-review` | shopify-app-store-review | Use this when: Run a pre-submission compliance check against your Shopify app's codebase. Reviews App Store requirements and surfaces likely issues before yo... | 2026-12-07 |
+| `shopify-custom-data` | shopify-custom-data | Use this when: MUST be used first when prompts mention Metafields or Metaobjects. Use Metafields and Metaobjects to model and store custom data for your app.... | 2026-12-07 |
+| `shopify-customer` | shopify-customer | Use this when: The Customer Account API allows customers to access their own data including orders, payment methods, and addresses. | 2026-12-07 |
+| `shopify-dev` | shopify-dev | Use this when: Search Shopify developer documentation across all APIs. Use only when no API-specific skill applies. | 2026-12-07 |
+| `shopify-functions` | shopify-functions | Use this when: Shopify Functions allow developers to customize the backend logic that powers parts of Shopify. Available APIs: Discount, Cart and Checkout Va... | 2026-12-07 |
+| `shopify-hydrogen` | shopify-hydrogen | Use this when: Hydrogen storefront implementation cookbooks. Some of the available recipes are: B2B Commerce, Bundles, Combined Listings, Custom Cart Method,... | 2026-12-07 |
+| `shopify-liquid` | shopify-liquid | Use this when: Liquid is an open-source templating language created by Shopify. It is the backbone of Shopify themes and is used to load dynamic content on s... | 2026-12-07 |
+| `shopify-onboarding-dev` | shopify-onboarding-dev | Use this when: Get started building on Shopify. Use when a developer asks to build an app, build a theme, create a dev store, set up a partner account, scaff... | 2026-12-07 |
+| `shopify-onboarding-merchant` | shopify-onboarding-merchant | Use this when: Set up and connect a Shopify store from your AI assistant. Use when the user wants to: set up my Shopify store, connect my store, install Shop... | 2026-12-07 |
+| `shopify-partner` | shopify-partner | Use this when: The Partner API lets you programmatically access data about your Partner Dashboard, including your apps, themes, and affiliate referrals. | 2026-12-07 |
+| `shopify-payments-apps` | shopify-payments-apps | Use this when: The Payments Apps API enables payment providers to integrate their payment solutions with Shopify's checkout. | 2026-12-07 |
+| `shopify-polaris-admin-extensions` | shopify-polaris-admin-extensions | Use this when: Add custom actions and blocks from your app at contextually relevant spots throughout the Shopify Admin. Admin UI Extensions also supports sca... | 2026-12-07 |
+| `shopify-polaris-app-home` | shopify-polaris-app-home | Use this when: Build your app's primary user interface embedded in the Shopify admin. If the prompt just mentions `Polaris` and you can't tell based off of t... | 2026-12-07 |
+| `shopify-polaris-checkout-extensions` | shopify-polaris-checkout-extensions | Use this when: Build custom functionality that merchants can install at defined points in the checkout flow, including product information, shipping, payment... | 2026-12-07 |
+| `shopify-polaris-customer-account-extensions` | shopify-polaris-customer-account-extensions | Use this when: Build custom functionality that merchants can install at defined points on the Order index, Order status, and Profile pages in customer accoun... | 2026-12-07 |
+| `shopify-pos-ui` | shopify-pos-ui | Use this when: Build retail point-of-sale applications using Shopify's POS UI components. These components provide a consistent and familiar interface for PO... | 2026-12-07 |
+| `shopify-storefront-graphql` | shopify-storefront-graphql | Use this when: Use for custom storefronts requiring direct GraphQL queries/mutations for data fetching and cart operations. Choose this when you need full co... | 2026-12-07 |
+| `shopify-use-shopify-cli` | shopify-use-shopify-cli | Use this when: Choose when the user needs **Shopify CLI** to run or fix something now: validate app or extension config on disk (`shopify.app.toml`, `shopify... | 2026-12-07 |
+| `sign-in-with-vercel` | sign-in-with-vercel | Use this when: Sign in with Vercel guidance — OAuth 2.0/OIDC identity provider for user authentication via Vercel accounts. Use when implementing user login ... | 2026-12-07 |
+| `signing-entitlements` | signing-entitlements | Use this when: Inspect macOS signing, entitlements, and Gatekeeper issues. Use when diagnosing code signing, sandbox, hardened runtime, or trust failures. | 2026-12-07 |
+| `skill-creator` | skill-creator | Use this when: Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extend... | 2026-12-07 |
+| `skill-discovery-policy` | Skill Discovery Policy | 管理多 IDE / 多 agent 的技能檢索規則。定義 GitHub skills 為唯一權威來源、何時可快速檢索、何時必須完整掃描，以及回答技能存在與否時的固定格式，避免只靠少數示例 skill、單次 grep 或 session 記憶下結論。 | 2026-04-03 |
+| `skill-finder` | Skill Finder (Find ClawHub skills + Search Skills.sh) | Find, compare, and install agent skills across ClawHub and Skills.sh when the user needs new capabilities, better workflows, stronger tools, or safer alterna... | 2026-04-02 |
+| `skill-installer` | skill-installer | Use this when: Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, insta... | 2026-12-07 |
+| `skill-repair` | skill-repair | Use this to fix and re-install agent skills that have failed installation. This skill provides the necessary context and permissions to surgically update the... | 2026-05-30 |
+| `skill-sync` | skill-sync | 將本地 OpenClaw 技能 (SKILL.md) 同步到 Notion 資料庫。每當技能更新時執行此操作。 | 2026-04-02 |
+| `skill_directory_manager` | Skill Directory Manager | 負責維護「Agent Skills 總目錄表」。只要有新增、刪除或修改任何 Skill，必須確保同步更新 00_所有_Skill_說明目錄.md。 | 2026-04-03 |
+| `smart_goal_reviewer` | SMART Goal Reviewer | 對九宮格年度目標進行 SMART 原則完整度檢核，找出模糊或缺乏量化的目標並提出具體改善建議。 | 2026-04-03 |
+| `speech` | speech | Use this when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio AP... | 2026-12-07 |
+| `spreadsheets` | Spreadsheets | Use this skill when a user requests to create, modify, analyze, visualize, or work with spreadsheet files (`.xlsx`, `.xls`, `.csv`, `.tsv`) or Google Sheets-... | 2026-06-02 |
+| `sprite-pipeline` | sprite-pipeline | Use this when: Generate and normalize 2D sprite animations. Use when the user asks for full-strip generation from approved source frames, consistent anchor a... | 2026-12-07 |
+| `star-course-coach` | star-course-coach | 依小船（Littleboattan）《STAR 創課系統》Teachable 課程的完整筆記與教材，一步步帶 Gary 從利基市場定位、黃金用戶調查、Beta 課、成交型內容、顧問式成交、4 週現金流，到長青課程、價值包裝、自動化漏斗、YouTube 獲客、KPI 與團隊擴張。當使用者提到「小船課程」「STAR ... | 2026-10-13 |
+| `star_office_ui` | Star Office UI Manager | 管理像素辦公室看板 (Star Office UI)，同步 Agent 狀態與昨日小記。 | 2026-04-03 |
+| `start` | start | Use this when starting Zoom work. | 2026-12-07 |
+| `statistical-and-uncertainty-visualization` | statistical-and-uncertainty-visualization | Use this when: Design statistically honest and uncertainty-aware visualizations. Use when the user needs help showing distributions, intervals, confidence, m... | 2026-12-07 |
+| `string-skill` | string-skill | Use this when: Submit compact STRING API requests for network, interaction partner, and enrichment endpoints. Use when a user wants concise STRING summaries | 2026-12-07 |
+| `stripe-apps` | stripe-apps | Use this when building, modifying, or reviewing a Stripe App — or when the user describes something that implies one (e.g. "add a panel to the customer page"... | 2026-12-07 |
+| `stripe-best-practices` | stripe-best-practices | Use this when: Guides Stripe integration decisions — API selection (Checkout Sessions vs PaymentIntents), Connect platform setup (Accounts v2, controller pro... | 2026-12-07 |
+| `stripe-directory` | stripe-directory | Use this when the user wants to find businesses, software, service providers, or partners for a specific industry, workflow, pain point, capability, or job t... | 2026-12-07 |
+| `stripe-docs` | stripe-docs | Use this when the user or agent needs to read, search, or look up Stripe documentation or API reference. Prefer this over curl or WebFetch for any docs.strip... | 2026-12-07 |
+| `stripe-projects` | stripe-projects | Use this when the user wants to provision infrastructure or third-party services using Stripe Projects. Triggers: "I need a database", "set up auth", "add ca... | 2026-12-07 |
+| `subagent-driven-development` | subagent-driven-development | Use this when executing implementation plans with independent tasks in the current session | 2026-12-07 |
+| `subtitles` | subtitles | Use this when: Burn timed subtitles onto a finished video or configure Whisper-timed caption burning during faceless-video assembly. Takes video/audio genera... | 2026-12-07 |
+| `summarize` | summarize | Summarize URLs or files with the summarize CLI (web, PDFs, images, audio, YouTube). | 2026-04-03 |
+| `supabase` | supabase | Use this when doing ANY task involving Supabase. Triggers: Supabase products (Database, Auth, Edge Functions, Realtime, Storage, Vectors, Cron, Queues); clie... | 2026-12-07 |
+| `supabase-postgres-best-practices` | supabase-postgres-best-practices | Use this when: Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, sc... | 2026-12-07 |
+| `super_individual_manager` | Super Individual Archive Manager | 負責追蹤與記錄 Gary 的個人反思、成長里程碑、挫折教訓以及身心健康等軌跡，提取底層邏輯後存入「超級個體檔案庫」。 | 2026-04-03 |
+| `supernote-a5x-template` | supernote-a5x-template | 產生 Supernote A5X 可用的筆記模板、日記模板、今日時間盒、鋼筆字練習簿、描紅/米字格練習頁，並自動同步到 OneDrive 的 Supernote/MyStyle。Use when Gary asks to create, update, export, import, sync, or regen... | 2026-05-04 |
+| `support-group-record-format` | support-group-record-format | 製作少家團督、少年家園主管支持團體的會議紀錄（正式紀錄／對話潤稿版 Word）時使用；含範本位置、格式規格與交付前檢查。 | 2026-12-07 |
+| `swiftpm-macos` | swiftpm-macos | Use this when: Build, run, and test SwiftPM macOS packages and executables. Use when the repo is package-first or has no Xcode project. | 2026-12-07 |
+| `swiftui-animation` | swiftui-animation | Implement, diagnose, or review SwiftUI motion using explicit and scoped implicit animations, springs, transitions, PhaseAnimator, KeyframeAnimator, matched g... | 2026-07-20 |
+| `swiftui-gestures` | swiftui-gestures | Implement, review, or improve SwiftUI gesture handling. Use when adding tap, long press, drag, magnify, or rotate gestures, composing gestures with simultane... | 2026-07-20 |
+| `swiftui-liquid-glass` | swiftui-liquid-glass | Use this when: Implement and review iOS 26+ SwiftUI Liquid Glass UI. Use when adopting Liquid Glass or checking its correctness, performance, and design fit. | 2026-12-07 |
+| `swiftui-patterns` | swiftui-patterns | Use this when: Build macOS SwiftUI scenes and components with desktop patterns. Use when shaping windows, commands, toolbars, settings, split views, or inspe... | 2026-12-07 |
+| `swiftui-performance` | swiftui-performance | Profile, diagnose, and remediate SwiftUI runtime performance using code review, Instruments, and repeatable measurements. Use when a SwiftUI screen renders s... | 2026-07-20 |
+| `swiftui-performance-audit` | swiftui-performance-audit | Use this when: Audit SwiftUI runtime performance from code first. Use when diagnosing slow rendering, janky scrolling, expensive updates, or profiling needs. | 2026-12-07 |
+| `swiftui-ui-patterns` | swiftui-ui-patterns | Use this when: Build and refactor SwiftUI UI with component patterns and examples. Use when shaping navigation, state, layouts, controls, or screen composition. | 2026-12-07 |
+| `swiftui-uikit-interop` | swiftui-uikit-interop | Bridges UIKit and SwiftUI with UIViewRepresentable, UIViewControllerRepresentable, UIHostingController, UIHostingConfiguration, coordinator delegates, and UI... | 2026-07-20 |
+| `swiftui-view-refactor` | swiftui-view-refactor | Use this when: Refactor SwiftUI view files into stable, testable structure. Use when splitting large views, tightening data flow, or cleaning Observation own... | 2026-12-07 |
+| `swiftui-webkit` | swiftui-webkit | Embeds and controls web content in SwiftUI with WebKit for SwiftUI, including WebView, WebPage, navigation policies, JavaScript execution, observable page st... | 2026-07-20 |
+| `swr` | swr | Use this when: SWR data-fetching expert guidance. Use when building React apps with client-side data fetching, caching, revalidation, mutations, optimistic U... | 2026-12-07 |
+| `systematic-debugging` | systematic-debugging | Use this when encountering any bug, test failure, or unexpected behavior, before proposing fixes | 2026-12-07 |
+| `tarot` | tarot | A reflective tarot draw for emotional support (presence-first, non-clinical, non-predictive). | 2026-04-16 |
+| `tavily-search-1.0.0` | tavily | AI-optimized web search via Tavily API. Returns concise, relevant results for AI agents. | 2026-04-03 |
+| `telegram-group-new-member-awareness` | telegram-group-new-member-awareness | Use when configuring, diagnosing, or extending Hermes Agent so its Telegram gateway can receive and safely react to group new-member service messages. Covers... | 2026-09-23 |
+| `telemetry` | telemetry | Use this when: Add and verify lightweight macOS runtime telemetry. Use when wiring Logger events or inspecting logs for windows, sidebars, menus, and actions. | 2026-12-07 |
+| `temporal-cloud-setup` | temporal-cloud-setup | Use this when: Set up Temporal Cloud and run a sample Workflow on it for the user, doing the work end to end. Use when the user wants to set up Temporal Clou... | 2026-12-07 |
+| `temporal-developer` | temporal-developer | Use this when: Develop, debug, and manage Temporal applications across Python, TypeScript, Go, Java, .NET, Ruby, and Rust. Use when the user is building work... | 2026-12-07 |
+| `temporal-ops` | temporal-ops | Use this when: Administer and diagnose running Temporal Cloud or self-hosted Temporal Server environments via CLI (temporal, tcld) — not SDK code. Operations... | 2026-12-07 |
+| `temporal-serverless` | temporal-serverless | Use this when: Deploy and operate Temporal Workers on serverless compute (AWS Lambda) driven by the Worker Controller Instance (WCI). Use when the user menti... | 2026-12-07 |
+| `test-driven-development` | test-driven-development | Use this when implementing any feature or bugfix, before writing implementation code | 2026-12-07 |
+| `test-triage` | test-triage | Use this when: Triage macOS tests across Xcode and SwiftPM. Use when narrowing failures, explaining assertions or crashes, or separating setup from regressions. | 2026-12-07 |
+| `testing-data-visualizations` | testing-data-visualizations | Use this when: Test data visualizations and dashboards. Use when the user needs chart or diagram test strategy, screenshot or image diff testing, visual regr... | 2026-12-07 |
+| `text-to-speech` | text-to-speech | 將文字轉換為語音檔案 (MP3) 並回傳路徑。使用 OpenAI API。 | 2026-04-02 |
+| `thesis-tracker` | thesis-tracker | Use this when building or updating Public Equity Investing thesis trackers. Do not use for generic news summaries, trade pitches, or first-pass memos. | 2026-12-07 |
+| `things_gtd_manager` | Things GTD Manager | 處理包含 "@@" 觸發詞的任務訊息。採用 GTD (Getting Things Done) 方法論，透過 AppleScript 管理 Things 3 任務。 | 2026-05-05 |
+| `threat-model` | threat-model | Use this when Codex is already in the threat-modeling phase of a security scan, the user explicitly invokes $threat-model, or the user explicitly asks to cre... | 2026-12-07 |
+| `three-statement-model-builder` | three-statement-model-builder | Use this when building public-equity three-statement operating model workbooks. Default to the banker formula workbook path for new model builds; use determi... | 2026-12-07 |
+| `three-webgl-game` | three-webgl-game | Use this when: Implement browser-game runtimes with plain Three.js. Use when the user wants imperative scene control in TypeScript or Vite with GLB assets, l... | 2026-12-07 |
+| `threejs-data-visualization` | threejs-data-visualization | Use this when: Render WebGL-accelerated data visualizations with Three.js, raw WebGL, deck.gl, luma.gl, PixiJS, Sigma.js, Plotly WebGL traces, ECharts GL, Ce... | 2026-12-07 |
+| `tkcy-subdomain-dns` | tkcy-subdomain-dns | Use when a new page/site goes live under a subdomain of tkcy.org (DNS on Cloudflare) — Firebase Hosting custom domain, or a site served from .86 via the Clou... | 2026-12-07 |
+| `tpmi-phewas-skill` | tpmi-phewas-skill | Use this when: Fetch compact TPMI PheWAS summaries for single variants by accepting rsID, GRCh37, or GRCh38 input and resolving to the required GRCh38 query.... | 2026-12-07 |
+| `tra-thsr-booking` | 台鐵高鐵訂票 | 要訂台鐵（TRA）或台灣高鐵（THSR）車票、付款、查訂位狀態或安排開賣日自動訂票時使用。 | 2026-12-07 |
+| `track-findings` | track-findings | Use this when: Track validated Codex Security findings in Linear, Jira, GitHub issues, or draft GitHub security advisories. Use it for one finding or an expl... | 2026-12-07 |
+| `transcribe` | transcribe | Use this when: Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, ... | 2026-12-07 |
+| `triage-finding` | triage-finding | Use this when the user supplies or imports existing security findings, vulnerability reports, or security/vulnerability Jira/Linear tickets from scanners, ad... | 2026-12-07 |
+| `turbopack` | turbopack | Use this when: Turbopack expert guidance. Use when configuring the Next.js bundler, optimizing HMR, debugging build issues, or understanding the Turbopack vs... | 2026-12-07 |
+| `turborepo` | turborepo | Use this when: Turborepo expert guidance. Use when setting up or optimizing monorepo builds, configuring task caching, remote caching, parallel execution, or... | 2026-12-07 |
+| `twilio-account-setup` | twilio-account-setup | Use this when: Create and configure a Twilio account from scratch. Covers free trial signup, trial limitations, getting credentials (Account SID and Auth Tok... | 2026-12-07 |
+| `twilio-agent-augmentation-architect` | twilio-agent-augmentation-architect | Use this when: Planning skill for augmenting human agents with real-time AI intelligence. Qualifies the developer's use case across coaching, compliance, QA,... | 2026-12-07 |
+| `twilio-agent-connect` | twilio-agent-connect | Use this when building or integrating Twilio Agent Connect (TAC) to connect third-party LLM agent runtimes with Twilio Voice, Messaging, ConversationRelay, C... | 2026-12-07 |
+| `twilio-ai-agent-architect` | twilio-ai-agent-architect | Use this when: Planning skill for AI-powered conversational agents. Qualifies the developer's use case across outcome sophistication, entry point, and custom... | 2026-12-07 |
+| `twilio-call-recordings` | twilio-call-recordings | Use this when: Record Twilio voice calls correctly. Covers the critical distinction between Record verb (voicemail) and Dial record (call recording), dual-ch... | 2026-12-07 |
+| `twilio-cli-reference` | twilio-cli-reference | Use this when: Twilio CLI reference for managing Twilio resources from the terminal. Covers installation, credential profiles, phone number provisioning, sen... | 2026-12-07 |
+| `twilio-compliance-onboarding` | twilio-compliance-onboarding | Use this when: Registrations required BEFORE Twilio traffic works. Covers messaging programs (A2P 10DLC, toll-free verification, WhatsApp WABA, RCS, short co... | 2026-12-07 |
+| `twilio-compliance-traffic` | twilio-compliance-traffic | Use this when: Rules you must follow for Twilio messaging and voice traffic. Covers TCPA (consent tiers, quiet hours, DNC), GDPR (EU consent, right to deleti... | 2026-12-07 |
+| `twilio-conference-calls` | twilio-conference-calls | Use this when: Build multi-party calls using Twilio Conference. Covers warm transfer, cold transfer, coaching (whisper), hold vs mute, participant modes, and... | 2026-12-07 |
+| `twilio-content-template-builder` | twilio-content-template-builder | Use this when: Create, manage, and send message templates using Twilio's Content API. Covers template creation for WhatsApp, SMS, RCS, and MMS; variable usag... | 2026-12-07 |
+| `twilio-conversation-orchestrator` | twilio-conversation-orchestrator | Use this when: Configure automatic conversation capture and routing with Twilio Conversation Orchestrator. Covers Configuration creation, channel capture rul... | 2026-12-07 |
+| `twilio-conversations-classic-api` | twilio-conversations-classic-api | Use this when: Build multi-channel messaging experiences using Twilio Conversations (classic) API. Covers creating conversations, adding participants (SMS, W... | 2026-12-07 |
+| `twilio-customer-memory` | twilio-customer-memory | Use this when: Store and retrieve customer context using Twilio Conversation Memory. Covers Memory Store provisioning, profile management, traits, observatio... | 2026-12-07 |
+| `twilio-customer-support-architect` | twilio-customer-support-architect | Use this when: Planning skill for building customer service and support systems. Qualifies the developer's needs across the support ladder (self-service → AI... | 2026-12-07 |
+| `twilio-debugging-observability` | twilio-debugging-observability | Use this when: Debug Twilio integrations and set up production observability. Covers the Console Debugger, Monitor Alerts API, Event Streams for error log st... | 2026-12-07 |
+| `twilio-email-deliverability-advisor` | twilio-email-deliverability-advisor | Use this when: Deliverability advisor for the Twilio Email API specifically. Use ONLY when the developer explicitly mentions Twilio Email, comms.twilio.com, ... | 2026-12-07 |
+| `twilio-email-send` | twilio-email-send | Use this when the caller has Twilio credentials (Account SID + Auth Token or API Key SID + Secret) and needs to send email via comms.twilio.com/v1/Emails. Th... | 2026-12-07 |
+| `twilio-enterprise-knowledge` | twilio-enterprise-knowledge | Use this when: Add knowledge retrieval to AI agents using Twilio's Enterprise Knowledge product. Enterprise Knowledge is a centralized, searchable repository... | 2026-12-07 |
+| `twilio-iam-auth-setup` | twilio-iam-auth-setup | Use this when: Set up and manage Twilio authentication credentials: Auth Tokens, API keys (Standard, Main, Restricted), Access Tokens for client-side SDKs, a... | 2026-12-07 |
+| `twilio-identity-verification-advisor` | twilio-identity-verification-advisor | Use this when: Planning skill for identity verification and fraud prevention. Qualifies the developer's needs across authentication method, channel selection... | 2026-12-07 |
+| `twilio-isv-sms-best-practices` | twilio-isv-sms-best-practices | Use this when: Best practices for ISVs (Independent Software Vendors) building SMS features into multi-tenant SaaS platforms using Twilio. Covers customer on... | 2026-12-07 |
+| `twilio-lookup-phone-intelligence` | twilio-lookup-phone-intelligence | Use this when: Look up phone number intelligence via Twilio Lookup v2 API. Covers number validation, line type detection (mobile/landline/VoIP), SIM swap det... | 2026-12-07 |
+| `twilio-marketing-promotions-advisor` | twilio-marketing-promotions-advisor | Use this when: Planning skill for marketing and promotional messaging. Qualifies the developer's campaign needs across channel selection, compliance, audienc... | 2026-12-07 |
+| `twilio-messaging-channel-advisor` | twilio-messaging-channel-advisor | Use this when: Planning skill that helps the developer pick the right Twilio messaging channel — SMS, MMS, RCS, or WhatsApp — for a given use case. Qualifies... | 2026-12-07 |
+| `twilio-messaging-overview` | twilio-messaging-overview | Use this when: Twilio Messaging channel overview and onboarding guide. Covers all channels (SMS, WhatsApp, RCS, Facebook Messenger), the unified Messages API... | 2026-12-07 |
+| `twilio-messaging-services` | twilio-messaging-services | Use this when: Create and configure Twilio Messaging Services for production messaging. Covers sender pools, geo-match, sticky sender, message scheduling, co... | 2026-12-07 |
+| `twilio-messaging-webhooks` | twilio-messaging-webhooks | Use this when: Receive and respond to inbound messages and track outbound delivery status via Twilio webhooks — across SMS, MMS, WhatsApp, and RCS. Covers we... | 2026-12-07 |
+| `twilio-notifications-alerts-advisor` | twilio-notifications-alerts-advisor | Use this when: Planning skill for transactional notifications, alerts, and reminders. Qualifies the developer's needs across urgency, channel selection, deli... | 2026-12-07 |
+| `twilio-numbers-senders` | twilio-numbers-senders | Use this when: Choose the right Twilio number type and sender BEFORE building. Covers phone numbers (local, toll-free, short code, mobile), alphanumeric send... | 2026-12-07 |
+| `twilio-organizations-setup` | twilio-organizations-setup | Use this when: Set up and manage Twilio Organizations for centralized account and user governance. Covers the Organization > Account > Subaccount hierarchy, ... | 2026-12-07 |
+| `twilio-rcs-messaging` | twilio-rcs-messaging | Use this when: Send RCS Business Messages via Twilio. Covers compliance onboarding (7-part US process), sender profile setup, sending rich cards and carousel... | 2026-12-07 |
+| `twilio-regulatory-compliance-bundles` | twilio-regulatory-compliance-bundles | Use this when: Manage regulatory compliance for international phone numbers. Covers what bundles are, which countries require them, how to create End-Users a... | 2026-12-07 |
+| `twilio-reliability-patterns` | twilio-reliability-patterns | Use this when: Handle rate limits, retries, and failures when building on Twilio at scale. Covers 429 exponential backoff with jitter, per-number throughput ... | 2026-12-07 |
+| `twilio-security-api-auth` | twilio-security-api-auth | Use this when: Choose the right Twilio authentication method and implement it correctly. Covers Auth Token (testing only), API Keys (production standard), OA... | 2026-12-07 |
+| `twilio-security-compliance-hipaa` | twilio-security-compliance-hipaa | Use this when: Configure Twilio accounts for HIPAA compliance. Covers BAA requirements, HIPAA Project designation (self-service and support), eligible servic... | 2026-12-07 |
+| `twilio-security-hardening` | twilio-security-hardening | Use this when: Secure Twilio applications against common attacks. Covers credential management (API keys vs auth tokens), request validation (webhook signatu... | 2026-12-07 |
+| `twilio-send-message` | twilio-send-message | Use this when: Send messages via Twilio's Programmable Messaging API across all channels — SMS, MMS, RCS, and WhatsApp. Covers text messages, media, rich con... | 2026-12-07 |
+| `twilio-sendgrid-account-setup` | twilio-sendgrid-account-setup | Use this when: Set up a SendGrid account for email delivery. Covers API key creation (SG.-prefix), domain authentication (DKIM/SPF via CNAME records), Single... | 2026-12-07 |
+| `twilio-sendgrid-deliverability-advisor` | twilio-sendgrid-deliverability-advisor | Use this when: Diagnostic and advisory skill for email deliverability problems. Use when a developer asks why emails are going to spam, not reaching the inbo... | 2026-12-07 |
+| `twilio-sendgrid-email-send` | twilio-sendgrid-email-send | Use this when: Send transactional and bulk email via the SendGrid v3 Mail Send API. Covers single sends, personalized batch sends with dynamic templates, sch... | 2026-12-07 |
+| `twilio-sendgrid-email-settings` | twilio-sendgrid-email-settings | Use this when: Configure SendGrid dynamic templates (Handlebars), tracking settings (opens, clicks, subscriptions), link branding for custom tracking domains... | 2026-12-07 |
+| `twilio-sendgrid-engagement-quality` | twilio-sendgrid-engagement-quality | Use this when: Monitor email program health with SendGrid Engagement Quality (SEQ) scores. Covers the SEQ API endpoints, the 5 scoring metrics (engagement re... | 2026-12-07 |
+| `twilio-sendgrid-inbound-parse` | twilio-sendgrid-inbound-parse | Use this when: Receive inbound email via SendGrid Inbound Parse webhook. Covers MX record setup, parsed vs raw mode, handling attachments, and common pitfall... | 2026-12-07 |
+| `twilio-sendgrid-suppressions` | twilio-sendgrid-suppressions | Use this when: Manage SendGrid email suppressions: bounces, blocks, spam reports, invalid emails, global unsubscribes, and ASM suppression groups. Covers whe... | 2026-12-07 |
+| `twilio-sendgrid-webhooks` | twilio-sendgrid-webhooks | Use this when: Track email delivery and engagement via SendGrid Event Webhooks. Covers all 11 event types (delivery + engagement), webhook handler implementa... | 2026-12-07 |
+| `twilio-sms-send-message` | twilio-sms-send-message | Use this when: SMS and MMS deep-dive reference. Covers SMS-specific error codes, message filtering troubleshooting ("Messages Being Filtered or Blocked?" dia... | 2026-12-07 |
+| `twilio-taskrouter-routing` | twilio-taskrouter-routing | Use this when: Route tasks to agents using Twilio TaskRouter. Covers Workers, Task Queues, Workflows, Reservations, skills-based routing, and common gotchas ... | 2026-12-07 |
+| `twilio-verify-send-otp` | twilio-verify-send-otp | Use this when: Send and verify one-time passcodes (OTPs) via Twilio Verify over SMS, RCS, voice, email, or WhatsApp. Covers creating a Verify Service, sendin... | 2026-12-07 |
+| `twilio-voice-conversation-relay` | twilio-voice-conversation-relay | Use this when: Build AI-powered voice agents using Twilio ConversationRelay. Handles real-time speech recognition (ASR), text-to-speech (TTS), and bidirectio... | 2026-12-07 |
+| `twilio-voice-outbound-calls` | twilio-voice-outbound-calls | Use this when: Make outbound phone calls via Twilio's Programmable Voice REST API. Covers the full voice platform: calls.create(), answering machine detectio... | 2026-12-07 |
+| `twilio-voice-twiml` | twilio-voice-twiml | Use this when: Build voice call logic using TwiML (Twilio Markup Language). Covers the core verbs (Say, Play, Gather, Dial, Record, Conference), generating T... | 2026-12-07 |
+| `twilio-webhook-architecture` | twilio-webhook-architecture | Use this when: Design, secure, and operate Twilio webhook endpoints. Covers inbound event handling, status callbacks, signature validation, connection overri... | 2026-12-07 |
+| `twilio-whatsapp-manage-senders` | twilio-whatsapp-manage-senders | Use this when: Create, configure, and manage WhatsApp Business senders via Twilio's Channels Senders API. Covers programmatic sender registration, profile se... | 2026-12-07 |
+| `twilio-whatsapp-send-message` | twilio-whatsapp-send-message | Use this when: WhatsApp messaging deep-dive reference. Covers the 24-hour service window rules (free-form vs template mode), sandbox setup for testing, templ... | 2026-12-07 |
+| `typesafe-jev` | typesafe-jev | 用 TypeSafe Jev（System One 決策模型）做結構化判斷：緊急度、分類、評分、意圖路由、是否重複、該不該升級等。當任務是「對一段內容做出有機率的判斷」而非生成文字時使用。API key 已設定（TYPESAFE_API_KEY in ~/.hermes/.env）。 | 2026-09-21 |
+| `typescript-data-visualization-engineering` | typescript-data-visualization-engineering | Use this when: Build typed data visualizations in TypeScript. Use when the user wants TypeScript visualization code, typed data models, browser visualization... | 2026-12-07 |
+| `ucp` | ucp | Use this when the user wants to use the UCP CLI to find, compare, buy, or track products from online merchants, or to set up and troubleshoot the local UCP p... | 2026-12-07 |
+| `ui-toolkit` | ui-toolkit | Use this when using Zoom UI Toolkit. | 2026-12-07 |
+| `ui-ux-pro-max` | ui-ux-pro-max | UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwi... | 2026-12-07 |
+| `ukb-topmed-phewas-skill` | ukb-topmed-phewas-skill | Use this when: Fetch compact UKB-TOPMed PheWAS summaries for single variants by accepting rsID, GRCh37, or GRCh38 input and resolving to the required GRCh38 ... | 2026-12-07 |
+| `uml-and-software-architecture-visualization` | uml-and-software-architecture-visualization | Use this when: Design, critique, read, write, render, and implement UML and UML-like software diagrams. Use when the user mentions UML, sequence diagrams, cl... | 2026-12-07 |
+| `underlying_logic` | Underlying Logic Framework | 運用劉潤《底層邏輯》（The Underlying Logic）的五大高維度思維模型（是非對錯、思考、個體、他人、協作），在面對複雜管理、人際衝突或系統設計時，快速看穿事物本質，提供精準、無損的決策方案。 | 2026-04-03 |
+| `uniprot-skill` | uniprot-skill | Use this when: Submit compact UniProt REST API requests for UniProtKB, UniRef, UniParc, and FASTA stream endpoints. Use when a user wants concise UniProt sum... | 2026-12-07 |
+| `upgrade-stripe` | upgrade-stripe | Use this when: Guide for upgrading Stripe API versions and SDKs | 2026-12-07 |
+| `upgrading-expo` | upgrading-expo | Use this when: Guidelines for upgrading Expo SDK versions and fixing dependency issues | 2026-12-07 |
+| `url-to-code` | url-to-code | Use this when: Clone a live URL as a runnable frontend-only local app. | 2026-12-07 |
+| `use-dom` | use-dom | Use this when: Use Expo DOM components to run web code in a webview on native and as-is on web. Migrate web code to native incrementally. | 2026-12-07 |
+| `user-context` | user-context | Use this when: Load or manage Product Design's saved user context. Use when the user asks to set up Product Design, get started, onboard, save product or des... | 2026-12-07 |
+| `using-git-worktrees` | using-git-worktrees | Use this when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exis... | 2026-12-07 |
+| `using-superpowers` | using-superpowers | Use this when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions | 2026-12-07 |
+| `v0-dev` | v0-dev | Use this when: v0 by Vercel expert guidance. Use when discussing AI code generation, generating UI components from prompts, v0 CLI usage, v0 SDK/API integrat... | 2026-12-07 |
+| `vacation-schedule` | vacation-schedule | 查詢基金會假表（員工休假排班）。當使用者詢問休假、排班、誰哪天休、假表相關問題時使用此技能。支援查詢特定員工的休假日、解讀排班符號、查看排假衝突等。 | 2026-09-12 |
+| `validate-data` | validate-data | Use this when: Validate whether an analysis is accurate, well-supported, and ready to share or use for a decision. Use when reviewing methodology, calculatio... | 2026-12-07 |
+| `validation` | validation | Use this when Codex is already in the validation phase of a security scan or the user explicitly asks to determine whether one or more candidate security fin... | 2026-12-07 |
+| `vercel-agent` | vercel-agent | Use this when: Vercel Agent guidance — AI-powered code review, incident investigation, and SDK installation. Automates PR analysis and anomaly debugging. Use... | 2026-12-07 |
+| `vercel-api` | vercel-api | Use this when: Vercel app and REST API expert guidance. Use when the agent needs live access to Vercel projects, deployments, environment variables, domains,... | 2026-12-07 |
+| `vercel-cli` | vercel-cli | Use this when: Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, querying metrics, managing dom... | 2026-12-07 |
+| `vercel-connect` | vercel-connect | Use this when: Vercel Connect expert guidance — securely obtain scoped OAuth tokens for third-party services (Slack, GitHub, MCP servers, OAuth, Snowflake) o... | 2026-12-07 |
+| `vercel-deploy` | vercel-deploy | Use this when: Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the lin... | 2026-12-07 |
+| `vercel-firewall` | vercel-firewall | Use this when: Vercel Firewall expert guidance — automatic DDoS mitigation, the Vercel WAF (custom rules, IP blocking, managed rulesets, rate limiting), Atta... | 2026-12-07 |
+| `vercel-flags` | vercel-flags | Use this when: Vercel Flags guidance — feature flags platform with unified dashboard, Flags Explorer, gradual rollouts, A/B testing, and provider adapters. U... | 2026-12-07 |
+| `vercel-functions` | vercel-functions | Use this when: Vercel Functions expert guidance — Serverless Functions, Edge Functions, Fluid Compute, streaming, Cron Jobs, and runtime configuration. Use w... | 2026-12-07 |
+| `vercel-queues` | vercel-queues | Use this when: Vercel Queues guidance (public beta) — durable event streaming with topics, consumer groups, retries, and delayed delivery. $0.60/1M ops. Powe... | 2026-12-07 |
+| `vercel-sandbox` | vercel-sandbox | Use this when: Vercel Sandbox guidance — ephemeral Firecracker microVMs for running untrusted code safely. Supports AI agents, code generation, and experimen... | 2026-12-07 |
+| `vercel-services` | vercel-services | Use this when: Vercel Services — deploy multiple services within a single Vercel project. Use for monorepo layouts or when combining a backend (Python, Go) w... | 2026-12-07 |
+| `vercel-storage` | vercel-storage | Use this when: Vercel storage expert guidance — Blob, Edge Config, and Marketplace storage (Neon Postgres, Upstash Redis). Use when choosing, configuring, or... | 2026-12-07 |
+| `verification` | verification | Use this when: Full-story verification — infers what the user is building, then verifies the complete flow end-to-end: browser → API → data → response. Trigg... | 2026-12-07 |
+| `verification-before-completion` | verification-before-completion | Use this when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming o... | 2026-12-07 |
+| `verify-fix` | verify-fix | Use this when: Use only when the user explicitly requests verification that a security fix remediates a reported vulnerability. Do not invoke automatically w... | 2026-12-07 |
+| `view-refactor` | view-refactor | Use this when: Refactor macOS SwiftUI views and scenes into stable structure. Use when splitting large views, tightening scene state, or narrowing AppKit esc... | 2026-12-07 |
+| `visualization-strategy-and-critique` | visualization-strategy-and-critique | Use this when: Choose, lay out, critique, and explain data visualizations. Use when the user asks what visualization fits a dataset or goal, how a chart, das... | 2026-12-07 |
+| `visualize-data` | visualize-data | Use this when: Design, build, revise, or QA quantitative charts and figures. Use when an analytical answer needs visual judgment, whether for an inline answe... | 2026-12-07 |
+| `vite_nohup_execution` | Vite Nohup Background Execution | 解決利用 nohup 在背景啟動 Vite 前端伺服器時，因為等待終端機輸入導致系統強制暫停連線 (Suspended) 造成 ERR_CONNECTION_REFUSED 的正確啟動策略。 | 2026-04-03 |
+| `vps-selfhosting` | vps-selfhosting | 把個人 app 部署到 VPS（騰訊輕量等）自架：Nginx 靜態站＋自建帳密後端取代 Firebase、Firestore 資料移植、SSH/防火牆加固。涵蓋部署流程、後端遷移模式與已驗證陷阱。 | 2026-10-03 |
+| `vps-static-deploy` | vps-static-deploy | 把靜態 web app 部署到大陸可用的 VPS（騰訊輕量等）：選區決策、價格查證、首次開機到 Nginx 上線與 SSH 加固的完整流程。適用「在大陸架伺服器」「部署到 VPS」「騰訊雲/阿里雲輕量」類需求。 | 2026-10-02 |
+| `vulnerability-writeup` | vulnerability-writeup | Use this when: Turn vulnerability notes, disclosure reports, PoCs, source code, or Codex Security findings into self-contained, sceptically validated, natura... | 2026-12-07 |
+| `web-3d-asset-pipeline` | web-3d-asset-pipeline | Use this when: Prepare and optimize browser-game 3D assets. Use when the user asks for GLB or glTF shipping work, including Blender cleanup and export, colli... | 2026-12-07 |
+| `web-app-source-audit` | web-app-source-audit | 盤點／審查線上部署 web app 的完整功能：快照線上原始碼、沿 import 圖下載全模組、以 UI 字串定位功能、平行子代理深度掃描，產出功能×痛點對照清單。適用 TKCY 個人生態系（personal-tasks、personal-habits、getnote-browser 等）及任何已部署 SPA/PWA。 | 2026-09-06 |
+| `web-game-foundations` | web-game-foundations | Use this when: Set browser-game architecture before implementation. Use when the user needs engine choice, simulation and render boundaries, input model, ass... | 2026-12-07 |
+| `web-perf` | web-perf | Use this when: Analyzes web performance using Chrome DevTools MCP. Measures Core Web Vitals (FCP, LCP, TBT, CLS, Speed Index), identifies render-blocking res... | 2026-12-07 |
+| `website-to-hyperframes` | website-to-hyperframes | Use this when: Capture a website and create a HyperFrames video from it. Use when: (1) a user provides a URL and wants a video, (2) someone says "capture thi... | 2026-12-07 |
+| `window-management` | window-management | Use this when: Customize macOS SwiftUI windows and scene behavior. Use when tuning window chrome, drag regions, placement, restoration, launch behavior, or b... | 2026-12-07 |
+| `winui-app` | winui-app | Use this when: Bootstrap, develop, and design modern WinUI 3 desktop applications with C# and the Windows App SDK using official Microsoft guidance, WinUI Ga... | 2026-12-07 |
+| `word-onedrive-attachment-links` | word-onedrive-attachment-links | 將 OneDrive 或 SharePoint 附件分享連結放進既有 Word 議程的附件文字，補傳雲端缺檔並回讀檢查。適用於「放入附件連結」「附件點不開」及議程附件編號改版。 | 2026-10-21 |
+| `word_docx` | word_docx | Read and generate Word documents (.docx) with correct structure, styles, and cross-platform compatibility. | 2026-12-08 |
+| `work_log_generator` | Work Log Generator | 彙整 Gary 每日工作日誌。必須統合 Google 當日行事曆、LINE 當日工作對話、Gmail/e-mail 新收信件、Things 3 當日新增任務、Notion TaskDB、OneDrive/Inbox 當日新增與更新檔案、Get 筆記會議摘要等來源，產出符合機構格式的表格式 Word 工作日誌。採用... | 2026-09-12 |
+| `workers-best-practices` | workers-best-practices | Use this when: Reviews and authors Cloudflare Workers code against production best practices. Load when writing new Workers, reviewing Worker code, configuri... | 2026-12-07 |
+| `workflow` | workflow | Use this when: Vercel Workflow DevKit (WDK) expert guidance. Use when building durable workflows, long-running tasks, API routes or agents that need pause/re... | 2026-12-07 |
+| `worklog-word-delivery` | worklog-word-delivery | Use when Gary asks to generate, revise, sync, or send a daily work log in Word. Covers Word-vs-Markdown source-of-truth checks, fixed category rules, meeting... | 2026-06-04 |
+| `wrangler` | wrangler | Use this when: Cloudflare Workers CLI for deploying, developing, and managing Workers, KV, R2, D1, Vectorize, Hyperdrive, Workers AI, Containers, Queues, Wor... | 2026-12-07 |
+| `writing-plans` | writing-plans | Use this when you have a spec or requirements for a multi-step task, before touching code | 2026-12-07 |
+| `writing-skills` | writing-skills | Use this when creating new skills, editing existing skills, or verifying skills work before deployment | 2026-12-07 |
+| `xiucheng-self-improving-agent` | self-improving-agent | Self-improving agent system that analyzes conversation quality, identifies improvement opportunities, and continuously optimizes response strategies. | 2026-04-03 |
+| `xueyi-content-model` | xueyi-content-model | 薛藝老師《零粉絲急速起號法》7 節課（直播起號，2026-10-17 由 Gary 提供影片並轉錄）的方法庫，轉用到主題設定、短影片、YouTube、貼文與 Email 大綱。核心：九大底層邏輯、人性三需求（貪／好奇／同理）、定位五部曲（方向→產品→人群→痛點→乾貨）、大綱（拋話題→曬結果→戳痛點→再拋話題、聽完... | 2026-10-17 |
+| `yeet` | yeet | Use this when: Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`). | 2026-12-07 |
+| `youtube-content` | youtube-content | YouTube transcripts to summaries, threads, blogs. | 2026-06-16 |
+| `youtube_transcriber` | YouTube Transcriber | 使用 yt-dlp + Whisper 轉錄沒有字幕的 YouTube 影片，再透過 Summarize CLI 進行摘要。適用於任何語言的影片。 | 2026-09-09 |
+| `zoom-apps-sdk` | zoom-apps-sdk | Use this when using Apps SDK. | 2026-12-07 |
+| `zoom-cobrowse-sdk` | zoom-cobrowse-sdk | Use this when using Cobrowse. | 2026-12-07 |
+| `zoom-contact-center-android` | zoom-contact-center-android | Use this when: Zoom Contact Center SDK for Android. Use for native Android chat/video/ZVA/scheduled callback integrations, campaign mode, service lifecycle, ... | 2026-12-07 |
+| `zoom-contact-center-ios` | zoom-contact-center-ios | Use this when: Zoom Contact Center SDK for iOS. Use for native iOS chat/video/ZVA/scheduled callback integrations, app lifecycle bridging, rejoin flow, and c... | 2026-12-07 |
+| `zoom-contact-center-web` | zoom-contact-center-web | Use this when: Zoom Contact Center SDK for Web. Use for web chat/video/campaign embeds, engagement event handling, app-context integrations, and Smart Embed ... | 2026-12-07 |
+| `zoom-general` | zoom-general | Use this when comparing products. | 2026-12-07 |
+| `zoom-meeting-sdk-android` | zoom-meeting-sdk-android | Use this when: Zoom Meeting SDK for Android native apps. Use when embedding Zoom meetings in Android with default/custom UI, PKCE + SDK auth, join/start flow... | 2026-12-07 |
+| `zoom-meeting-sdk-electron` | zoom-meeting-sdk-electron | Use this when: Zoom Meeting SDK for Electron desktop applications. Use when embedding Zoom meetings in an Electron app with the Node addon wrapper, JWT auth,... | 2026-12-07 |
+| `zoom-meeting-sdk-ios` | zoom-meeting-sdk-ios | Use this when: Zoom Meeting SDK for iOS native apps. Use when embedding Zoom meetings in iOS with default/custom UI, PKCE + SDK auth, host start with ZAK, an... | 2026-12-07 |
+| `zoom-meeting-sdk-linux` | zoom-meeting-sdk-linux | Use this when: Zoom Meeting SDK for Linux - C++ headless meeting bots with raw audio/video access, transcription, recording, and AI integration for server-si... | 2026-12-07 |
+| `zoom-meeting-sdk-macos` | zoom-meeting-sdk-macos | Use this when: Zoom Meeting SDK for macOS native apps. Use when embedding Zoom meetings in macOS with default/custom UI, PKCE + SDK auth, host start/join flo... | 2026-12-07 |
+| `zoom-meeting-sdk-react-native` | zoom-meeting-sdk-react-native | Use this when: Zoom Meeting SDK for React Native. Use when embedding Zoom meetings in React Native iOS/Android apps with @zoom/meetingsdk-react-native, JWT a... | 2026-12-07 |
+| `zoom-meeting-sdk-unreal` | zoom-meeting-sdk-unreal | Use this when: Zoom Meeting SDK for Unreal Engine wrapper integrations. Use when building Unreal projects that embed Zoom meetings with C++ and Blueprint wra... | 2026-12-07 |
+| `zoom-meeting-sdk-web` | zoom-meeting-sdk-web | Use this when: Zoom Meeting SDK for Web - Embed Zoom meeting capabilities into web applications. Two integration options: Client View (full-page, familiar Zo... | 2026-12-07 |
+| `zoom-meeting-sdk-web-client-view` | zoom-meeting-sdk-web-client-view | Use this when: Zoom Meeting SDK Web - Client View. Full-page Zoom meeting experience with the familiar Zoom interface. Uses ZoomMtg global singleton with cal... | 2026-12-07 |
+| `zoom-meeting-sdk-web-component-view` | zoom-meeting-sdk-web-component-view | Use this when: Zoom Meeting SDK Web - Component View. Embeddable Zoom meeting components with Promise-based API for flexible integration. Ideal for React/Vue... | 2026-12-07 |
+| `zoom-meeting-sdk-windows` | zoom-meeting-sdk-windows | Use this when: Zoom Meeting SDK for Windows - Native C++ SDK for embedding Zoom meetings into Windows desktop applications. Supports custom UI architecture w... | 2026-12-07 |
+| `zoom-oauth` | zoom-oauth | Use this when implementing OAuth. | 2026-12-07 |
+| `zoom-rtms` | zoom-rtms | Use this when using RTMS. | 2026-12-07 |
+| `zoom-video-sdk-android` | zoom-video-sdk-android | Use this when: Zoom Video SDK for Android native apps. Use when building custom Android video experiences with full UI control, session tokens, raw media opt... | 2026-12-07 |
+| `zoom-video-sdk-flutter` | zoom-video-sdk-flutter | Use this when: Zoom Video SDK for Flutter. Use when building custom video session apps in Flutter with flutter_zoom_videosdk, event-driven architecture, sess... | 2026-12-07 |
+| `zoom-video-sdk-ios` | zoom-video-sdk-ios | Use this when: Zoom Video SDK for iOS native apps. Use when building custom iOS video sessions with full UI control, token-based session auth, and event-driv... | 2026-12-07 |
+| `zoom-video-sdk-linux` | zoom-video-sdk-linux | Use this when: Zoom Video SDK for Linux - C++ headless bots, raw audio/video capture/injection, Qt/GTK integration, Docker support | 2026-12-07 |
+| `zoom-video-sdk-macos` | zoom-video-sdk-macos | Use this when: Zoom Video SDK for macOS native desktop apps. Use when building custom macOS video sessions with native UI control, tokenized join, and deskto... | 2026-12-07 |
+| `zoom-video-sdk-react-native` | zoom-video-sdk-react-native | Use this when: Zoom Video SDK for React Native. Use when building custom mobile video session experiences with @zoom/react-native-videosdk, event listeners, ... | 2026-12-07 |
+| `zoom-video-sdk-unity` | zoom-video-sdk-unity | Use this when: Zoom Video SDK for Unity wrapper integrations. Use when building custom Unity-based video session experiences and mapping Unity scene/UI state... | 2026-12-07 |
+| `zoom-video-sdk-web` | zoom-video-sdk-web | Use this when: Zoom Video SDK for Web - JavaScript/TypeScript integration for browser-based video sessions, real-time communication, screen sharing, recordin... | 2026-12-07 |
+| `zoom-video-sdk-windows` | zoom-video-sdk-windows | Use this when: Zoom Video SDK for Windows - C++ integration for video sessions, raw audio/video capture, screen sharing, recording, and real-time communication | 2026-12-07 |
+| `zoom-virtual-agent-android` | zoom-virtual-agent-android | Use this when: Zoom Virtual Agent Android integration via WebView. Use for Java/Kotlin bridge callbacks, native URL handling, support_handoff relay, and life... | 2026-12-07 |
+| `zoom-virtual-agent-ios` | zoom-virtual-agent-ios | Use this when: Zoom Virtual Agent iOS integration via WKWebView. Use for Swift/Objective-C script injection, message handlers, support_handoff relay, and URL... | 2026-12-07 |
+| `zoom-virtual-agent-web` | zoom-virtual-agent-web | Use this when: Zoom Virtual Agent SDK for web embeds. Use for campaign or entry ID chat launch, event-driven controls, user context updates, and CSP-safe dep... | 2026-12-07 |
+| `Zotero` | Zotero | Use this when: Use Zotero Desktop from Codex to enable/probe the local API, search a local Zotero library, list items/collections/tags, export BibTeX, insert... | 2026-12-07 |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "正式會議議程製作"
+  short_description: "從紀錄、附件與歷史來源製作可追溯的正式 Word 議程"
+  default_prompt: "使用 $formal-meeting-agenda，依前次紀錄、會議層級與既有範本製作下一次正式會議議程。"

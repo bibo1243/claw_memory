@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inbox 建檔"
+  short_description: "依檔案日期與事項，自動建檔到個人 app 的 Inbox"
+  default_prompt: "Use $inbox-file-filing to file the supplied document into the correct dated Inbox matter folder."

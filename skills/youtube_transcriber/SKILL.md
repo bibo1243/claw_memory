@@ -59,3 +59,10 @@ summarize "/tmp/yt_audio.txt" --length long
 - Whisper `medium` 模型對中文效果最好，首次使用會自動下載模型（約 1.5GB）
 - 音訊檔案暫存在 `/tmp/`，用完後可刪除
 - 長影片（>1小時）建議用 `small` 模型加速
+
+## 下載影片檔（含檔案大小上限）
+
+使用者要的是影片**檔案**（下載、封存、轉傳、打包，且有大小上限如 200MB）時，
+照 `references/yt-dlp-size-budget-download.md`：先用 `-F` 依實際 FILESIZE 選格式
+（如 `-f 136+140` = 720p H.264+AAC），`ffprobe` 驗證後再交付；遇到 HTTP 403 或
+missing-URL 錯誤，先 `brew upgrade yt-dlp` 再重跑 `-F`（格式 ID 會變）。

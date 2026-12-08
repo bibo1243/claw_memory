@@ -13,7 +13,32 @@ description: 處理 Google Drive 與本地端檔案同步的核心準則，繞�
 
 ### 1. 雲端優先直傳 (Cloud-First Creation & Upload)
 - **判定目標 parent_id**：先確認該檔案/資料夾在 Drive 雲端上的目錄結構與 parent_id（如尚未建檔，則需先呼叫 API `POST` 建立資料夾）。
-- **直傳檔案**：利用 Google Drive API（搭配 `gcloud auth print-access-token` 獲取 Token）直接將本地檔案透過 API 送上雲端。
+- **直傳檔案**：預設可走 Google Drive API（搭配 `gcloud auth print-access-token` 獲取 Token）直接將本地檔案送上雲端。
+- **若 `gcloud` 路線出現 `403 Forbidden`、scope 不足、或當前 shell 沒有可用的 Drive OAuth 環境變數，優先改走 `gog` CLI**，不要停留在「已登入但不能寫入」的中間狀態。
+
+### 1a. `gog` fallback（已實測可用）
+
+當本機已安裝 `gog` 且 `gog auth list` 可看到帶有 `drive,docs,sheets,slides` scope 的帳號時，優先使用：
+
+```bash
+gog auth list
+gog drive mkdir "資料夾名稱" --json --results-only --no-input
+gog drive upload "/abs/path/file.docx" --parent <folder_id> --json --results-only --no-input
+gog drive url <file_id> --plain --no-input
+```
+
+重點規則：
+
+1. `gog drive mkdir` 可直接建立 Drive 資料夾，回傳 `id` 與 `webViewLink`。
+2. `gog drive upload` 可直接上傳 `docx/pdf/xlsx/jpg` 等本地檔案到指定資料夾。
+3. 若回傳 JSON 已含 `webViewLink`，直接使用；若未含，補跑 `gog drive url <file_id>` 取回可分享網址。
+4. 同一主檔若已上傳過，後續修改後應用：
+
+```bash
+gog drive upload "/abs/path/main.docx" --replace <existing_file_id> --json --results-only --no-input
+```
+
+以保留原本的 Drive 連結與分享權限。
 
 ### 2. 立刻獲取回傳連結 (Immediate Link Harvesting)
 - API 直傳成功後，立刻解析回傳的 JSON 拿到 `webViewLink`。
@@ -49,6 +74,25 @@ print(f"🔗 共享連結: {res.get('webViewLink')}")
 shutil.copy2("/path/to/local_file.pdf", "/正確/本地/歸檔路徑/")
 # shutil.rmtree("/錯誤的解壓縮/暫存目錄", ignore_errors=True) #清理垃圾
 ```
+
+## `.docx` 附件超連結回填 Google Drive 連結（新增）
+
+若主檔是一份本地 `.docx`，且文內附件超連結原本指向 `file:///...` 本機路徑，完成雲端上傳後必須再做一次「連結回填」：
+
+1. 先從 `.docx` 內部讀出 `word/_rels/document.xml.rels`
+2. 找出所有 `Type` 為 hyperlink 的 relationship
+3. 將 `Target` 為 `file:///...` 的項目，替換為對應附件的 Drive `webViewLink`
+4. 重新打包 `.docx`
+5. 再用 `gog drive upload --replace <main_file_id>` 覆蓋主檔
+
+驗證標準：
+
+- `word/_rels/document.xml.rels` 中不應再殘留 `file:///`
+- 主檔內附件連結應改為：
+  - `https://docs.google.com/document/d/...`
+  - `https://docs.google.com/spreadsheets/d/...`
+  - `https://drive.google.com/file/d/...`
+- 若文件要求連結看起來明顯可點，需再抽查 `word/document.xml` 中 hyperlink run 是否保留 `w:u w:val="single"`
 
 ## 使用情境
 - 當使用者要求「將 Inbox 資料歸檔，並給我 Notion 用的連結」。

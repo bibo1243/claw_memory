@@ -1,0 +1,7 @@
+interface:
+  display_name: "行政組加班薪資表"
+  short_description: "處理行政組加班、國假、年資與扣薪"
+  default_prompt: "Use $admin-overtime-payroll to update the administrative overtime payroll Excel workbook."
+
+policy:
+  allow_implicit_invocation: true

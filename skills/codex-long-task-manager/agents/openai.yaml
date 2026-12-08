@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex 長任務管理"
+  short_description: "分階段執行大型任務，降低上下文壓縮與重複讀檔"
+  default_prompt: "使用 $codex-long-task-manager 管理這個大型開發任務，先限縮範圍並建立可交接的階段計畫。"
+
+policy:
+  allow_implicit_invocation: true

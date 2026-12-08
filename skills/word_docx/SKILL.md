@@ -1,3 +1,8 @@
+---
+name: word_docx
+description: Read and generate Word documents (.docx) with correct structure, styles, and cross-platform compatibility.
+---
+
 # DOCX
 
 Read and generate Word documents with correct structure, styles, and cross-platform compatibility.
@@ -21,6 +26,21 @@ Read and generate Word documents with correct structure, styles, and cross-platf
 ## Skill Overview
 
 DOCX skill reads and generates Word (.docx) files by operating on the underlying ZIP/XML structure (for example word/document.xml and word/styles.xml). It models runs (<w:r>), paragraphs (<w:p>), sections, and headers/footers so consumers avoid incorrect assumptions about text blocks, layout, and per-section pagination. The skill distinguishes reusable named styles versus inline direct formatting (including linked styles), enabling style cleanup and predictable formatting. It understands complex numbering (abstractNum, num, numId), list indentation and restart behavior, and separate numbering for bullets and numbers. It preserves and interprets revision markup and comments (<w:del>, tracked changes, commentRangeStart/end) and handles fields and cached results (TOC, page numbers, DATE, cross-references) that require updating. Typical use cases: template-driven document generation, programmatic report creation or merging, format cleanup, migration and cross-platform compatibility while retaining metadata and layout fidelity.
+
+## Gary Formal Word Rule
+
+When producing or editing any formal Word document for Gary, including work logs, meeting minutes, policies/regulations (`辦法`, `規章`, `制度`), plans, reports, manuals, and formal attachments, all chapter headings and list levels must use real Word numbering (`w:numPr`) / multilevel lists.
+
+Do not manually type numbering prefixes such as `壹、`, `一、`, `（一）`, `1.`, `(1)`, `第一條`, or `第二條` as ordinary text. Define the numbering in `word/numbering.xml` with `abstractNum`, `num`, `lvlText`, and `ilvl`, then attach paragraphs with `w:numPr`.
+
+Before delivery, inspect the DOCX XML and verify:
+
+- Outline/list paragraphs have `w:numPr`.
+- The expected `w:ilvl` levels are present.
+- Intermediate markers such as `- L0:` / `- L1:` do not remain.
+- Numbering suffix spacing is controlled, preferably with `<w:suff w:val="nothing"/>` when appropriate.
+
+Seeing the visual characters in Word is not enough; the file must contain real Word automatic outline numbering.
 
 
 

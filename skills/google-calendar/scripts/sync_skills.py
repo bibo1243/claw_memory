@@ -2,7 +2,7 @@
 import os, sys, json, urllib.request, glob
 from datetime import datetime
 
-NOTION_TOKEN = 'ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR'
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 DB_ID = '30b1fbf9-30df-81f1-897c-db2c1cb7fdb2'
 
 BASE_URL = 'https://api.notion.com/v1'

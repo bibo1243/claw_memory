@@ -83,13 +83,23 @@ python3 scripts/query_vacation.py --date 2026-02-14  # 查看當天誰休假
 5. 統計欄在日期欄之後，包含：一例一休、休假日（天數）、特休（天數）、四週變形工時
 6. 隱藏分頁也可以讀取，總共 38 個分頁
 
+## 假表是震旦排班的權威來源（跨來源核對）
+
+假表 Google Sheet 與震旦排班是同一件事的兩份紀錄，改動前先交叉核對、改動後兩邊同步：
+
+- 假表符號 → 震旦班別對照（基金會社資組已驗證）：`▽`/`△`＝半天休 → `b0065`（`A_G3`，上班半天 08:00–12:00）；全日班 → `b0126`（`A_F1` 08:00–17:30）；`◎`＝例假（`kd=0`）；`〇`＝休息日（`kd=4`）。
+- 震旦週期排班（如 n478=2026/08/27~09/23）的 `DaysInfo` 應與假表逐格一致；`上會`/`下會` 等會議標記在震旦仍是全日班 `b0126`，會議資訊只存在假表。
+- 半天休對調流程見 skill `aurora-hr-ops`（同週期一次改兩格、一次存檔、reload 回讀），改完震旦後回頭同步假表格子，兩邊都回讀才算完成。
+- 已驗證實例：2026-09-12 王姿斐 9/15▽↔9/16 上會 對調（震旦 b0065↔b0126；假表 9/15 清空、9/16 寫 `▽上會` 保留上午會議）。
+- 組合符號拆解：`▽上會`＝上午開會＋下午休（震旦排 `b0065`，會議另記）；`上活`＝上午活動下午班。
+- 半天休對調可重跑腳本：`scripts/swap_halfday_leave.py`（改檔頭常數區：EMPNO/CYCLE/PLAN/SHEET_* 即可；震旦兩格一次存檔＋reload 回讀＋假表寫入回讀全自動）。
+
 ## 輸出格式（LINE 群組）
 
 ⚠️ **重要**：LINE 不支援 markdown！在 LINE 發送假表或行事曆時：
 
 1. **用純文字列表**，不要用 markdown 表格或 code block（LINE 會截斷或顯示亂碼）
-2. **整月假表要分段發送**（例如 1-15 日一則，16-31 日一則）
-3. 格式範例：
+2. **整月假表要分段發送**（例如 1-15 日一則，16-31 日一則）3. 格式範例：
 
 **假表格式：**
 ```
@@ -117,6 +127,18 @@ python3 scripts/query_vacation.py --date 2026-02-14  # 查看當天誰休假
 
 ## 常見錯誤
 
+### ❌ 錯誤 0：介面與腳本現況不符（2026-09 實測）
+本 SKILL.md 早期記載 `--month` / `--from` / `--to` / `--sheet list` 等用法，但實際腳本介面是 **必填 `--name` + `--sheet <分頁名>`**，沒有日期範圍參數。使用前先 `--help` 確認，或直接讀腳本原始碼。
+
+另外 `get_token()` 依賴 `os.getenv('GOOGLE_CLIENT_ID'/'GOOGLE_CLIENT_SECRET'/'GOOGLE_REFRESH_TOKEN')`。在無這些環境變數的 session（如 Telegram 背景 session）會 401。SKILL.md 內建的憑證範例已被 MASKED，不可直接用。已驗證替代（2026-09-12 實測）：直接用 gog CLI 讀 Sheet，不依賴環境變數：
+
+```bash
+/opt/homebrew/bin/gog --json --results-only sheets get 1JnPLKg5HlKWfSymp79Yx66TZVYehBgVjU6ZbKQgaJR0 "'2026.8.27~9.23'!A1:BZ90"
+```
+
+- range 內的分頁名要用**單引號包住再放進雙引號字串**（`"'分頁名'!A1:BZ90"`），否則報 unexpected argument。
+- 回傳 JSON 二維陣列：第 1 列＝日期（1,2,3...），第 2 列＝星期；用 `str(h).strip()==str(目標日)` 定位欄，再掃 A 欄姓名比對（姓名可能帶前綴如 `A李冠葦`，用 in 判斷）。
+
 ### ❌ 錯誤 1：硬編碼欄位限制
 ```python
 for i in range(1, 25):  # 會漏掉第25欄之後的日期！
@@ -132,6 +154,13 @@ for i in range(1, len(dates)):
 
 ### ❌ 錯誤 2：依賴環境變數 os.getenv()
 不同 session 的環境變數可能有不同的快取狀態。如果群組 session 讀不到 Sheets，可能是環境變數沒同步。
+
+### ❌ 錯誤 3：gog sheets update 的 values 語法（2026-09-12 實測）
+`gog sheets update <id> <range> <values...>` 的 values 是**多個位置引數**：每個引數是一「列」，列內用 `|` 分格、引數間用逗號或再加引數。**不要傳 JSON 字串** `'[["a","b"]]'`——會被誤解析成多列，報 `tried writing to row [N]` 或寫錯格。
+
+- 單格：`gog -y --no-input sheets update <id> "'分頁'!V19" '▽上會'`
+- 同列多格：`gog -y --no-input sheets update <id> "'分頁'!U19:V19" '|▽上會'`（一格引數、pipe 分格；開頭空格即空值）
+- ⚠️ 空值格也會被寫入（清空）；range 可能自動擴展，**寫完必須回讀核對**，尤其確認沒有誤清相鄰格。
 
 ### ✅ 正確：直接使用憑證
 ```python

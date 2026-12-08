@@ -1,0 +1,4 @@
+interface:
+  display_name: "掃地僧股票交易系統"
+  short_description: "串接看盤選股、形態買點、倉位與退出，支援計畫審查及復盤陪練"
+  default_prompt: "使用 $sds-stock-trading，依掃地僧課程檢查這個標的的趨勢、買點與風險，列出證據及待確認條件。"

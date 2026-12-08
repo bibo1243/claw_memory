@@ -1,9 +1,11 @@
 ---
 name: Inbox Organizer
-description: 處理並歸類放到 Inbox 目錄中的檔案。會根據檔案內容或檔名，自動找尋對應分類；若無合適資料夾則建議建立新的分類。一切搬感動都會遵守 Safe Delete Policy 規範。
+description: 整理已經位於 Inbox 內的檔案，並分類到個人資料夾或長期歸檔位置。只在使用者明確要求「整理 Inbox」、「歸類 Inbox」或長期歸檔時使用；若使用者說「建檔」或要求把外部檔案放進 Inbox，改用 `inbox-file-filing`，不要執行本技能的外移流程。一切搬動都要遵守 Safe Delete Policy。
 ---
 
 # Inbox Organizer (收件匣自動分類助手)
+
+> 「建檔」不屬於本技能。遇到「幫我建檔」時，必須改用 `inbox-file-filing`，依檔案日期放進 Inbox 的日期／事項資料夾，不得移到 `個人資料夾/會議記錄`。
 
 ## 目標 (Goal)
 幫助使用者有系統地管理放置於 `/Users/leegary/個人app/Inbox` 中的零碎檔案與資料，將其自動歸類到相應的工作區或個人知識庫 (Personal Knowledge Management system) 資料夾。

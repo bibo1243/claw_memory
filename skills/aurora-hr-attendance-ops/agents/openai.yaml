@@ -1,0 +1,6 @@
+interface:
+  display_name: "震旦考勤補登與註銷"
+  short_description: "補登、原始卡註銷、綠色通道及出勤回讀"
+  default_prompt: "使用 $aurora-hr-attendance-ops 依授權清單處理震旦考勤，並完成註銷、核決、排序還原與回讀。"
+policy:
+  allow_implicit_invocation: true

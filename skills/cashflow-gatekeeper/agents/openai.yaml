@@ -1,0 +1,6 @@
+interface:
+  display_name: "現金流守門員"
+  short_description: "跨平台記帳、卡債、專款與緊急備用金的完整安全控管助手"
+  default_prompt: "Use $cashflow-gatekeeper to update my ledger and tell me what cash is truly spendable."
+policy:
+  allow_implicit_invocation: true

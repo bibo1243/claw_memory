@@ -3,7 +3,7 @@ import os, sys, json, urllib.request
 from datetime import datetime, timezone, timedelta
 
 # Hardcode the token here
-NOTION_TOKEN = 'ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR'
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 BASE_URL = 'https://api.notion.com/v1'
 HEADERS = {
     'Authorization': f'Bearer {NOTION_TOKEN}',

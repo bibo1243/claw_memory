@@ -1,0 +1,4 @@
+interface:
+  display_name: "LINE 聊天快速匯出"
+  short_description: "Safely export and hash-verify LINE chat archives"
+  default_prompt: "Use $line-chat-batch-exporter to run a 1–3 chat safety check, operate the exporter start action yourself, then save explicitly approved LINE chats as exact-name and hash-verified text archives."

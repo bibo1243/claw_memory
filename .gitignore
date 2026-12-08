@@ -1,4 +1,6 @@
 .env
+.DS_Store
+._*
 *.json
 !**/package.json
 !**/package-lock.json
@@ -9,3 +11,21 @@ __pycache__/
 *.png
 *.svg
 *.pdf
+
+# Agent 執行期本地暫存目錄（不上雲）
+skills/.system/
+skills/synced/
+skills/.trash/
+skills/.archive/
+
+# 私人課程教材與私人來信摘錄：只供 Gary 個人學習，不上雲
+skills/star-course-coach/
+skills/littleboat-email-copy/
+skills/littleboat-youtube-coach/
+skills/xueyi-content-model/
+skills/littleboat-hub/
+
+# 含本機 Inbox 兒少／人資檔名索引與內部人員清單：只留本機，不上公開 Git
+skills/inbox_event_index/references/inbox_event_index.json
+skills/inbox_event_index/references/inbox_event_summary.md
+skills/work_log_generator/references/work_log_people_attention.md

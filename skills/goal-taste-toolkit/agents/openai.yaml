@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goal & Taste Toolkit"
+  short_description: "把模糊任務變成長跑 goal，並萃取品味 rubric"
+  default_prompt: "Use $goal-taste-toolkit to turn my fuzzy task into a six-element goal prompt and, if needed, build a Taste Profile rubric."

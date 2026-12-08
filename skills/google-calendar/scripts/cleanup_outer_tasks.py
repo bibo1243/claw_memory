@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+import os
 """Find and delete recently created tasks from Tasks DB that should be inside the planning page."""
 import json, urllib.request, sys
 
-NOTION_TOKEN = 'ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR'
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 DB_ID = '30a1fbf9-30df-81aa-a9dc-ddb4a05f01b2'  # Tasks (每日行動)
 PLANNING_PAGE_ID = '30d1fbf9-30df-81bb-9dc5-d6a2418dc5f3'  # 近一個月的任務規劃
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "個人任務 Firebase 安全部署"
+  short_description: "安全處理個人任務網站的預檢、預覽、正式發布與回讀驗證"
+  default_prompt: "使用 $deploy-personal-tasks-firebase 安全預檢並部署個人任務網站到獨立 Firebase Hosting 站台。"

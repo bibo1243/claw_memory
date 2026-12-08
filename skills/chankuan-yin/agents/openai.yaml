@@ -1,0 +1,4 @@
+interface:
+  display_name: "禪寬｜人性銷售九陰真經"
+  short_description: "用九講完整課文設計銷售學習、直播與標杆練習，附來源時間碼與可檢核應用"
+  default_prompt: "請使用 $chankuan-yin，依我的情境提出一個銷售或直播練習，分清課程來源、歸納與延伸，附時間碼和驗收方式。"

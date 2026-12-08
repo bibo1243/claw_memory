@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os, sys, json, urllib.request
 
-NOTION_TOKEN = 'ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR'
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 DB_ID = '30c1fbf9-30df-81d6-b8f0-da6540b0e208' # LINE Inbox
 
 BASE_URL = 'https://api.notion.com/v1'

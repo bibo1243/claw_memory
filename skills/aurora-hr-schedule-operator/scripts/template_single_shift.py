@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Aurora HR 排班作業 - 單次設定單一員工單一日期
 
@@ -19,7 +20,7 @@ LOGIN_URL = "https://erp6.aoacloud.com.tw/Default.aspx"
 PAGE_URL = "https://erp6.aoacloud.com.tw/HR/HRHB007S00.aspx"
 COMPANY_ID = "ih5667"
 USERNAME = "bibo1243"
-PASSWORD = "A128015564"
+PASSWORD = os.environ.get("AURORA_HR_USER", "")
 
 
 def parse_args():

@@ -14,6 +14,7 @@
 import re
 import sys
 import os
+import subprocess
 from datetime import datetime, timedelta
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor, Emu
@@ -177,6 +178,57 @@ def apply_numbering_to_paragraph(paragraph, level):
     pPr.append(numPr)
 
 
+def paragraph_has_outline_numbering(paragraph):
+    """確認段落已套用 Word 內建自動大綱編號。"""
+    pPr = paragraph._p.pPr
+    return pPr is not None and pPr.numPr is not None
+
+
+def validate_content_outline_numbering(doc):
+    """產出前硬性檢查：內容欄正文必須使用自動大綱編號。
+
+    附件行不套編號；分類列、表頭與空段落不檢查。
+    """
+    violations = []
+
+    for table in doc.tables:
+        # 只檢查正式工作日誌主表，跳過前置資訊表等非任務表格
+        if not table.rows or len(table.rows[0].cells) < 3:
+            continue
+        first_row_texts = [c.text.strip() for c in table.rows[0].cells[:3]]
+        if first_row_texts != ['項目', '內容', '進度']:
+            continue
+
+        for row in table.rows:
+            if len(row.cells) < 3:
+                continue
+
+            item_text = row.cells[0].text.strip()
+            content_text = row.cells[1].text.strip()
+            progress_text = row.cells[2].text.strip()
+
+            if not item_text or item_text == '項目':
+                continue
+            if item_text == content_text == progress_text:
+                continue
+
+            for paragraph in row.cells[1].paragraphs:
+                text = paragraph.text.strip()
+                if not text or text.startswith('附件：'):
+                    continue
+                if re.search(r'-\s*L[0-5]\s*[:：]', text):
+                    violations.append(f'殘留 Markdown 大綱標記：{item_text}｜{text[:60]}')
+                elif not paragraph_has_outline_numbering(paragraph):
+                    violations.append(f'內容段落未套自動大綱：{item_text}｜{text[:60]}')
+
+    if violations:
+        details = '\n'.join(f'- {v}' for v in violations[:20])
+        raise RuntimeError(
+            '工作日誌內容欄自動大綱檢查失敗，請修正後再輸出 Word：\n'
+            f'{details}'
+        )
+
+
 # =============================================
 # 解析 Markdown 草稿
 # =============================================
@@ -197,6 +249,21 @@ def parse_markdown_links(text):
     return segments
 
 
+def write_attachment_line(paragraph, value, font_name='標楷體', font_size=12):
+    """Render attachment lines with explicit hyperlink handling.
+
+    This is more conservative than the generic rich-text path and is used for
+    work-log attachment rows because those links must survive repeated
+    Word<->Markdown sync cycles.
+    """
+    add_run_to_paragraph(paragraph, '附件：', font_name, font_size, False)
+    for chunk, url in parse_markdown_links(value):
+        if url:
+            add_hyperlink_to_paragraph(paragraph, chunk, url, font_name, font_size)
+        elif chunk:
+            add_run_to_paragraph(paragraph, chunk, font_name, font_size, False)
+
+
 def parse_draft(filepath):
     """
     解析 Markdown 草稿，回傳結構化資料。
@@ -212,6 +279,7 @@ def parse_draft(filepath):
                     {
                         'title': '任務名稱',
                         'progress': '待辦理/已完成',
+                        'source': 'LINE / Gmail / Inbox ...',
                         'lines': ['說明：...', ...]
                     },
                     ...
@@ -230,15 +298,33 @@ def parse_draft(filepath):
         'categories': []
     }
     
-    # 嘗試從檔名推斷日期
+    # 嘗試從檔名推斷日期（支援單日與週報區間）
     basename = os.path.basename(filepath)
-    date_match = re.search(r'(\d{4})-(\d{2})-(\d{2})', basename)
-    if date_match:
-        y, m, d = int(date_match.group(1)), int(date_match.group(2)), int(date_match.group(3))
-        roc_year = y - 1911
-        result['date_str'] = f'{roc_year}年{m:02d}月{d:02d}日'
+    range_match = re.search(r'(\d{4})-(\d{2})-(\d{2})_(\d{4})-(\d{2})-(\d{2})', basename)
+    if range_match:
+        y1, m1, d1 = int(range_match.group(1)), int(range_match.group(2)), int(range_match.group(3))
+        y2, m2, d2 = int(range_match.group(4)), int(range_match.group(5)), int(range_match.group(6))
+        dt1 = datetime(y1, m1, d1)
+        dt2 = datetime(y2, m2, d2)
+        roc_year = y1 - 1911
+        weekday_names = ['一', '二', '三', '四', '五', '六', '日']
+        weekday_range = f'{weekday_names[dt1.weekday()]}至{weekday_names[dt2.weekday()]}'
+        if y1 == y2 and m1 == m2:
+            result['date_str'] = f'{roc_year}年{m1:02d}月{d1:02d}日至{d2:02d}日（{weekday_range}）'
+        else:
+            result['date_str'] = f'{roc_year}年{m1:02d}月{d1:02d}日至{m2:02d}月{d2:02d}日（{weekday_range}）'
         result['roc_year'] = str(roc_year)
-        result['short_date'] = f'{m}/{d}'
+        result['short_date'] = f'{m1}/{d1}-{m2}/{d2}'
+    else:
+        date_match = re.search(r'(\d{4})-(\d{2})-(\d{2})', basename)
+        if date_match:
+            y, m, d = int(date_match.group(1)), int(date_match.group(2)), int(date_match.group(3))
+            roc_year = y - 1911
+            weekday_names = ['一', '二', '三', '四', '五', '六', '日']
+            weekday = weekday_names[datetime(y, m, d).weekday()]
+            result['date_str'] = f'{roc_year}年{m:02d}月{d:02d}日（{weekday}）'
+            result['roc_year'] = str(roc_year)
+            result['short_date'] = f'{m}/{d}'
     
     current_category = None
     current_item = None
@@ -279,6 +365,7 @@ def parse_draft(filepath):
             current_item = {
                 'title': item_title,
                 'progress': '待辦理',
+                'source': '',
                 'lines': []
             }
             if current_category:
@@ -288,18 +375,25 @@ def parse_draft(filepath):
         # 項目內容行
         if current_item is not None:
             if stripped.startswith('- **') or stripped.startswith('*   ') or stripped.startswith('    *   '):
-                # 檢查是否為進度欄位
+                # 檢查是否為進度或資料來源欄位
                 if '**進度**' in stripped or '**進度**：' in stripped:
                     progress_match = re.search(r'\*\*進度\*\*[：:]\s*(.+)', stripped)
                     if progress_match:
                         current_item['progress'] = progress_match.group(1).strip()
+                elif '**資料來源**' in stripped or '**來源**' in stripped:
+                    source_match = re.search(r'\*\*(?:資料來源|來源)\*\*[：:]\s*(.+)', stripped)
+                    if source_match:
+                        current_item['source'] = source_match.group(1).strip()
                 else:
                     current_item['lines'].append(stripped)
             elif stripped and not stripped.startswith('#') and not stripped.startswith('---'):
                 current_item['lines'].append(stripped)
     
-    # 清理空分類
-    result['categories'] = [c for c in result['categories'] if c['items']]
+    # 清理空分類（保留特休、請假、休假這類半天或全天請假行）
+    result['categories'] = [
+        c for c in result['categories'] 
+        if c['items'] or any(kw in c['name'] for kw in ['特休', '請假', '休假', '上午休', '下午休', '排休'])
+    ]
     
     return result
 
@@ -337,6 +431,24 @@ def set_cell_vertical_alignment(cell, alignment='center'):
     vAlign = OxmlElement('w:vAlign')
     vAlign.set(qn('w:val'), alignment)
     tcPr.append(vAlign)
+
+
+def set_cell_margins(cell, top=0, left=0, bottom=0, right=0):
+    """設定儲存格內距，單位為 dxa。"""
+    tc = cell._tc
+    tcPr = tc.get_or_add_tcPr()
+    tcMar = tcPr.first_child_found_in('w:tcMar')
+    if tcMar is None:
+        tcMar = OxmlElement('w:tcMar')
+        tcPr.append(tcMar)
+
+    for edge, value in [('top', top), ('left', left), ('bottom', bottom), ('right', right)]:
+        el = tcMar.find(qn(f'w:{edge}'))
+        if el is None:
+            el = OxmlElement(f'w:{edge}')
+            tcMar.append(el)
+        el.set(qn('w:w'), str(value))
+        el.set(qn('w:type'), 'dxa')
 
 
 def set_cell_shading(cell, color_hex):
@@ -413,15 +525,53 @@ def add_hyperlink_to_paragraph(paragraph, text, url, font_name='標楷體', font
 
 def write_rich_text_to_paragraph(paragraph, text, font_name='標楷體', font_size=12, bold=False):
     """
-    將可能含有 Markdown 連結的文字寫入段落。
-    純文字部分使用一般 run，連結部分使用 hyperlink。
+    將可能含有 Markdown 連結與 <sub>下標</sub> 的文字寫入段落。
+    純文字部分使用一般 run，連結部分使用 hyperlink，下標部分使用 subscript run。
     """
-    segments = parse_markdown_links(text)
-    for seg_text, seg_url in segments:
-        if seg_url:
-            add_hyperlink_to_paragraph(paragraph, seg_text, seg_url, font_name, font_size)
+    token_pattern = re.compile(r'(\[[^\]]+\]\([^)]+\)|<sub>.*?</sub>)')
+    last_end = 0
+
+    for match in token_pattern.finditer(text):
+        if match.start() > last_end:
+            add_run_to_paragraph(paragraph, text[last_end:match.start()], font_name, font_size, bold)
+
+        token = match.group(0)
+        if token.startswith('<sub>') and token.endswith('</sub>'):
+            sub_text = token[5:-6]
+            add_run_to_paragraph(paragraph, sub_text, font_name, 9, bold=False, subscript=True)
         else:
-            add_run_to_paragraph(paragraph, seg_text, font_name, font_size, bold)
+            link_match = re.match(r'\[([^\]]+)\]\(([^)]+)\)', token)
+            if link_match:
+                add_hyperlink_to_paragraph(
+                    paragraph,
+                    link_match.group(1),
+                    link_match.group(2),
+                    font_name,
+                    font_size,
+                )
+            else:
+                add_run_to_paragraph(paragraph, token, font_name, font_size, bold)
+
+        last_end = match.end()
+
+    if last_end < len(text):
+        add_run_to_paragraph(paragraph, text[last_end:], font_name, font_size, bold)
+
+
+def write_text_with_source_subscript(paragraph, text, font_name='標楷體', font_size=12, bold=False):
+    """
+    Gary 2026-06-05 更正：正式工作日誌預設不再輸出句尾來源小字。
+    若草稿殘留「〔資料來源：...〕」，正式 Word 會直接剝除，只保留正文。
+    """
+    source_match = re.search(r'(.*?)(〔資料來源：.*?〕)\s*$', text)
+    if not source_match:
+        write_rich_text_to_paragraph(paragraph, text, font_name, font_size, bold)
+        return
+
+    main_text = source_match.group(1).rstrip()
+
+    if main_text:
+        write_rich_text_to_paragraph(paragraph, main_text, font_name, font_size, bold)
 
 
 def add_category_row(table, text):
@@ -461,6 +611,44 @@ def add_category_row(table, text):
     return row
 
 
+def add_leave_row(table, text):
+    """新增請假提示列：整列合併三欄，白底、置中、無進度與來源。"""
+    row = table.add_row()
+    tr = row._tr
+    tcs = tr.findall(qn('w:tc'))
+    for tc in tcs[1:]:
+        tr.remove(tc)
+
+    cell = row.cells[0]
+    tcPr = cell._tc.get_or_add_tcPr()
+    gridSpan = OxmlElement('w:gridSpan')
+    gridSpan.set(qn('w:val'), '3')
+    tcPr.append(gridSpan)
+
+    p = cell.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    add_run_to_paragraph(p, text, font_size=12, bold=False)
+    set_cell_spacing(cell)
+    set_cell_vertical_alignment(cell, 'center')
+    return row
+
+
+def remove_table_borders(table):
+    """移除表格外觀邊框，保留定位用途。"""
+    tbl = table._tbl
+    tblPr = tbl.tblPr
+    tblBorders = tblPr.first_child_found_in('w:tblBorders')
+    if tblBorders is None:
+        tblBorders = OxmlElement('w:tblBorders')
+        tblPr.append(tblBorders)
+    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        el = tblBorders.find(qn(f'w:{edge}'))
+        if el is None:
+            el = OxmlElement(f'w:{edge}')
+            tblBorders.append(el)
+        el.set(qn('w:val'), 'nil')
+
+
 def _split_title_and_date(item_title):
     """將項目標題拆分為主文字與日期後綴。
     
@@ -471,12 +659,15 @@ def _split_title_and_date(item_title):
     回傳 (主文字, 日期後綴字串 or None)
     日期後綴字串格式：'-YYYY.MM.DD（星期）'
     """
-    # 嘗試匹配尾部的日期（民國或西元）
-    match = re.search(r'\s+(\d{2,4})[./](\d{2})[./](\d{2})\s*$', item_title)
+    # 嘗試匹配尾部的日期（民國或西元），支援：
+    #   任務標題 115.03.09
+    #   任務標題 2026.03.09
+    #   任務標題-2026.03.09（四）
+    match = re.search(r'(?:\s+|-)(\d{2,4})[./](\d{2})[./](\d{2})(?:（([一二三四五六日])）)?\s*$', item_title)
     if not match:
         return item_title, None
     
-    main_text = item_title[:match.start()]
+    main_text = item_title[:match.start()].rstrip(' -')
     year_str = match.group(1)
     month = int(match.group(2))
     day = int(match.group(3))
@@ -490,16 +681,16 @@ def _split_title_and_date(item_title):
     weekday_names = ['一', '二', '三', '四', '五', '六', '日']
     try:
         dt = datetime(year, month, day)
-        weekday = weekday_names[dt.weekday()]
+        weekday = match.group(4) or weekday_names[dt.weekday()]
     except ValueError:
-        weekday = '?'
+        weekday = match.group(4) or '?'
     
     date_suffix = f'-{year}.{month:02d}.{day:02d}（{weekday}）'
     return main_text, date_suffix
 
 
-def add_data_row(table, item_title, content_lines, progress='待辦理'):
-    """新增一筆資料列，含項目、內容、進度"""
+def add_data_row(table, item_title, content_lines, progress='待辦理', source=''):
+    """新增一筆資料列，含項目、內容、進度與資料來源"""
     row = table.add_row()
 
     # ---- 項目欄 ----
@@ -527,6 +718,19 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
     for line in content_lines:
         stripped = line.strip()
 
+        outline_marker = re.match(r'^-\s*L([0-5]):\s*(.*)$', stripped)
+        if outline_marker:
+            if first_para:
+                p = cell_content.paragraphs[0]
+                first_para = False
+            else:
+                p = cell_content.add_paragraph()
+            level = int(outline_marker.group(1))
+            apply_numbering_to_paragraph(p, level)
+            write_text_with_source_subscript(p, outline_marker.group(2))
+            outline_level = level
+            continue
+
         # 計算縮排層級
         indent_level = 0
         if line.startswith('    *'):
@@ -550,7 +754,7 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
                     else:
                         p = cell_content.add_paragraph()
                     apply_numbering_to_paragraph(p, 0)  # 一、
-                    write_rich_text_to_paragraph(p, value)
+                    write_text_with_source_subscript(p, value)
                     outline_level = 0
                 elif label == '附件':
                     if first_para:
@@ -558,7 +762,7 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
                         first_para = False
                     else:
                         p = cell_content.add_paragraph()
-                    write_rich_text_to_paragraph(p, f'附件：{value}')
+                    write_attachment_line(p, value)
                 else:
                     if first_para:
                         p = cell_content.paragraphs[0]
@@ -567,7 +771,7 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
                         p = cell_content.add_paragraph()
                     apply_numbering_to_paragraph(p, outline_level)
                     cleaned = content.replace('**', '')
-                    write_rich_text_to_paragraph(p, cleaned)
+                    write_text_with_source_subscript(p, cleaned)
 
         elif stripped.startswith('*   **') or stripped.startswith('    *   **'):
             # 第二層：（一）或第三層 1.
@@ -590,10 +794,10 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
                 label = label_match.group(1)
                 value = label_match.group(2)
                 add_run_to_paragraph(p, f'{label}：', bold=True)
-                write_rich_text_to_paragraph(p, value)
+                write_text_with_source_subscript(p, value)
             else:
                 cleaned = content.replace('**', '')
-                write_rich_text_to_paragraph(p, cleaned)
+                write_text_with_source_subscript(p, cleaned)
 
         elif stripped.startswith('*   ') or stripped.startswith('    *   '):
             content = stripped.lstrip('* ').lstrip()
@@ -609,21 +813,23 @@ def add_data_row(table, item_title, content_lines, progress='待辦理'):
                 apply_numbering_to_paragraph(p, 1)  # （一）
                 outline_level = 1
 
-            write_rich_text_to_paragraph(p, content)
+            write_text_with_source_subscript(p, content)
 
         else:
+            if stripped.startswith('- '):
+                stripped = stripped[2:].strip()
             if first_para:
                 p = cell_content.paragraphs[0]
                 first_para = False
             else:
                 p = cell_content.add_paragraph()
             apply_numbering_to_paragraph(p, outline_level if outline_level > 0 else 0)
-            write_rich_text_to_paragraph(p, stripped)
+            write_text_with_source_subscript(p, stripped)
 
     set_cell_spacing(cell_content)
     set_cell_vertical_alignment(cell_content, 'top')
 
-    # ---- 進度欄 ----
+    # ---- 進度／資料來源欄 ----
     cell_progress = row.cells[2]
     p_progress = cell_progress.paragraphs[0]
     p_progress.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -673,53 +879,34 @@ def generate_docx(data, output_path):
     run_title.font.size = Pt(16)
     run_title.bold = True
 
-    # === 資訊行（填表人靠右） ===
-    p_info = doc.add_paragraph()
+    # === 資訊行（固定三欄，避免週報日期折行） ===
     roc_year = data.get('roc_year', '115')
     date_str = data.get('date_str', '')
+    info_table = doc.add_table(rows=1, cols=3)
+    info_table.alignment = WD_TABLE_ALIGNMENT.LEFT
+    info_table.autofit = False
+    remove_table_borders(info_table)
+    info_widths = [Cm(2.8), Cm(10.2), Cm(3.5)]
+    for i, width in enumerate(info_widths):
+        info_table.columns[i].width = width
+        info_table.rows[0].cells[i].width = width
 
-    # 左側資訊
-    run1 = p_info.add_run(f'年度：{roc_year}年　　日期：{date_str}')
-    run1.font.name = '標楷體'
-    run1._element.rPr.rFonts.set(qn('w:eastAsia'), '標楷體')
-    run1.font.size = Pt(12)
-    run1.bold = True
-
-    # 使用定位點將填表人靠右
-    # 設定 right indent 讓文字從右側縮回，並用 tab 分隔
-    p_pr = p_info._p.get_or_add_pPr()
-
-    # 設定 right indent（設為負值讓內容靠右）
-    ind = OxmlElement('w:ind')
-    ind.set(qn('w:right'), '4320')  # 3cm right indent
-    p_pr.append(ind)
-
-    # 建立 tab stops
-    tabs = OxmlElement('w:tabs')
-    # 左側 tab（在 0 位置，幫助年度保持在左）
-    left_tab = OxmlElement('w:tab')
-    left_tab.set(qn('w:val'), 'left')
-    left_tab.set(qn('w:pos'), '0')
-    tabs.append(left_tab)
-    # 右側 tab（讓填表人靠右）
-    right_tab = OxmlElement('w:tab')
-    right_tab.set(qn('w:val'), 'right')
-    right_tab.set(qn('w:pos'), '8640')  # 6cm from left = 表格右側附近
-    tabs.append(right_tab)
-    p_pr.append(tabs)
-
-    run2 = p_info.add_run('\t填表人：李冠葦')
-    run2.font.name = '標楷體'
-    run2._element.rPr.rFonts.set(qn('w:eastAsia'), '標楷體')
-    run2.font.size = Pt(12)
-    run2.bold = True
+    info_values = [f'年度：{roc_year}年', f'日期：{date_str}', '填表人：李冠葦']
+    info_aligns = [WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT]
+    for idx, cell in enumerate(info_table.rows[0].cells):
+        p = cell.paragraphs[0]
+        p.alignment = info_aligns[idx]
+        add_run_to_paragraph(p, info_values[idx], font_size=11, bold=True)
+        set_cell_spacing(cell)
+        set_cell_vertical_alignment(cell, 'center')
+        set_cell_margins(cell, top=0, left=0, bottom=0, right=0)
 
     # === 建立表格（3欄）===
     table = doc.add_table(rows=1, cols=3, style='Table Grid')
     table.alignment = WD_TABLE_ALIGNMENT.LEFT
     table.autofit = False
 
-    # 設定欄寬（項目 4.0cm、內容 9.5cm、進度 2.5cm = 16.0cm）
+    # 設定欄寬（項目 4.0cm、內容 9.5cm、進度／資料來源 2.5cm = 16.0cm）
     # 注意：A4 頁面扣除左右邊距後可用約 16.5cm，不可超過
     col_widths = [Cm(4.0), Cm(9.5), Cm(2.5)]
     for i, width in enumerate(col_widths):
@@ -727,6 +914,8 @@ def generate_docx(data, output_path):
         table.rows[0].cells[i].width = width
 
     # 表頭（灰底 D9D9D9）
+    # Gary prefers formal work logs to omit source wording; source checks are
+    # reported in the chat response instead of the Word table.
     headers = ['項目', '內容', '進度']
     for i, header in enumerate(headers):
         cell = table.rows[0].cells[i]
@@ -742,6 +931,10 @@ def generate_docx(data, output_path):
 
     # === 填入分類與資料 ===
     for category in data['categories']:
+        if any(kw in category['name'] for kw in ['特休', '請假', '休假', '上午休', '下午休', '排休']):
+            add_leave_row(table, category['name'])
+            continue
+
         add_category_row(table, category['name'])
 
         for item in category['items']:
@@ -761,8 +954,12 @@ def generate_docx(data, output_path):
                 table,
                 item_title=item['title'],
                 content_lines=item.get('lines', []),
-                progress=progress
+                progress=progress,
+                source=item.get('source', '')
             )
+
+    # === 產出前驗證 ===
+    validate_content_outline_numbering(doc)
 
     # === 儲存 ===
     doc.save(output_path)
@@ -775,13 +972,16 @@ def generate_docx(data, output_path):
 
 def main():
     if len(sys.argv) < 2:
-        print('使用方式: python3 gen_work_log_table.py <草稿路徑> [輸出路徑]')
+        print('使用方式: python3 gen_work_log_table.py <草稿路徑> [輸出路徑] [--force-overwrite-newer-word]')
         sys.exit(1)
 
-    draft_path = os.path.expanduser(sys.argv[1])
+    args = [arg for arg in sys.argv[1:] if arg != '--force-overwrite-newer-word']
+    force_overwrite_newer_word = len(args) != len(sys.argv[1:])
 
-    if len(sys.argv) >= 3:
-        output_path = os.path.expanduser(sys.argv[2])
+    draft_path = os.path.expanduser(args[0])
+
+    if len(args) >= 2:
+        output_path = os.path.expanduser(args[1])
     else:
         # 從草稿檔名推斷輸出檔名
         basename = os.path.basename(draft_path)
@@ -797,6 +997,19 @@ def main():
     if not os.path.exists(draft_path):
         print(f'❌ 找不到草稿檔案：{draft_path}')
         sys.exit(1)
+
+    if os.path.exists(output_path) and not force_overwrite_newer_word:
+        draft_mtime = os.path.getmtime(draft_path)
+        output_mtime = os.path.getmtime(output_path)
+        if output_mtime > draft_mtime:
+            sync_script = os.path.join(os.path.dirname(__file__), 'sync_word_log_to_markdown.py')
+            subprocess.run([sys.executable, sync_script, output_path, draft_path], check=True)
+            print('❌ 已停止重產：輸出 Word 比 Markdown 草稿新。')
+            print(f'   Word：{datetime.fromtimestamp(output_mtime).strftime("%Y-%m-%d %H:%M:%S")} {output_path}')
+            print(f'   Markdown：{datetime.fromtimestamp(draft_mtime).strftime("%Y-%m-%d %H:%M:%S")} {draft_path}')
+            print('   已先用最新 Word 覆蓋同步 Markdown。請在同步後的 Markdown 或最新 Word 上套用本次修改，再重新產出。')
+            print('   只有在已確認要覆蓋手修版時，才可加 --force-overwrite-newer-word。')
+            sys.exit(2)
 
     # 確保輸出目錄存在
     output_dir = os.path.dirname(output_path)

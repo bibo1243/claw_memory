@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
+import os
 """Read all entries from Goals database."""
 import json, urllib.request, sys
 
-NOTION_TOKEN = 'ntn_l85223794876RnsslSGi5YK6ZoE90txlq0j1gOmddwc8hR'
+NOTION_TOKEN = os.environ.get("NOTION_API_KEY", "")
 DB_ID = '30a1fbf9-30df-811f-ae48-df0df29ad7f9'  # Goals (目標)
 BASE_URL = 'https://api.notion.com/v1'
 HEADERS = {

@@ -1,0 +1,6 @@
+interface:
+  display_name: "App 使用者體驗檢核"
+  short_description: "用設計心理學與操作證據檢核 App，提出問題分級、改善建議與驗收條件"
+  default_prompt: "請用 $app-ux-audit 檢核這個 App 的使用者體驗，先確認核心任務，依證據判定並提供優先改善與驗收條件。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Aurora HR Online Ops 2026"
+  short_description: "Latest Aurora HR course-based operations for HR, attendance, payroll, insurance, and LINE"
+  default_prompt: "Use $aurora-hr-online-ops-2026 when the user wants the latest Aurora/震旦 HR online-course workflow for personnel, permissions, LINE mobile accounts, attendance, four-week scheduling, payroll, insurance, or import rules."
+
+policy:
+  allow_implicit_invocation: true

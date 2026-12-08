@@ -1,0 +1,4 @@
+interface:
+  display_name: "互動情境動畫製作"
+  short_description: "將作業流程與待確認問題製成情境動畫，搭配自然旁白、逐步互動與發布驗證"
+  default_prompt: "請使用 $interactive-explainer，將這份流程做成有情境動作、自然旁白與逐步操作的互動動畫網站。"

@@ -1,0 +1,7 @@
+interface:
+  display_name: "基金會班表假表轉換"
+  short_description: "將基金會假表轉成班別代號與匯入表"
+  default_prompt: "Use $foundation-schedule-leave-import to convert the 基金會假表 date range into an Excel 班表代號 and 震旦匯入格式."
+
+policy:
+  allow_implicit_invocation: true

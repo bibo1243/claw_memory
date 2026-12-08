@@ -1,0 +1,4 @@
+interface:
+  display_name: "寫作審查"
+  short_description: "依對象感與邏輯力，審查中文文章、大綱與作品集的修訂重點"
+  default_prompt: "使用 $review-writing 審查這篇中文文章、大綱或作品集，列出有文本證據的問題與修訂優先順序。"

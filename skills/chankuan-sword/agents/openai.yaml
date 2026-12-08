@@ -1,0 +1,4 @@
+interface:
+  display_name: "禪寬｜人性銷售獨孤九劍"
+  short_description: "依九講定位銷售與售後卡點，設計具來源的訪談、比較、交付與轉介紹"
+  default_prompt: "請使用 $chankuan-sword，判斷我的客戶旅程卡在哪一劍，提出可審稿的下一步並附來源時間碼與驗收方式。"

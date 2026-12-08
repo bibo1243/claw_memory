@@ -65,10 +65,10 @@ description: 透過 Google Calendar MCP 讀寫使用者的 Google 行事曆。�
 - 預設查「冠葦行程」（`primary`），除非使用者指定其他行事曆
 
 ### 2. 建立行程時
-- `calendarId`: 預設 `primary`，除非使用者指明放到慈光
+- `calendarId`: 預設 `primary`（冠葦行程）；只有使用者明確說「慈光」才改用慈光暨附設機構
 - `start` / `end`: ISO 8601 格式，例如 `2026-03-01T14:00:00`
 - `timeZone`: `Asia/Taipei`
-- 建立前主動確認：「要建在『冠葦行程』還是『慈光暨附設機構』？」
+- 使用者已明確說「加入／新增行事曆」且日期時間清楚時，直接建立，不重複詢問行事曆；日期、時間或 OCR 文字不確定時才詢問
 
 ### 3. 搜尋行程時
 - 使用 `search-events` 並提供 `query` 關鍵字

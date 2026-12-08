@@ -10,10 +10,22 @@ description: 整合 Notion 功能，支援新增任務、記帳、知識庫。�
 ## 設定
 
 環境變數（存於 `.env`）：
-- `NOTION_TOKEN`: API Token
+- `NOTION_TOKEN`: API Token（從 Notion Integration 取得，以 `ntn_` 或 `secret_` 開頭）
 - `NOTION_DB_TASKS`: 每日行動資料庫 ID
 - `NOTION_DB_TRANSACTIONS`: 記帳明細資料庫 ID
 - `NOTION_DB_KNOWLEDGE`: 知識庫資料庫 ID
+
+### 金鑰配置流程
+
+若 `.env` 中缺少 `NOTION_TOKEN`，需先手動設定：
+1. 至 https://notion.so/my-integrations 建立 Integration
+2. 複製 API Key（以 `ntn_` 或 `secret_` 開頭）
+3. 加入 `~/.hermes/.env`：`NOTION_TOKEN=your_token_here`
+4. **必須在 Notion UI 中將目標頁面/資料庫「Connect to」你的 Integration**，否則 API 會回傳 404
+
+### 環境變數衝突注意
+
+本 skill 使用 `NOTION_TOKEN`，但新版 `notion` skill（productivity/notion）使用 `NOTION_API_KEY`。兩者可共存，但需確認當前任務對應的 skill 讀取哪個變數。
 
 ## 功能
 

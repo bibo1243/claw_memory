@@ -1,0 +1,6 @@
+interface:
+  display_name: "LINE 鍵盤逐筆擷取"
+  short_description: "精準逐筆擷取 LINE 對話並產生可驗證的 Markdown 紀錄"
+  default_prompt: "使用 $line-keyboard-walk-capture 從 LINE 清單第一筆開始，逐筆擷取 50 個對話並建立通過驗證的 Markdown 紀錄。"
+policy:
+  allow_implicit_invocation: true
