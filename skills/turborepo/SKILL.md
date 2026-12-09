@@ -4,7 +4,6 @@ description: >-
   Use this when: Turborepo expert guidance. Use when setting up or optimizing monorepo
   builds, configuring task caching, remote caching, parallel execution, or the --affected
   flag for incremental CI.
-metadata: ""
 ---
 # Turborepo
 

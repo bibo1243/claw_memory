@@ -9,7 +9,6 @@ description: >-
   Hydrogen storefront question - do NOT use Storefront GraphQL when 'Hydrogen' is
   mentioned.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

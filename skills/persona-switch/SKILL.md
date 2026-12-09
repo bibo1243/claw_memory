@@ -1,3 +1,8 @@
+---
+name: persona-switch
+description: 切換 Agent 的人設（soul.md 與 IDENTITY.md Vibe），支援在三套預設人設（cyber_friend、founder_lobster、gentle_companion）與原有人設（default）之間備份、切換與還原。
+---
+
 # persona-switch
 
 ## 功能

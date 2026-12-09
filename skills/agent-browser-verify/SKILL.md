@@ -5,7 +5,6 @@ description: >-
   server starts to run a visual gut-check with agent-browser — verifies the page loads,
   checks for console errors, validates key UI elements, and reports pass/fail before
   continuing.
-metadata: ""
 ---
 # Dev Server Verification with agent-browser
 

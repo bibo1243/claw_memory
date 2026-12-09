@@ -10,7 +10,7 @@ description: >-
   states, and design token bindings to be production-quality. This skill teaches WHAT to
   build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to
   call the Plugin API. Both skills should be loaded together.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Design System Builder — Figma MCP Skill
 

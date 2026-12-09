@@ -9,7 +9,7 @@ description: >-
   Swift code in a Figma file', or whenever a Figma URL appears alongside `.swift` files /
   an `.xcodeproj`. Routes to a direction-specific reference doc; loads alongside
   `figma-use` for the code → design path.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Figma ↔ SwiftUI
 

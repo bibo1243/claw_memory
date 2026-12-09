@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel Runtime Cache API guidance — ephemeral per-region key-value cache
   with tag-based invalidation. Shared across Functions, Routing Middleware, and Builds.
   Use when implementing caching strategies beyond framework-level caching.
-metadata: ""
 ---
 # Vercel Runtime Cache API
 

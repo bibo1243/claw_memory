@@ -5,7 +5,6 @@ description: >-
   with React Email templates. Covers API setup, transactional emails, domain
   verification, and template patterns. Use when sending emails from a Vercel-deployed
   application.
-metadata: ""
 ---
 # Email Integration (Resend + React Email)
 

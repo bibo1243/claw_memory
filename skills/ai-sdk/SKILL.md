@@ -5,7 +5,6 @@ description: >-
   chat interfaces, text generation, structured output, tool calling, agents, MCP
   integration, streaming, embeddings, reranking, image generation, or working with any
   LLM provider.
-metadata: ""
 ---
 ## Prerequisites
 

@@ -7,7 +7,6 @@ description: >-
   data types that can be used to store bespoke data structures. Metafield and Metaobject
   definitions provide a schema and configuration for values to follow.
 compatibility: Requires Node.js
-metadata: ""
 ---
 <critical-instructions>
 # Best Practise for working with Metafields and Metaobjects

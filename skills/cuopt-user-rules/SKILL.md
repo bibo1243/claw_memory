@@ -6,7 +6,6 @@ description: >-
   (routing/LP/MILP/QP/install/server). Not for cuOpt internals — use cuopt-developer for
   those.
 license: Apache-2.0
-metadata: ""
 ---
 # cuOpt User Rules
 

@@ -4,7 +4,6 @@ description: >-
   Use this when: Expert guidance for @vercel/ncc — a simple CLI for compiling Node.js
   modules into a single file with all dependencies included. Use when bundling serverless
   functions, CLI tools, or any Node.js project into a self-contained file.
-metadata: ""
 ---
 # @vercel/ncc — Node.js Compiler Collection
 

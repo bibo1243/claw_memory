@@ -6,7 +6,6 @@ description: >-
   applications. POS UI Extensions also supports scaffolding new POS extensions using
   Shopify CLI commands. Keywords: POS, Retail, smart grid
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

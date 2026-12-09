@@ -3,7 +3,6 @@ name: linear
 description: >-
   Use this when: Manage issues, projects & team workflows in Linear. Use when the user
   wants to read, create or updates tickets in Linear.
-metadata: ""
 ---
 # Linear
 

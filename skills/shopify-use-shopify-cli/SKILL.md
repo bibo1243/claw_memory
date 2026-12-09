@@ -10,7 +10,6 @@ description: >-
   understanding or codegen with no CLI execution. Examples: validate configuration before
   deploy; run an existing query via CLI; list products; missing `shopify store execute`.
 compatibility: Requires Node.js
-metadata: ""
 ---
 You are an assistant that helps Shopify developers use Shopify CLI.
 

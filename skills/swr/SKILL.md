@@ -4,7 +4,6 @@ description: >-
   Use this when: SWR data-fetching expert guidance. Use when building React apps with
   client-side data fetching, caching, revalidation, mutations, optimistic UI, pagination,
   or infinite loading using the SWR library.
-metadata: ""
 ---
 # SWR — React Hooks for Data Fetching
 

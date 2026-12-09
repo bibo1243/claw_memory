@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel environment variable expert guidance. Use when working with .env
   files, vercel env commands, OIDC tokens, or managing environment-specific
   configuration.
-metadata: ""
 ---
 # Vercel Environment Variables
 

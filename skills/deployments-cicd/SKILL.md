@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel deployment and CI/CD expert guidance. Use when deploying,
   promoting, rolling back, inspecting deployments, building with --prebuilt, or
   configuring CI workflow files for Vercel.
-metadata: ""
 ---
 # Vercel Deployments & CI/CD
 

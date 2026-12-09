@@ -4,7 +4,6 @@ description: >-
   Use this when: Prepare meeting materials with Notion context and supplemental research;
   use when gathering context, drafting agendas/pre-reads, and tailoring materials to
   attendees.
-metadata: ""
 ---
 # Meeting Intelligence
 

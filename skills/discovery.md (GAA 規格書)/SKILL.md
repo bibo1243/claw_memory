@@ -1,3 +1,8 @@
+---
+name: discovery-gaa-spec
+description: GAA 專屬行政入口網站（Gary 行政中控台）專案規格書舊版備份（同 gaa-discovery-spec）：涵蓋願景、權限、行事曆、工作日誌、檔案中控台與個人記帳模組設計。
+---
+
 # 專案規格書：GAA 專屬行政入口網站 (Draft)
 
 ## 1. 專案願景

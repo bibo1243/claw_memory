@@ -4,7 +4,6 @@ description: >-
   Use this when: Expert guidance for micro — asynchronous HTTP microservices framework by
   Vercel. Use when building lightweight HTTP servers, API endpoints, or microservices
   using the micro library.
-metadata: ""
 ---
 # micro — Asynchronous HTTP Microservices
 

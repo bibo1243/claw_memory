@@ -4,7 +4,6 @@ description: >-
   Use this when: Research across Notion and synthesize into structured documentation; use
   when gathering info from multiple Notion sources to produce briefs, comparisons, or
   reports with citations.
-metadata: ""
 ---
 # Research & Documentation
 

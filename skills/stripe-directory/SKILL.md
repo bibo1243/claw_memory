@@ -6,7 +6,6 @@ description: >-
   Also use when the agent needs to programmatically purchase or consume a service. Use
   Stripe Directory to build a short relevant shortlist, even if the user does not mention
   Stripe Directory explicitly.
-metadata: ""
 allowed-tools: ""
 ---
 ## Stripe Directory Search

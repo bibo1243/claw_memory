@@ -6,7 +6,6 @@ description: >-
   React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving
   React components, Next.js pages, data fetching, bundle optimization, or performance
   improvements.
-metadata: ""
 ---
 # Vercel React Best Practices
 

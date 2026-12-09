@@ -10,7 +10,6 @@ description: >-
 compatibility: Requires UCP CLI
 requires_bin: ucp
 command: ucp
-metadata: ""
 ---
 # ucp
 

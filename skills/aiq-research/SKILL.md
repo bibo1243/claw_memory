@@ -6,7 +6,6 @@ description: >-
 license: Apache-2.0
 permissions: ""
 compatibility: "Designed for Claude Code, OpenCode, Codex, and Agent Skills-compatible tools. Requires Python 3.11+ and network access to a running local AI-Q Blueprint server at `http://localhost:8000` by default. Non-local backends must be explicitly trusted by the user and granted by the host tool outside this public skill."
-metadata: ""
 allowed-tools: Read Bash
 ---
 # AIQ Research Skill

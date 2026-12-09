@@ -3,7 +3,6 @@ name: ai-generation-persistence
 description: >-
   Use this when: AI generation persistence patterns — unique IDs, addressable URLs,
   database storage, and cost tracking for every LLM generation
-metadata: ""
 ---
 # AI Generation Persistence
 

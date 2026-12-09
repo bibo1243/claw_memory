@@ -8,7 +8,6 @@ version: 0.1.0
 license: Apache-2.0
 tools: ""
 compatibility: "Orchestrator skill. Downstream phases may require Kit, Scene Optimizer, Asset Validator, USD Python, writable output paths, and omniverse:// authentication selected by setup-usd-performance-tuning."
-metadata: ""
 ---
 # Omniverse USD Performance Tuning
 

@@ -5,7 +5,6 @@ description: >-
   cacheLife, cacheTag, updateTag, and migration from unstable_cache. Use when
   implementing partial prerendering, caching strategies, or migrating from older Next.js
   cache patterns.
-metadata: ""
 ---
 # Cache Components (Next.js 16+)
 

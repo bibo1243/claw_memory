@@ -5,7 +5,6 @@ description: >-
   family for precise Next.js interfaces. Use when configuring Geist Sans, Geist Mono, or
   Geist Pixel, setting up font imports, or applying Vercel typography and aesthetic
   guidance.
-metadata: ""
 ---
 # Geist — Vercel's Font Family
 

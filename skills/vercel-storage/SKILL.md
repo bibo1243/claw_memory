@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel storage expert guidance — Blob, Edge Config, and Marketplace
   storage (Neon Postgres, Upstash Redis). Use when choosing, configuring, or using data
   storage with Vercel applications.
-metadata: ""
 ---
 # Vercel Storage
 

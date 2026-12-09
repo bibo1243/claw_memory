@@ -12,7 +12,7 @@ description: >-
   Connect files, existing screens, and library search, then imports them and assembles
   views incrementally section-by-section using design system tokens instead of hardcoded
   values.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Build / Update Screens and Views from Design System
 

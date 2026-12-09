@@ -3,7 +3,6 @@ name: satori
 description: >-
   Use this when: Expert guidance for Satori — Vercel's library that converts HTML and CSS
   to SVG, commonly used to generate dynamic OG images for Next.js and other frameworks.
-metadata: ""
 ---
 # Satori — HTML/CSS to SVG for OG Images
 

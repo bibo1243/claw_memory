@@ -14,7 +14,6 @@ description: >-
 license: Apache-2.0
 compatibility: Runs on both widget-capable surfaces (e.g. Claude Cowork, where search_design results render as an interactive template gallery) and non-UI agents (e.g. Codex, where results are presented as markdown links). No file upload is required. Only offers edit actions whose tools are available on the current surface.
 allowed-tools: adobe_mandatory_init search_design fill_text replace_image change_background_color animate_design download_design
-metadata: ""
 ---
 # Adobe Design from Template
 

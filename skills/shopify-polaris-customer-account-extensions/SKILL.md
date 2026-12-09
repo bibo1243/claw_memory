@@ -6,7 +6,6 @@ description: >-
   Account UI Extensions also supports scaffolding new customer account extensions using
   Shopify CLI commands.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

@@ -4,7 +4,6 @@ description: >-
   Use this when: Use this skill when the user wants to find, filter, or narrow down
   Airtable records by field values, even when they don't explicitly say "filter.
 license: MIT
-metadata: ""
 ---
 # Airtable MCP Filters
 

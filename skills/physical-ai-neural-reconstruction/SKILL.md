@@ -7,7 +7,6 @@ license: Apache-2.0
 version: 0.3.0
 tools: ""
 compatibility: "Router skill; downstream sibling skills require Docker, NVIDIA Container Toolkit, GPU, NGC API key, Hugging Face token with PhysicalAI gated licenses accepted, Python 3.10+, and `huggingface_hub`. Optional: CARLA / Isaac Sim 5.1 / AlpaSim for simulator integration over `serve-grpc`."
-metadata: ""
 ---
 # Physical AI Neural Reconstruction (NuRec) Router
 

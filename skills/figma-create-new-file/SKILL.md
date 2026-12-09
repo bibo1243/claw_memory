@@ -7,7 +7,7 @@ description: >-
   FigJam, or Slides file — or when you need a fresh file before calling `use_figma`.
   Usage — /figma-create-new-file [editorType] [fileName] (e.g. /figma-create-new-file
   figjam My Whiteboard, /figma-create-new-file slides Q3 Review)
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # create_new_file — Create a New Figma File
 

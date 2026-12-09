@@ -6,7 +6,6 @@ description: >-
   Keywords: liquid, theme, shopify-theme, liquid-component, liquid-block, liquid-section,
   liquid-snippet, liquid-schemas, shopify-theme-schemas
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

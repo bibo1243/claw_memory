@@ -4,7 +4,6 @@ description: >-
   Use this when: Orchestrated debugging coordinator. Triggers on frustration signals
   (stuck, hung, broken, waiting) and systematically triages: runtime logs → workflow
   status → browser verify → deploy/env. Reports findings at every step.
-metadata: ""
 ---
 # Investigation Mode — Orchestrated Debugging
 

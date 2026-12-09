@@ -6,7 +6,6 @@ description: >-
   and Shop Pay. Checkout UI Extensions also supports scaffolding new checkout extensions
   using Shopify CLI commands.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

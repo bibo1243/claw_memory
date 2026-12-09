@@ -5,7 +5,7 @@ description: >-
   components to code snippets. Use when the user mentions Code Connect, Figma component
   mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js
   files.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Code Connect
 

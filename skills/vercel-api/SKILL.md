@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel app and REST API expert guidance. Use when the agent needs live
   access to Vercel projects, deployments, environment variables, domains, logs, or
   documentation through the connected Vercel app or REST API.
-metadata: ""
 ---
 # Vercel API — Connected App & REST API
 

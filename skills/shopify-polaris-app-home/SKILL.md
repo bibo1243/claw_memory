@@ -5,7 +5,6 @@ description: >-
   If the prompt just mentions `Polaris` and you can't tell based off of the context what
   API they meant, assume they meant this API.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

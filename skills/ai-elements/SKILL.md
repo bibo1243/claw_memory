@@ -5,7 +5,6 @@ description: >-
   AI interfaces built on shadcn/ui. Use when building chat UIs, message displays, tool
   call rendering, streaming responses, reasoning panels, or any AI-native interface with
   the AI SDK.
-metadata: ""
 ---
 # AI Elements
 

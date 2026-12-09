@@ -6,7 +6,6 @@ description: >-
   up (especially disagg/multi-node) to confirm the KV transport is correct; use
   troubleshoot for diagnosing already-failed pods.
 license: Apache-2.0
-metadata: ""
 ---
 # Dynamo Interconnect Check
 

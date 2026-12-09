@@ -7,7 +7,6 @@ description: >-
   servers, sending Slack messages, accessing GitHub APIs, receiving webhook events from
   Slack/Linear/GitHub and forwarding them to your agents and apps, or building Eve agent
   connections.
-metadata: ""
 ---
 # Vercel Connect Skill
 

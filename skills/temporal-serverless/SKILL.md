@@ -7,7 +7,7 @@ description: >-
   worker on Lambda", "Lambda packaging", "Lambda timeout", "WCI inspection",
   "CloudFormation Temporal".
 version: 0.6.0
-disable-model-invocation: "true"
+disable-model-invocation: true
 ---
 # Skill: temporal-serverless
 

@@ -5,7 +5,6 @@ description: >-
   AI-Q Blueprint infrastructure.
 license: Apache-2.0
 compatibility: "Designed for Claude Code, OpenCode, Codex, and Agent Skills-compatible tools. Requires Git, network access to GitHub, and one selected runtime path: Docker Compose v2 for the default local deployment, Python 3.11+ and uv for local process or CLI mode, Node.js 20+ and npm for local web UI mode, or kubectl 1.28+ and Helm 3.12+ for Kubernetes and Helm mode."
-metadata: ""
 allowed-tools: Read Bash
 ---
 # AIQ Deploy Skill

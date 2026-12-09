@@ -5,7 +5,6 @@ description: >-
   Vercel-linked resources (databases, auth, and managed integrations). Use when setting
   up or repairing a repository so linking, environment provisioning, env pulls, and
   first-run db/dev commands happen in the correct safe order.
-metadata: ""
 ---
 # Project Bootstrap Orchestrator
 

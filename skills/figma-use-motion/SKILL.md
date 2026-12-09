@@ -5,7 +5,7 @@ description: >-
   Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load
   alongside figma-use whenever a task involves adding, editing, or inspecting animation
   on a node.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # use_figma — Figma Plugin API Skill for Motion
 

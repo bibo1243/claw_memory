@@ -7,7 +7,6 @@ description: >-
   storefronts, selling products), payments (checkout, subscriptions, billing),
   observability/monitoring, messaging/email, search, or CMS — or when discovering,
   installing, or managing integrations.
-metadata: ""
 ---
 # Vercel Marketplace
 

@@ -13,7 +13,6 @@ license: Apache-2.0
 version: 1.0.0
 tools: ""
 compatibility: Requires the selected component prerequisites, usually kubectl plus either MicroK8s or Azure CLI/Terraform, and OSMO or inference credentials for the chosen target.
-metadata: ""
 ---
 # Physical AI Infrastructure Setup And Resilient Scaling
 

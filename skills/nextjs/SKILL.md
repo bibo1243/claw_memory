@@ -5,7 +5,6 @@ description: >-
   architecting Next.js applications — routing, Server Components, Server Actions, Cache
   Components, layouts, middleware/proxy, data fetching, rendering strategies, and
   deployment on Vercel.
-metadata: ""
 ---
 # Next.js Best Practices
 

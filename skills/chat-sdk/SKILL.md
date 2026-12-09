@@ -5,7 +5,6 @@ description: >-
   bots — Slack, Telegram, Microsoft Teams, Discord, Google Chat, GitHub, Linear — with a
   single codebase. Covers the Chat class, adapters, threads, messages, cards, modals,
   streaming, state management, and webhook setup.
-metadata: ""
 ---
 # Chat SDK
 

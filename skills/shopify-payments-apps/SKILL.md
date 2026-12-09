@@ -4,7 +4,6 @@ description: >-
   Use this when: The Payments Apps API enables payment providers to integrate their
   payment solutions with Shopify's checkout.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

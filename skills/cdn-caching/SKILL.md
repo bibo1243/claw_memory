@@ -3,7 +3,6 @@ name: cdn-caching
 description: >-
   Use this when: Debug Vercel CDN caching — cache hit rate, stale content, revalidation
   behavior, ISR + PPR, per-request cache reasons (cacheReason), and costs.
-metadata: ""
 ---
 # Vercel Caching
 

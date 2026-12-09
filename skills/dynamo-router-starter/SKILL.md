@@ -5,7 +5,6 @@ description: >-
   Use for round-robin, KV-aware, least-loaded, or device-aware routing setup; use
   recipe-runner for recipe deployment and troubleshoot for failure diagnosis.
 license: Apache-2.0
-metadata: ""
 ---
 # Dynamo Router Starter
 

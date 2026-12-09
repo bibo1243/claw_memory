@@ -5,7 +5,6 @@ description: >-
   spots throughout the Shopify Admin. Admin UI Extensions also supports scaffolding new
   adminextensions using Shopify CLI commands.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

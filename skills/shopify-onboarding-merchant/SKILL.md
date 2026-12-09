@@ -13,7 +13,6 @@ description: >-
 compatibility: Claude Code, Claude Desktop, Cursor
 context: fork
 maintainer: Shopify
-metadata: ""
 ---
 Guide a Shopify merchant through Shopify CLI installation and store connection.
 

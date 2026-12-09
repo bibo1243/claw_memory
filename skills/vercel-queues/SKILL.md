@@ -5,7 +5,6 @@ description: >-
   topics, consumer groups, retries, and delayed delivery. $0.60/1M ops. Powers Workflow
   DevKit. Use when building async processing, fan-out patterns, or event-driven
   architectures.
-metadata: ""
 ---
 # Vercel Queues
 

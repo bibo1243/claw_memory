@@ -9,7 +9,6 @@ description: >-
   scene generation
 allowed-tools: adobe_mandatory_init asset_share_link boards_add_items_to_board boards_create_new_board image_generate
 license: Apache-2.0
-metadata: ""
 ---
 # Create Mockups
 

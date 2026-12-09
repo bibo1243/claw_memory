@@ -5,7 +5,6 @@ description: >-
   Descope, and Auth0 setup for Next.js applications. Covers middleware auth patterns,
   sign-in/sign-up flows, and Marketplace provisioning. Use when implementing user
   authentication.
-metadata: ""
 ---
 # Authentication Integrations
 

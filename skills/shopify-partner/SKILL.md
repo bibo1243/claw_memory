@@ -4,7 +4,6 @@ description: >-
   Use this when: The Partner API lets you programmatically access data about your Partner
   Dashboard, including your apps, themes, and affiliate referrals.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

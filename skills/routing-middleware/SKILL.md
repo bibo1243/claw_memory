@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel Routing Middleware guidance — request interception before cache,
   rewrites, redirects, personalization. Works with any framework. Supports Edge, Node.js,
   and Bun runtimes. Use when intercepting requests at the platform level.
-metadata: ""
 ---
 # Vercel Routing Middleware
 

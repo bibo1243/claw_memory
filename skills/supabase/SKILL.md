@@ -7,7 +7,6 @@ description: >-
   Remix; auth issues (login, logout, sessions, JWT, cookies, getSession, getUser,
   getClaims, RLS); Supabase CLI or MCP server; schema changes, migrations, security
   audits, Postgres extensions (pg_graphql, pg_cron, pg_vector).
-metadata: ""
 ---
 # Supabase
 

@@ -8,7 +8,6 @@ description: >-
   TensorRT, DeepStream, VSS, TAO, NGC/NVCF. Do not use for generic non-NVIDIA route,
   optimize, deploy, AI, video, data, or infrastructure tasks.
 license: CC-BY-4.0 AND Apache-2.0
-metadata: ""
 ---
 # NVIDIA Skill Finder
 

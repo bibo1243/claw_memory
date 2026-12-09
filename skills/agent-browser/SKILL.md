@@ -5,7 +5,6 @@ description: >-
   interact with websites, verify dev server output, test web apps, navigate pages, fill
   forms, click buttons, take screenshots, extract data, or automate any browser task.
   Also triggers when a dev server starts so you can verify it visually.
-metadata: ""
 ---
 # Browser Automation with agent-browser
 

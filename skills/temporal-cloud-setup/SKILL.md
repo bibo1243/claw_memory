@@ -9,7 +9,7 @@ description: >-
   Workflow. This is the Cloud setup path, not the local learning path (see
   temporal-getting-started). Covers Python, TypeScript, Go, Java, .NET, and Ruby SDKs.
 version: 0.8.1
-disable-model-invocation: "true"
+disable-model-invocation: true
 ---
 # Temporal Cloud Setup
 

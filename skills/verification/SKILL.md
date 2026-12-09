@@ -4,7 +4,6 @@ description: >-
   Use this when: Full-story verification — infers what the user is building, then
   verifies the complete flow end-to-end: browser → API → data → response. Triggers on dev
   server start and 'why isn't this working' signals.
-metadata: ""
 ---
 # Full-Story Verification
 

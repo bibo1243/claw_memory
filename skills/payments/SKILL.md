@@ -4,7 +4,6 @@ description: >-
   Use this when: Stripe payments integration guidance — native Vercel Marketplace setup,
   checkout sessions, webhook handling, subscription billing, and the Stripe SDK. Use when
   implementing payments, subscriptions, or processing transactions.
-metadata: ""
 ---
 # Stripe Payments Integration
 

@@ -5,7 +5,6 @@ description: >-
   with Next.js and Fumadocs — MDX authoring, configuration, AI chat, i18n, feedback,
   deployment. Use when creating documentation sites, configuring geistdocs, writing MDX
   content, or setting up docs infrastructure.
-metadata: ""
 ---
 # Geistdocs — Vercel Documentation Template
 

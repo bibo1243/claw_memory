@@ -8,7 +8,7 @@ description: >-
   'turn this Figma into code', 'design to code'. This skill provides critical
   instructions and steps to the agent on how to correctly implement Figma designs in code
   and must NOT be skipped.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Implement a Figma Design as Code (Design → Code)
 

@@ -5,7 +5,6 @@ description: >-
   Contentful, DatoCMS, Storyblok, and Builder.io. Covers studio setup, content modeling,
   preview mode, revalidation webhooks, and Visual Editing. Use when building
   content-driven sites with a headless CMS on Vercel.
-metadata: ""
 ---
 # Headless CMS Integration
 

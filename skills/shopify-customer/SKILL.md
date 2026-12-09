@@ -4,7 +4,6 @@ description: >-
   Use this when: The Customer Account API allows customers to access their own data
   including orders, payment methods, and addresses.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

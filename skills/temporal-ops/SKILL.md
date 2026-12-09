@@ -11,7 +11,7 @@ description: >-
   unrelated to Temporal, writing application code (temporal-developer), or worker
   tuning/sizing (temporal-workertuning).
 version: 0.2.0
-disable-model-invocation: "true"
+disable-model-invocation: true
 ---
 # Skill: temporal-ops
 

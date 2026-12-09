@@ -11,7 +11,6 @@ version: 0.1.0
 license: Apache-2.0
 tools: ""
 compatibility: Orchestrator skill. Managed Content Agents deployment requires NVIDIA_API_KEY (build.nvidia.com), Docker + NVIDIA Container Toolkit + GPU, Python 3.12, and an upstream checkout of nvidia-omniverse/content-agents on branch main. Reused/provided endpoints may instead use explicit endpoint and usage-token environment variables. Linux/macOS only.
-metadata: ""
 ---
 # CAD to SimReady
 

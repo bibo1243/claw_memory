@@ -6,7 +6,7 @@ description: >-
   credentials. It should be invoked when setting up a new environment for Mixpanel data
   analysis, when dependencies are missing, or when configuring service account or OAuth
   credentials for the first time.
-disable-model-invocation: "false"
+disable-model-invocation: false
 allowed-tools: Bash
 ---
 # mixpanel-headless — Setup

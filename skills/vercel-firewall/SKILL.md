@@ -5,7 +5,6 @@ description: >-
   WAF (custom rules, IP blocking, managed rulesets, rate limiting), Attack Mode, system
   bypass, bot management, and the `vercel firewall` CLI. Use when configuring
   platform-level security, responding to attacks, or staging firewall rules.
-metadata: ""
 ---
 # Vercel Firewall
 

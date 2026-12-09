@@ -10,7 +10,6 @@ description: >-
   **`use-shopify-cli`** (store auth/execute, handle/SKU/location lookups, inventory
   changes).
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

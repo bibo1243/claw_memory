@@ -4,7 +4,6 @@ description: >-
   Use this when: Vercel Services — deploy multiple services within a single Vercel
   project. Use for monorepo layouts or when combining a backend (Python, Go) with a
   frontend (Next.js, Vite) in one deployment.
-metadata: ""
 ---
 # Deploy multi-service projects with Vercel
 

@@ -6,7 +6,7 @@ description: >-
   "implement this motion", "add animation from Figma", "animate this component", provides
   a Figma URL whose node is animated, or when `get_design_context` returns motion data or
   instructs you to call `get_motion_context`.
-disable-model-invocation: "false"
+disable-model-invocation: false
 ---
 # Implement Motion
 

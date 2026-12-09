@@ -6,7 +6,6 @@ description: >-
   fetching and rendering your own UI. NOT for Web Components - if the prompt mentions
   HTML tags like <shopify-store>, <shopify-cart>, use storefront-web-components instead.
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 

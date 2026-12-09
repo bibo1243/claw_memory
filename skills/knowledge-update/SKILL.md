@@ -3,7 +3,6 @@ name: knowledge-update
 description: >-
   Use this when: Corrects outdated LLM knowledge about the Vercel platform and introduces
   new products. Injected at session start.
-metadata: ""
 ---
 # Vercel Knowledge Updates (2026-06-29)
 

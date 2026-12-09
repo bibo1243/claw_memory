@@ -7,7 +7,6 @@ description: >-
   Constraints, Local Pickup Delivery Option Generator, Order Routing Location Rule,
   Payment Customization
 compatibility: Requires Node.js
-metadata: ""
 ---
 ## Required Tool Calls (do not skip)
 
